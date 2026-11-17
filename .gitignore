@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+
+# Data, embeddings and caches (large or regenerable)
+data/
+cache/
+runs/
+embeddings/
+*.npy
+*.npz
+*.pt
+*.bin
+*.safetensors
+
+# Model downloads
+models/
+hf_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
