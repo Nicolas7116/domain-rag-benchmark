@@ -17,12 +17,14 @@ General-purpose embedding models are trained mostly on web text. Financial text 
 
 ## 3. Data
 
-| Use | Dataset | Size | Notes |
-|---|---|---|---|
-| Main benchmark | **FiQA-2018** (BEIR) | ~57k passages, 648 test queries with relevance labels | Financial Q&A from forums and SEC-related text. Dev split is used for any tuning. |
-| Chunking study | **FinanceRAG** subset (FinQA or FinDER), fallback FinanceBench | To be confirmed in Week 1 | Long 10-K and report pages with tables. Chunking has a real effect on these documents. |
+| Use | Dataset | Size | Relevance labels | Notes |
+|---|---|---|---|---|
+| Retrieval benchmark (RQ1, RQ2) | **FiQA-2018** (BEIR) | 57,638 passages; 648 test queries | Yes (qrels) | Forum-style financial Q&A. Mean passage 133 words, median 90. Dev split for any tuning. |
+| Correctness and chunking (RQ3, RQ4) | **FinanceBench** (PatronusAI) | 150 questions, each with a gold answer and evidence passage | Gold answer + evidence | Questions about 10-K filings. The full filings behind each question are needed for retrieval. Licence CC-BY-NC-4.0 (coursework use). |
 
-**Why a second dataset for chunking?** FiQA passages average about 130 words, so both 256-token and 1024-token chunks would leave almost every passage as a single chunk. The chunking comparison would then show no difference. We therefore study chunking on documents long enough for it to matter.
+**Why FinanceBench for chunking?** FiQA passages average about 130 words, so both 256-token and 1024-token chunks would leave almost every passage as a single chunk. The chunking comparison would then show no difference. FinanceBench questions are answered from full 10-K filings, which are long enough for chunk size to matter. Filing sizes still need checking.
+
+**Datasets considered and not used.** FinanceRAG (ICAIF'24 challenge, FinDER / FinQA / TAT-QA subsets) was checked. The copies available provided queries and a pre-chunked corpus (median passage 78 words) but no relevance labels and no answers, so they could not support RQ1–2 or RQ4. They can be reconsidered if labels are found.
 
 ## 4. Experimental design
 
@@ -40,15 +42,19 @@ This gives 12 configurations. BM25 does not use the embedding model, so 10 uniqu
 
 ### 4.2 Chunking study (RQ3)
 
+- Corpus: the 10-K filings linked from FinanceBench, split into pages or sections.
 - Chunk sizes: 256 tokens with 10% overlap versus 1024 tokens with 20% overlap.
-- Chunk scores are aggregated to document scores with MaxP, so the original document-level relevance labels still apply.
+- Labels: FinanceBench's evidence pages are mapped to their filings. Retrieval is scored at the filing level (a hit is any chunk from an evidence page), so chunk-level scores roll up to filings with MaxP.
 - Run with the best retriever from RQ1, with and without re-ranking.
-- Report the token-length distribution of both corpora to justify the setting.
+- Report the token-length distribution of the filings to justify the setting.
+- **Pending:** confirm that the filings are available and of the expected size before committing to this study.
 
 ### 4.3 Generation (RQ4)
 
 - LLM: Gemini Flash (free tier) by default. Ollama with Qwen2.5-3B is the local fallback. The backend is a config switch, so it can change if credits are provided.
-- Evaluation: RAGAS Faithfulness and Answer Relevancy on a fixed subsample of about 100 questions for four key configurations. All LLM calls are cached to disk for reproducibility and to respect rate limits.
+- **Faithfulness and answer relevancy (FiQA):** RAGAS on a fixed subsample of about 100 queries for four key configurations. FiQA has no gold answers, so these two metrics don't measure correctness.
+- **Answer correctness (FinanceBench):** the generated answer is compared with the gold answer. Numeric answers are matched within a stated tolerance; text answers are judged by the LLM against the gold answer.
+- All LLM calls are cached to disk for reproducibility and to respect rate limits.
 
 ### 4.4 Exploratory analysis
 
@@ -60,7 +66,7 @@ This gives 12 configurations. BM25 does not use the embedding model, so 10 uniqu
 
 - **Retrieval:** Recall@5, Recall@10, MRR@10, nDCG@10 (computed with `ranx`). Paired significance tests via `ranx.compare`.
 - **Latency:** mean and P95 milliseconds per query, reported separately for retrieval and re-ranking.
-- **Generation:** RAGAS Faithfulness and Answer Relevancy.
+- **Generation:** RAGAS Faithfulness and Answer Relevancy (FiQA); answer correctness against gold answers (FinanceBench).
 
 **Sanity check:** published BEIR nDCG@10 on FiQA is about 0.24 for BM25 and about 0.40 for bge-base. Our baseline numbers should be close to these before any further experiments.
 
@@ -95,7 +101,7 @@ RAG-W&DS/
 
 | Week | Dates | Work |
 |---|---|---|
-| 1 | Nov 18–24 | Environment and repository setup. FiQA loading. BM25 and both dense models. Baseline metrics checked against BEIR values. Confirm the chunking dataset. |
+| 1 | Nov 18–24 | Environment and repository setup. FiQA loading. BM25 and both dense models. Baseline metrics checked against BEIR values. Fetch the FinanceBench filings and check their size. |
 | 2 | Nov 25 – Dec 1 | RRF hybrid. Cross-encoder re-ranking. Full FiQA matrix with latency and significance tests. Chunking study. |
 | 3 | Dec 2–8 | Generation backend and RAGAS subsample. UMAP plots and failure analysis. Fine-tuning if time allows. |
 | 4 | Dec 9–16 | Technical report (6–8 pages), AI-use and error-analysis document, README with reproduction steps, slides. |
@@ -110,6 +116,6 @@ RAG-W&DS/
 
 ## 10. Open points
 
-- Confirm availability and licensing of the FinanceRAG subset.
-- Decide whether to add a second long-document corpus if the chunking study shows no effect.
+- Confirm that the FinanceBench filings can be downloaded and their total size is manageable.
+- Decide whether the chunking study can run on FinanceBench filings alone, or needs a second long-document source if the filings are too large.
 - Check whether the course provides LLM credits; if so, the generation backend may change.

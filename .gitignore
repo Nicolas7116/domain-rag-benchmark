@@ -25,6 +25,9 @@ embeddings/
 models/
 hf_cache/
 
+# Claude
+CLAUDE.md
+
 # Editor / OS
 .vscode/
 .idea/
