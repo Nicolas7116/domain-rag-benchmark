@@ -1,0 +1,23 @@
+# Step 1 baselines on the FiQA dev split (no test labels are used here).
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_baselines.py configs\fiqa_dev_baselines.yaml
+
+seed: 42
+split: dev
+k: 100                      # depth of each run; metrics use the top 10
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null        # set to null if PyStemmer is not installed
+
+dense:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    query_prefix: ""
+    reference_ndcg10: 0.3687  # MTEB leaderboard, BEIR, FiQA2018, sentence-transformers/all-MiniLM-L6-v2 (36.87)
+  - name: BAAI/bge-base-en-v1.5
+    query_prefix: "Represent this sentence for searching relevant passages: "
+    reference_ndcg10: 0.4065  # MTEB leaderboard, BEIR, FiQA2018, BAAI/bge-base-en-v1.5 (40.65), as reported by the user
+
+reference_ndcg10_bm25: 0.236  # BEIR paper (arXiv 2104.08663), Table 2, FiQA-2018 row, BM25 column (nDCG@10)
+
+output: results/fiqa_dev_baselines.csv
