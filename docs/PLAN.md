@@ -4,6 +4,16 @@
 **Project:** #22, individual
 **Final presentation:** December 17, 2026
 
+## At a glance
+
+- **Question:** How much does domain-specific financial text hurt general-purpose retrieval, and which design choices (lexical vs dense vs hybrid, re-ranking, chunk size, embedding model) reduce that gap?
+- **Retrieval benchmark:** FiQA-2018, 57,638 passages. Dev split for tuning, test split for final numbers only.
+- **Chunking and answer benchmark:** FinanceBench, 150 questions answered from 84 source filings (mostly 10-Ks, plus some earnings releases and 8-Ks), about 189 MB.
+- **Experiments:** 10 retrieval runs on FiQA (BM25, MiniLM, bge, hybrid, with and without re-ranking); a chunk-size comparison on the FinanceBench filings; answer quality scored with an LLM (RAGAS on a subsample, plus correctness against gold answers).
+- **Status (19 Nov 2026):** data, splits, and filings are in place and verified. No results yet. The baselines are the next step.
+- **Timeline:** baselines this week; full matrix and chunking study next week; generation Dec 2–8; report and slides by Dec 16; presentation Dec 17.
+- **Limits:** pretrained models may have seen FiQA-like text, so results are reported with that caveat. The LLM backend depends on whether the course provides credits.
+
 ## 1. Motivation
 
 General-purpose embedding models are trained mostly on web text. Financial text (SEC filings, earnings reports, analyst Q&A) uses specialised vocabulary, tickers, and numerical content. This creates a *domain shift*: the retriever may miss relevant passages that a lexical method or a domain-adapted model would find. This project measures how large that effect is and which retrieval design choices mitigate it.
@@ -22,7 +32,7 @@ General-purpose embedding models are trained mostly on web text. Financial text 
 | Retrieval benchmark (RQ1, RQ2) | **FiQA-2018** (BEIR) | 57,638 passages; 648 test queries | Yes (qrels) | Forum-style financial Q&A. Mean passage 133 words, median 90. Dev split for any tuning. |
 | Correctness and chunking (RQ3, RQ4) | **FinanceBench** (PatronusAI) | 150 questions, each with a gold answer and evidence passage | Gold answer + evidence | Questions about 10-K filings. The full filings behind each question are needed for retrieval. Licence CC-BY-NC-4.0 (coursework use). |
 
-**Why FinanceBench for chunking?** FiQA passages average about 130 words, so both 256-token and 1024-token chunks would leave almost every passage as a single chunk. The chunking comparison would then show no difference. FinanceBench questions are answered from full 10-K filings, which are long enough for chunk size to matter. Filing sizes still need checking.
+**Why FinanceBench for chunking?** FiQA passages average about 130 words, so both 256-token and 1024-token chunks would leave almost every passage as a single chunk. The chunking comparison would then show no difference. FinanceBench questions are answered from full filings, which are long enough for chunk size to matter. The 84 source filings total about 189 MB locally.
 
 **Datasets considered and not used.** FinanceRAG (ICAIF'24 challenge, FinDER / FinQA / TAT-QA subsets) was checked. The copies available provided queries and a pre-chunked corpus (median passage 78 words) but no relevance labels and no answers, so they could not support RQ1–2 or RQ4. They can be reconsidered if labels are found.
 
@@ -42,12 +52,12 @@ This gives 12 configurations. BM25 does not use the embedding model, so 10 uniqu
 
 ### 4.2 Chunking study (RQ3)
 
-- Corpus: the 10-K filings linked from FinanceBench, split into pages or sections.
+- Corpus: the filings linked from FinanceBench (84 documents: mostly 10-Ks, plus 10-Qs, 8-Ks and earnings releases), split into pages or sections. Whether to include the non-10-K sources is an open choice (see Open points).
 - Chunk sizes: 256 tokens with 10% overlap versus 1024 tokens with 20% overlap.
 - Labels: FinanceBench's evidence pages are mapped to their filings. Retrieval is scored at the filing level (a hit is any chunk from an evidence page), so chunk-level scores roll up to filings with MaxP.
 - Run with the best retriever from RQ1, with and without re-ranking.
 - Report the token-length distribution of the filings to justify the setting.
-- **Pending:** confirm that the filings are available and of the expected size before committing to this study.
+- **Done:** the filings are downloaded, checked against FinanceBench's evidence, and cached as text. Total size is about 189 MB.
 
 ### 4.3 Generation (RQ4)
 
@@ -116,6 +126,6 @@ RAG-W&DS/
 
 ## 10. Open points
 
-- Confirm that the FinanceBench filings can be downloaded and their total size is manageable.
-- Decide whether the chunking study can run on FinanceBench filings alone, or needs a second long-document source if the filings are too large.
+- Done: the FinanceBench filings are downloaded (84 documents, about 189 MB) and verified.
+- Decide whether the chunking study uses all 84 documents or only the 10-K/10-Q filings. Earnings releases and 8-Ks are shorter and may not show a chunk-size effect.
 - Check whether the course provides LLM credits; if so, the generation backend may change.
