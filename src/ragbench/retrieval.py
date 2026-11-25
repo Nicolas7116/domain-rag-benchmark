@@ -27,8 +27,11 @@ def _safe(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", name)
 
 
-def bm25_run(doc_ids, doc_texts, queries, k=100, k1=1.2, b=0.75, stemmer=None):
-    """BM25 over the corpus. queries is {query_id: text}. Returns a run."""
+def bm25_index(doc_texts, k1=1.2, b=0.75, stemmer=None):
+    """Build a BM25 index over the corpus. Returns (retriever, stemmer_object).
+
+    Pass the returned stemmer_object to bm25s.tokenize when tokenising queries.
+    """
     import bm25s
 
     if isinstance(stemmer, str):  # a language name, e.g. "english", needs the PyStemmer package
@@ -43,6 +46,14 @@ def bm25_run(doc_ids, doc_texts, queries, k=100, k1=1.2, b=0.75, stemmer=None):
     corpus_tokens = bm25s.tokenize(doc_texts, stopwords="en", stemmer=stemmer, show_progress=False)
     retriever = bm25s.BM25(k1=k1, b=b)
     retriever.index(corpus_tokens, show_progress=False)
+    return retriever, stemmer
+
+
+def bm25_run(doc_ids, doc_texts, queries, k=100, k1=1.2, b=0.75, stemmer=None):
+    """BM25 over the corpus. queries is {query_id: text}. Returns a run."""
+    import bm25s
+
+    retriever, stemmer = bm25_index(doc_texts, k1=k1, b=b, stemmer=stemmer)
 
     qids = list(queries)
     q_tokens = bm25s.tokenize([queries[q] for q in qids], stopwords="en",
@@ -70,11 +81,10 @@ def _corpus_embeddings(model, model_name, doc_ids, doc_texts, batch_size):
     return torch.from_numpy(arr)
 
 
-def dense_run(model_name, doc_ids, doc_texts, queries, query_prefix="", k=100,
-              batch_size=64, query_batch=256):
-    """Exact dense retrieval with cosine similarity (embeddings are normalised).
+def dense_index(model_name, doc_ids, doc_texts, batch_size=64):
+    """Load the embedding model and the (cached) corpus embeddings onto the device.
 
-    query_prefix is prepended to queries only (for example the bge retrieval instruction).
+    Returns (model, doc_emb, device). The corpus is embedded on the first call only.
     """
     from sentence_transformers import SentenceTransformer
 
@@ -83,6 +93,16 @@ def dense_run(model_name, doc_ids, doc_texts, queries, query_prefix="", k=100,
     if device == "cuda":
         model.half()  # fits the 4 GB card comfortably; cosine ranking is unaffected in practice
     doc_emb = _corpus_embeddings(model, model_name, doc_ids, doc_texts, batch_size).to(device)
+    return model, doc_emb, device
+
+
+def dense_run(model_name, doc_ids, doc_texts, queries, query_prefix="", k=100,
+              batch_size=64, query_batch=256):
+    """Exact dense retrieval with cosine similarity (embeddings are normalised).
+
+    query_prefix is prepended to queries only (for example the bge retrieval instruction).
+    """
+    model, doc_emb, device = dense_index(model_name, doc_ids, doc_texts, batch_size)
 
     qids = list(queries)
     q_texts = [query_prefix + queries[q] for q in qids]

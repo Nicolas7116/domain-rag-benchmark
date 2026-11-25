@@ -1,0 +1,39 @@
+# Re-ranker check and latency measurement on the FiQA dev split. Dev only; the test split is not used.
+# Run from the repo root:
+#   .venv\Scripts\python.exe scripts\run_reranker_check.py configs\fiqa_dev_reranker_latency.yaml
+#   .venv\Scripts\python.exe scripts\run_latency.py configs\fiqa_dev_reranker_latency.yaml
+
+seed: 42
+split: dev
+k: 100                      # depth of each first-stage run
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null
+
+dense:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    label: MiniLM
+    query_prefix: ""
+  - name: BAAI/bge-base-en-v1.5
+    label: bge-base
+    query_prefix: "Represent this sentence for searching relevant passages: "
+
+rrf_k: 60
+rerank_top_n: 50            # candidates scored per query
+
+rerankers:
+  - name: BAAI/bge-reranker-base                 # the one used in the dev matrix
+    label: bge-reranker-base
+  - name: cross-encoder/ms-marco-MiniLM-L-6-v2   # small, widely used cross-encoder
+    label: ms-marco-MiniLM-L6
+  - name: cross-encoder/ms-marco-MiniLM-L-12-v2
+    label: ms-marco-MiniLM-L12
+
+latency:
+  n_queries: 100            # timed queries, after the warm-up
+  warmup: 10                # queries run first and excluded from the statistics
+
+output_check: results/fiqa_dev_reranker_check.csv
+output_latency: results/fiqa_dev_latency.csv
