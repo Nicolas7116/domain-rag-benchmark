@@ -53,10 +53,14 @@ This gives 12 configurations. BM25 does not use the embedding model, so 10 uniqu
 ### 4.2 Chunking study (RQ3)
 
 - Corpus: the filings linked from FinanceBench (84 documents: mostly 10-Ks, plus 10-Qs, 8-Ks and earnings releases), split into pages or sections. Whether to include the non-10-K sources is an open choice (see Open points).
-- Chunk sizes: 256 tokens with 10% overlap versus 1024 tokens with 20% overlap.
-- Labels: FinanceBench's evidence pages are mapped to their filings. Retrieval is scored at the filing level (a hit is any chunk from an evidence page), so chunk-level scores roll up to filings with MaxP.
-- Run with the best retriever from RQ1, with and without re-ranking.
-- Report the token-length distribution of the filings to justify the setting.
+- Setting: each question is searched only inside its own source filing (the standard FinanceBench single-document setting). A harder open-corpus variant over all 84 filings is optional.
+- Chunk sizes, measured in tokens of the model's tokenizer: 128, 256, 512 and 1024, with no overlap. Overlap (10%, 20%) is tested only at the best size, so size and overlap are not changed together. 1024 exceeds the input limit of both embedding models (MiniLM 256, bge-base 512 tokens) and is included only as a flagged "too large" case; the share of truncated chunks is reported.
+- Retriever: bge-base, the best single retriever on FiQA dev (nDCG@10 0.421, against 0.387 for MiniLM), and it reads twice as many tokens. Two cheap retrieval-only checks: BM25 (no token limit) and MiniLM (128 and 256 only), to see whether the size curve is specific to one model.
+- Labels: the gold evidence text is located in the filing text as a word range. A chunk is relevant if at least half of the smaller of chunk and evidence overlaps (so a small chunk must be mostly evidence and a large one must hold most of it). This is stricter than a filing-level or page-level hit, which would be easy to get (a 10-K has 300 to 1,100 chunks). All 189 evidence pieces are located (150 of 150 questions kept): 171 by matching word sequences, 6 tables by words and numbers together, 11 tables by matching runs of numbers (their labels are extracted differently), and 1 by hand (a J&J table that is an image in our copy of the filing; documented in the config). When a filing repeats the same passage (10-Ks restate text across sections), every near-identical copy counts as gold (6 pieces, including 3 partial repeats checked by hand). `scripts/check_chunking_data.py` verifies every location against FinanceBench's page number and full page text and confirms that each piece has a relevant chunk at every size; it passes.
+- Metrics: hit@1/3/5, MRR@10, and the share of a question's evidence pieces covered by the top 5 chunks (31 questions have two evidence pieces and 4 have three). Results are split into 10-K and other documents.
+- Re-ranking is not part of the chunking grid (it did not help bge-base on FiQA); it can be tested once at the best size.
+- Answer correctness (needs the LLM) is measured only for the best two or three settings, plus a no-chunking baseline (the first part of the document that fits the LLM's context). Retrieval alone cannot score no-chunking: with one chunk per filing, the right chunk is always found.
+- Report the token-length distribution of the filings and the evidence-length distribution (median 190 words, 90th percentile 500) to justify the sizes.
 - **Done:** the filings are downloaded, checked against FinanceBench's evidence, and cached as text. Total size is about 189 MB.
 
 ### 4.3 Generation (RQ4)
