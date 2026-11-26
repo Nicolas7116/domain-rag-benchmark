@@ -1,0 +1,29 @@
+# Dev matrix re-run with the chosen re-ranker (ms-marco-MiniLM-L12) on the FiQA dev split.
+# Same setup as fiqa_dev_matrix.yaml except the re-ranker and the output file.
+# Dev only. The test split is not used here.
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_matrix_dev.py configs\fiqa_dev_matrix_l12.yaml
+
+seed: 42
+split: dev
+k: 100                      # depth of each first-stage run
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null             # matches the BEIR setup (see CLAUDE.md)
+
+dense:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    label: MiniLM
+    query_prefix: ""
+  - name: BAAI/bge-base-en-v1.5
+    label: bge-base
+    query_prefix: "Represent this sentence for searching relevant passages: "
+
+rrf_k: 60                   # standard RRF constant; tuned on dev only if time allows
+
+reranker:
+  name: cross-encoder/ms-marco-MiniLM-L-12-v2
+  top_n: 50                 # candidates scored per query; the final ranking keeps the top 10
+
+output: results/fiqa_dev_matrix_l12.csv
