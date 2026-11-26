@@ -44,7 +44,7 @@ General-purpose embedding models are trained mostly on web text. Financial text 
 |---|---|
 | Retrieval | BM25 (k1 = 1.2, b = 0.75) · Dense · Hybrid (RRF, k = 60) |
 | Embedding model | `all-MiniLM-L6-v2` (small, general) · `bge-base-en-v1.5` (stronger, general) |
-| Re-ranking | None · `bge-reranker-base` (top 50 → top 10) |
+| Re-ranking | None · `ms-marco-MiniLM-L12` (main) · top 50 → top 10. Dev check of three cross-encoders: L12 was best for every first stage, L6 is the cheaper alternative (half the latency), `bge-reranker-base` was the weakest and slowest. |
 
 This gives 12 configurations. BM25 does not use the embedding model, so 10 unique runs are needed.
 
