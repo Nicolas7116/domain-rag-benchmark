@@ -1,0 +1,32 @@
+# RRF tuning on the FiQA dev split: grid over the RRF constant k and the BM25 weight.
+# Dense weight is fixed at 1. bm25_weight 0 is the dense retriever alone (sanity check).
+# Dev only. The test split is not used here.
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_rrf_tuning.py configs\fiqa_dev_rrf_tuning.yaml
+
+seed: 42
+split: dev
+k: 100                      # depth of each first-stage run
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null
+
+dense:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    label: MiniLM
+    query_prefix: ""
+  - name: BAAI/bge-base-en-v1.5
+    label: bge-base
+    query_prefix: "Represent this sentence for searching relevant passages: "
+
+grid:
+  rrf_k: [10, 30, 60, 100]
+  bm25_weight: [0.0, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0]
+
+reranker:                   # applied once to the best fused run of each dense model
+  name: cross-encoder/ms-marco-MiniLM-L-12-v2
+  top_n: 50
+
+output_grid: results/fiqa_dev_rrf_grid.csv
+output_best: results/fiqa_dev_rrf_best.csv
