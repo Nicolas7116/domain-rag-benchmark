@@ -11,6 +11,12 @@ in the filing text (word range); a retrieved chunk is relevant if it overlaps th
                 1-3 pieces; a multi-piece question needs several chunks)
   trunc_share   share of chunks longer than the model's input limit (the model never sees the rest)
   n_chunks      total chunks over all filings
+  rand_*        the same metrics for a random ranking inside the filing (expected value). Bigger
+                chunks mean fewer candidates per filing, so hit@k rises by chance alone; compare
+                each score with its own baseline, especially for the short non-10-K filings.
+
+Groups: all, 10k, other (10-Q, 8-K, earnings release), and words_only (questions whose evidence was
+all located by word matching; a robustness check without the number-matched and hand-set pieces).
 
 If the same passage appears more than once in a filing (10-Ks repeat text across sections), every
 copy counts as gold. Evidence locations are listed per piece in
@@ -27,6 +33,7 @@ import random
 from collections import Counter
 import sys
 import time
+from math import comb
 from pathlib import Path
 
 import numpy as np
@@ -76,6 +83,7 @@ for d in doc_names:
                           alt_frac=em.get("alt_frac"), numeric_fallback=em.get("numeric_fallback", True))
     for _, r in fb[fb["doc_name"] == d].iterrows():
         pieces = []  # per evidence piece: list of alternative (start, end) word ranges
+        all_words = True  # every piece located by word matching (no number fallback, no hand-set span)
         for pi, e in enumerate(r["evidence"]):
             key = f"{r['financebench_id']}:{pi}"
             method, hits = loc.locate(e["evidence_text"], manual_spans.get(key), reviewed_copies.get(key))
@@ -87,11 +95,12 @@ for d in doc_names:
                                   "copies": len(hits),
                                   "start": hits[0][0] if hits else None,
                                   "end": hits[0][1] if hits else None})
+            all_words &= method == "words"
             if hits:
                 pieces.append([(a, z) for a, z, _ in hits])
         if pieces:
             questions.append({"id": r["financebench_id"], "doc": d, "type": r["doc_type"],
-                              "query": r["question"], "spans": pieces})
+                              "query": r["question"], "spans": pieces, "words_only": all_words})
     del loc  # free the n-gram index
 
 out_ev = ROOT / cfg["output_evidence"]
@@ -109,16 +118,36 @@ print(f"evidence pieces: {len(location_rows)}; located by words {methods['words'
 if methods["none"]:
     print("WARNING: some evidence pieces were not located; see the CSV (method = none)", flush=True)
 
-GROUPS = {"all": lambda t: True, "10k": lambda t: t == "10k", "other": lambda t: t != "10k"}
+# "words_only": robustness subset without the number-matched and hand-set evidence pieces
+GROUPS = {"all": lambda r: True, "10k": lambda r: r["type"] == "10k", "other": lambda r: r["type"] != "10k",
+          "words_only": lambda r: r["words_only"]}
 KS = cfg["ks"]
 MRR_K = 10
 
 
+def random_hit(n, r, k):
+    """Expected hit@k of a random ranking of n chunks of which r are relevant."""
+    return 1.0 - comb(n - r, k) / comb(n, k) if n >= k else float(r > 0)
+
+
+def random_mrr(n, r, kmax=MRR_K):
+    """Expected MRR@kmax of a random ranking of n chunks of which r are relevant."""
+    total, p_none = 0.0, 1.0
+    for i in range(1, min(n, kmax) + 1):
+        total += p_none * r / (n - i + 1) / i
+        p_none *= (n - i + 1 - r) / (n - i + 1)
+    return total
+
+
 def score_questions(ranked_chunks, chunk_spans_by_doc):
-    """ranked_chunks[q_index] = list of chunk indices (within the question's doc), best first."""
+    """ranked_chunks[q_index] = list of chunk indices (within the question's doc), best first.
+    Also returns the random-ranking expectation (rand_*): bigger chunks mean fewer candidates per
+    filing, so hit@k gets easier by chance; compare each score with its own random baseline."""
     per_q = []
     for q, ranking in zip(questions, ranked_chunks):
         spans = chunk_spans_by_doc[q["doc"]]
+        n_rel = sum(any(is_relevant(c, copy, cfg["min_overlap"]) for piece in q["spans"] for copy in piece)
+                    for c in spans)
         # rel[i][j]: chunk at rank i is relevant to evidence piece j (any copy of it)
         rel = [[any(is_relevant(spans[c], copy, cfg["min_overlap"]) for copy in piece) for piece in q["spans"]]
                for c in ranking[:MRR_K]]
@@ -128,7 +157,11 @@ def score_questions(ranked_chunks, chunk_spans_by_doc):
         rec["mrr@10"] = 0.0 if first is None else 1.0 / (first + 1)
         covered = [any(rel[i][j] for i in range(min(5, len(rel)))) for j in range(len(q["spans"]))]
         rec["piece_rec@5"] = sum(covered) / len(covered)
+        for k in KS:
+            rec[f"rand_hit@{k}"] = random_hit(len(spans), n_rel, k)
+        rec["rand_mrr@10"] = random_mrr(len(spans), n_rel)
         rec["type"] = q["type"]
+        rec["words_only"] = q["words_only"]
         per_q.append(rec)
     return per_q
 
@@ -136,7 +169,7 @@ def score_questions(ranked_chunks, chunk_spans_by_doc):
 def summarise(per_q, label, size, overlap, n_chunks, trunc_share):
     rows = []
     for g, keep in GROUPS.items():
-        sel = [r for r in per_q if keep(r["type"])]
+        sel = [r for r in per_q if keep(r)]
         if not sel:
             continue
         row = {"retriever": label, "chunk_tokens": size, "overlap": overlap, "group": g,
@@ -145,6 +178,9 @@ def summarise(per_q, label, size, overlap, n_chunks, trunc_share):
             row[f"hit@{k}"] = float(np.mean([r[f"hit@{k}"] for r in sel]))
         row["mrr@10"] = float(np.mean([r["mrr@10"] for r in sel]))
         row["piece_rec@5"] = float(np.mean([r["piece_rec@5"] for r in sel]))
+        for k in KS:
+            row[f"rand_hit@{k}"] = float(np.mean([r[f"rand_hit@{k}"] for r in sel]))
+        row["rand_mrr@10"] = float(np.mean([r["rand_mrr@10"] for r in sel]))
         rows.append(row)
     return rows
 
@@ -250,11 +286,13 @@ for ret in cfg["retrievers"]:
             torch.cuda.empty_cache()
 
 print()
-hdr = f"{'retriever':9s} {'tokens':>6s} {'ovl':>4s} {'group':>5s} {'n_q':>4s} " + " ".join(f"{'hit@' + str(k):>6s}" for k in KS) \
-      + f" {'mrr@10':>7s} {'pc_rec@5':>8s} {'trunc':>6s} {'chunks':>7s}"
+kr = max(KS)  # random baseline shown for the largest k and for MRR
+hdr = f"{'retriever':9s} {'tokens':>6s} {'ovl':>4s} {'group':>10s} {'n_q':>4s} " + " ".join(f"{'hit@' + str(k):>6s}" for k in KS) \
+      + f" {'mrr@10':>7s} {'pc_rec@5':>8s} {'rnd_h@' + str(kr):>8s} {'rnd_mrr':>7s} {'trunc':>6s} {'chunks':>7s}"
 print(hdr)
 for r in all_rows:
-    print(f"{r['retriever']:9s} {r['chunk_tokens']:6d} {r['overlap']:4.1f} {r['group']:>5s} {r['n_questions']:4d} "
+    print(f"{r['retriever']:9s} {r['chunk_tokens']:6d} {r['overlap']:4.2f} {r['group']:>10s} {r['n_questions']:4d} "
           + " ".join(f"{r[f'hit@{k}']:6.3f}" for k in KS)
-          + f" {r['mrr@10']:7.3f} {r['piece_rec@5']:8.3f} {r['trunc_share']:6.1%} {r['n_chunks']:7d}")
+          + f" {r['mrr@10']:7.3f} {r['piece_rec@5']:8.3f} {r[f'rand_hit@{kr}']:8.3f} {r['rand_mrr@10']:7.3f}"
+          + f" {r['trunc_share']:6.1%} {r['n_chunks']:7d}")
 print(f"\nwritten: {ROOT / cfg['output']}")

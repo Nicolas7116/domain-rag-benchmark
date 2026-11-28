@@ -1,0 +1,53 @@
+# Chunking study (RQ3), overlap test at the best size from financebench_chunking.yaml (128 tokens,
+# bge-base: best hit@1 and MRR@10 overall and on 10-Ks). Everything else is identical. No LLM.
+# Single-document setting: each question is searched only inside its own source filing.
+# Run from the repo root:
+#   .venv\Scripts\python.exe scripts\run_chunking_retrieval.py configs\financebench_chunking_overlap.yaml
+# Chunk size is in tokens of each model's tokenizer. A chunk longer than the model's input limit
+# (MiniLM 256, bge-base 512 tokens) is truncated by the model; that is reported as trunc_share.
+
+seed: 42
+
+doc_types: all              # all | a list such as ["10k"]; results are also split by type either way
+
+chunk_sizes: [128, 256, 512, 1024]
+overlaps: [0.0, 0.1, 0.25]  # share of each chunk repeated at the start of the next
+min_overlap: 0.5            # a chunk is relevant if >= 50% of the smaller of chunk / evidence overlaps
+ks: [1, 3, 5]               # hit@k; MRR is computed at 10
+
+evidence_match:             # how the gold evidence is located in the filing text
+  ngram: 4
+  min_frac: 0.3             # share of the evidence's 4-grams that must be found at one location
+  numeric_fallback: true    # if words do not match (tables), match runs of 4 consecutive numbers
+  alt_frac: 0.8             # another copy of the passage in the same filing (>= 80% of its 4-grams,
+                            # in order) is also gold; 10-Ks repeat text across sections. Lower
+                            # thresholds also caught different passages with similar wording.
+
+# Partial repeats (score below alt_frac) that were read and do contain the evidence: copies down to
+# this score count as gold for that piece. Rejected on reading (different passage or no answer):
+# financebench_id_00705:0 (other credit agreement), _01290:0 (other sentence), _00859:0 and _00517:0
+# (repeat only the intro or header).
+reviewed_copies:
+  "financebench_id_01858:0": 0.6    # 3M: "marked the 65th consecutive year of dividend increases"
+  "financebench_id_01091:0": 0.6    # Boeing: Lion Air / Ethiopian Airlines lawsuits sentence
+  "financebench_id_01148:0": 0.6    # Amcor: "a global leader in ... responsible packaging" (3rd copy)
+
+# Evidence pieces that cannot be matched automatically, located by hand (key: question id:piece number).
+# J&J Q4 2022: the evidence is the "Regional sales results" table of the press release, which is an
+# image in our copy of the filing. The same U.S. / International sales figures are in the
+# "Sales to customers by geographic area" schedule, from the fourth-quarter table to the twelve-month one.
+manual_spans:
+  "financebench_id_01484:0":
+    start: "Sales to customers by geographic area U.S. $ 12,516 12,163"
+    end: "Worldwide $ 94,943 93,775"
+
+retrievers:
+  - label: bge-base         # main retriever, best size only
+    kind: dense
+    name: BAAI/bge-base-en-v1.5
+    query_prefix: "Represent this sentence for searching relevant passages: "
+    batch_size: 32
+    sizes: [128]
+
+output: results/financebench_chunking_overlap.csv
+output_evidence: results/financebench_evidence_location.csv
