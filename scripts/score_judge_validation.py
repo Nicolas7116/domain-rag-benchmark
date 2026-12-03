@@ -13,7 +13,11 @@ import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
 ROOT = Path(__file__).resolve().parents[1]
-sheet = pd.read_csv(ROOT / "results" / "judge_validation_sheet.csv", encoding="utf-8-sig")
+# sep=None: accepts comma or semicolon (Excel with Italian regional settings saves with ";")
+SHEET = ROOT / "results" / "judge_validation_sheet.csv"
+sheet = pd.read_csv(SHEET, encoding="utf-8-sig", sep=None, engine="python")
+if "row_id" not in sheet.columns:  # Excel's "From Text/CSV" can add a Column1;Column2;... line on top
+    sheet = pd.read_csv(SHEET, encoding="utf-8-sig", sep=None, engine="python", skiprows=1)
 key = pd.read_csv(ROOT / "results" / "judge_validation_key.csv")
 df = sheet[["row_id", "human_verdict", "notes"]].merge(key, on="row_id")
 df["human_verdict"] = df["human_verdict"].astype(str).str.strip().str.lower().str.replace(" ", "_")

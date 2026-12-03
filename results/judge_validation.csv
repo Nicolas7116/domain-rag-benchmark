@@ -1,0 +1,31 @@
+row_id,human_verdict,notes,setting,financebench_id,question_type,verdict,scored_by,agree,judge_scored
+1,correct,,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01936,novel-generated,incorrect,llm judge,False,True
+2,correct,,"bge-base 512 tok, top 5",financebench_id_01487,novel-generated,correct,llm judge,True,True
+3,incorrect,,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01328,domain-relevant,incorrect,llm judge,True,True
+4,correct,,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00917,domain-relevant,correct,llm judge,True,True
+5,correct,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00859,novel-generated,correct,llm judge,True,True
+6,not_available,,"bge-base 512 tok, top 5",financebench_id_00603,novel-generated,not_available,declined,True,True
+7,incorrect,answers are technically correct but minus sign are placed incorrectly infront of the figures by the llm,"no chunking (whole filing, up to 200k tokens)",financebench_id_00585,novel-generated,incorrect,llm judge,True,True
+8,not_available,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01928,novel-generated,not_available,declined,True,True
+9,correct,,oracle (gold evidence),financebench_id_01226,domain-relevant,incorrect,llm judge,False,True
+10,not_available,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00790,domain-relevant,not_available,declined,True,True
+11,incorrect,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04254,metrics-generated,correct,numeric match,False,False
+12,incorrect,unsure: llm answer doesn’t name what the gold answer says but may be plausible. Unsure due to lack of financial knowledge.,closed-book,financebench_id_01226,domain-relevant,incorrect,llm judge,True,True
+13,incorrect,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01328,domain-relevant,incorrect,llm judge,True,True
+14,correct,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01091,domain-relevant,correct,llm judge,True,True
+15,incorrect,partial:1 of 3,closed-book,financebench_id_01079,domain-relevant,not_available,declined,False,True
+16,correct,,"no chunking (whole filing, up to 200k tokens)",financebench_id_01226,domain-relevant,correct,llm judge,True,True
+17,correct,,oracle (gold evidence),financebench_id_04854,metrics-generated,correct,numeric match,True,False
+18,correct,,closed-book,financebench_id_00995,domain-relevant,correct,llm judge,True,True
+19,not_available,,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00591,novel-generated,not_available,declined,True,True
+20,correct,,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01474,novel-generated,correct,llm judge,True,True
+21,incorrect,"reasoning and full answer of the llm was correct and perfect but final answer was ""not available"" when the question states to explain why operating margin isn't relevant which applies to this case","no chunking (whole filing, up to 200k tokens)",financebench_id_00723,domain-relevant,not_available,declined,False,True
+22,incorrect,,"no chunking (whole filing, up to 200k tokens)",financebench_id_00283,novel-generated,incorrect,numeric mismatch,True,False
+23,correct,,"bge-base 512 tok, top 5",financebench_id_08135,metrics-generated,correct,numeric match,True,False
+24,not_available,,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00941,domain-relevant,not_available,declined,True,True
+25,correct,,"no chunking (whole filing, up to 200k tokens)",financebench_id_02608,metrics-generated,correct,numeric match,True,False
+26,correct,,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00995,domain-relevant,incorrect,llm judge,False,True
+27,incorrect,,"bge-base 512 tok, top 5",financebench_id_01328,domain-relevant,incorrect,llm judge,True,True
+28,correct,,"bge-base 512 tok, top 5",financebench_id_01912,novel-generated,correct,llm judge,True,True
+29,not_available,,oracle (gold evidence),financebench_id_00603,novel-generated,not_available,declined,True,True
+30,incorrect,,oracle (gold evidence),financebench_id_00299,novel-generated,correct,llm judge,False,True
