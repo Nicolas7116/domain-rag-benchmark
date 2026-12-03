@@ -1,0 +1,45 @@
+# RAGAS on FiQA (RQ4): faithfulness and answer relevancy of answers generated from each retrieval
+# setup's saved TEST run (runs/fiqa_test/, made by run_fiqa_test.py). Fixed before running; nothing
+# is tuned on these queries. All LLM calls are cached in data/cache/llm/.
+# Pilot:  .venv\Scripts\python.exe scripts\run_fiqa_ragas.py configs\fiqa_ragas.yaml --limit 5
+# Full:   .venv\Scripts\python.exe scripts\run_fiqa_ragas.py configs\fiqa_ragas.yaml
+
+seed: 42
+n_queries: 100              # fixed random sample of the 648 test queries
+top_k: 5                    # passages given to the LLM
+
+setups:                     # chosen to span retrieval quality (test nDCG@10 on all 648 queries)
+  - name: BM25              # 0.238
+    run_file: BM25.json
+  - name: BM25 + L12        # 0.330
+    run_file: BM25_plus_L12.json
+  - name: MiniLM            # 0.368
+    run_file: MiniLM.json
+  - name: bge-base          # 0.406
+    run_file: bge-base.json
+
+llm:                        # answer generation, same model and settings as FinanceBench
+  backend: azure
+  model: gpt-5.4-mini
+  temperature: null
+  max_tokens: 2000
+  reasoning_effort: low
+judge:                      # RAGAS judge; null = same as llm. Larger output limit: RAGAS asks for
+  backend: azure            # JSON lists of statements and verdicts
+  model: gpt-5.4-mini
+  temperature: null
+  max_tokens: 4000
+  reasoning_effort: low
+
+answer_prompt: >-
+  You answer personal finance and investing questions using the provided passages from a finance
+  Q&A forum. Base the answer only on the passages. If they do not help answer the question, say so
+  instead of answering from your own knowledge. Answer in at most five sentences.
+
+ragas_embeddings: BAAI/bge-base-en-v1.5   # for answer relevancy (local, no API cost)
+max_workers: 8
+timeout_s: 300
+
+runs_dir: runs/fiqa_test
+output: results/fiqa_ragas.csv
+output_answers: results/fiqa_ragas_answers.csv

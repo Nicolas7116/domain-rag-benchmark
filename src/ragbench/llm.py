@@ -58,19 +58,22 @@ class LLM:
         LLM_CACHE.mkdir(parents=True, exist_ok=True)
 
     # ---- cache --------------------------------------------------------------------------------
-    def _key(self, system: str, user: str) -> str:
+    def _key(self, system: str, user: str, salt=None) -> str:
         blob = json.dumps({"backend": self.backend, "model": self.model, "temperature": self.temperature,
                            "max_tokens": self.max_tokens, "num_ctx": self.num_ctx,
                            **({"reasoning_effort": self.reasoning_effort} if self.reasoning_effort else {}),
+                           **({"salt": salt} if salt is not None else {}),
                            "system": system, "user": user}, sort_keys=True)
         return hashlib.sha1(blob.encode("utf-8")).hexdigest()
 
     def complete(self, system: str, user: str) -> str:
         return self.complete_full(system, user)["text"]
 
-    def complete_full(self, system: str, user: str) -> dict:
-        """Returns {"text", "input_tokens", "output_tokens", "cached"}."""
-        path = LLM_CACHE / f"{self._key(system, user)}.json"
+    def complete_full(self, system: str, user: str, salt=None) -> dict:
+        """Returns {"text", "input_tokens", "output_tokens", "cached"}. `salt` only changes the cache
+        key: repeated samples of the same prompt (e.g. RAGAS asks the same prompt 3 times) get
+        separate cache entries instead of one copied answer."""
+        path = LLM_CACHE / f"{self._key(system, user, salt)}.json"
         if path.exists():
             self.cache_hits += 1
             return {**json.loads(path.read_text(encoding="utf-8")), "cached": True}

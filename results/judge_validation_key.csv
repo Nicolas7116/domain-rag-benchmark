@@ -1,0 +1,31 @@
+row_id,setting,financebench_id,question_type,verdict,scored_by
+1,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01936,novel-generated,incorrect,llm judge
+2,"bge-base 512 tok, top 5",financebench_id_01487,novel-generated,correct,llm judge
+3,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01328,domain-relevant,incorrect,llm judge
+4,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00917,domain-relevant,correct,llm judge
+5,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00859,novel-generated,correct,llm judge
+6,"bge-base 512 tok, top 5",financebench_id_00603,novel-generated,not_available,declined
+7,"no chunking (whole filing, up to 200k tokens)",financebench_id_00585,novel-generated,incorrect,llm judge
+8,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01928,novel-generated,not_available,declined
+9,oracle (gold evidence),financebench_id_01226,domain-relevant,incorrect,llm judge
+10,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00790,domain-relevant,not_available,declined
+11,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04254,metrics-generated,correct,numeric match
+12,closed-book,financebench_id_01226,domain-relevant,incorrect,llm judge
+13,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01328,domain-relevant,incorrect,llm judge
+14,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01091,domain-relevant,correct,llm judge
+15,closed-book,financebench_id_01079,domain-relevant,not_available,declined
+16,"no chunking (whole filing, up to 200k tokens)",financebench_id_01226,domain-relevant,correct,llm judge
+17,oracle (gold evidence),financebench_id_04854,metrics-generated,correct,numeric match
+18,closed-book,financebench_id_00995,domain-relevant,correct,llm judge
+19,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00591,novel-generated,not_available,declined
+20,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01474,novel-generated,correct,llm judge
+21,"no chunking (whole filing, up to 200k tokens)",financebench_id_00723,domain-relevant,not_available,declined
+22,"no chunking (whole filing, up to 200k tokens)",financebench_id_00283,novel-generated,incorrect,numeric mismatch
+23,"bge-base 512 tok, top 5",financebench_id_08135,metrics-generated,correct,numeric match
+24,"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00941,domain-relevant,not_available,declined
+25,"no chunking (whole filing, up to 200k tokens)",financebench_id_02608,metrics-generated,correct,numeric match
+26,"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00995,domain-relevant,incorrect,llm judge
+27,"bge-base 512 tok, top 5",financebench_id_01328,domain-relevant,incorrect,llm judge
+28,"bge-base 512 tok, top 5",financebench_id_01912,novel-generated,correct,llm judge
+29,oracle (gold evidence),financebench_id_00603,novel-generated,not_available,declined
+30,oracle (gold evidence),financebench_id_00299,novel-generated,correct,llm judge
