@@ -4,7 +4,7 @@ Web & Data Science (Politecnico di Milano), individual project #22.
 
 How well does general-purpose retrieval work on financial text, and which choices help? This repository compares lexical (BM25), dense and hybrid (RRF) retrieval, several embedding models and cross-encoder re-ranking on **FiQA-2018**, studies chunk size on the long filings behind **FinanceBench**, and measures whether retrieval quality carries over to LLM answers. The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
-## Results so far
+## Results
 
 **FiQA test split** (648 queries, each configuration run once; nDCG@10):
 
@@ -17,24 +17,41 @@ How well does general-purpose retrieval work on financial text, and which choice
 | Hybrid RRF, bge-base (tuned on dev) | **0.407** | 0.386 |
 
 - BM25, MiniLM and bge-base reproduce published values (0.236, 0.369, 0.407).
-- bge-base is significantly better than MiniLM and BM25 (paired t-test, Bonferroni-corrected).
+- The embedding model matters most: bge-base is significantly better than MiniLM and BM25 (paired t-test, Bonferroni-corrected).
 - Tuned hybrid helps MiniLM (+0.020) but not bge-base. Untuned RRF (k = 60, equal weights) is significantly worse.
 - Re-ranking helps only BM25 and adds about 600 ms per query.
-- Qwen3-Embedding-0.6B ties bge-base on dev (0.425 vs 0.421).
+- Qwen3-Embedding-0.6B scores 0.468 on test but does not beat bge-base on dev or train, which points to training-data overlap with the public test set.
 
-Files: `results/fiqa_test_final.csv`, `results/fiqa_test_significance.csv`.
+Files: `results/fiqa_test_final.csv`, `results/fiqa_test_significance.csv`, `results/fiqa_train_check.csv`.
 
-**Chunking on FinanceBench** (search inside each question's own filing, bge-base):
+**Chunking on FinanceBench** (search inside each question's own filing):
 
 ![chunking](results/figures/chunking_bge_hit.png)
 
-- **10-Ks:** small chunks rank the evidence first far more often. hit@1 is 0.24 at 128 tokens and 0.06 at 512; hit@5 stays at about 0.37.
-- **1024 tokens:** results drop, because bge-base reads only 512 tokens of each chunk.
-- **Short filings:** the gain from bigger chunks matches a random ranking.
+- The best chunk size depends on the model's input limit: bge-base (512-token limit) gets worse beyond 128 tokens on 10-Ks, while Qwen3-Embedding (32k) keeps improving up to 2048.
+- Compared at an equal token budget, small chunks have the highest hit rate but the lowest share of questions whose whole evidence is in the context. Qwen3 at 512–1024 tokens gives the highest full coverage (e.g. 0.473 vs 0.353 for bge-base at 5,120 tokens).
+- Hybrid with BM25 adds no significant coverage. Searching all 84 filings instead of the question's own lowers coverage for every retriever; Qwen3 puts the right filing on top for 67% of questions.
 
-Files: `results/financebench_chunking_retrieval.csv`, `results/financebench_chunking_overlap.csv`.
+Files: `results/financebench_chunking_*.csv`, `results/financebench_retrieval_extra.csv`.
 
-**Generation** (FinanceBench answer correctness, RAGAS on FiQA): in progress.
+**Answers on FinanceBench** (gpt-5.4-mini, 150 questions per setting):
+
+| Setting | Context tokens | Correct | Not available | Wrong |
+|---|---|---|---|---|
+| Closed-book | 150 | 0.387 | 0.240 | 0.373 |
+| bge-base 512 tokens, top 5 | 2,800 | 0.440 | 0.440 | 0.120 |
+| Qwen3 1024 tokens, top 5 | 5,300 | **0.567** | 0.287 | 0.147 |
+| Whole filing | 89,600 | 0.800 | 0.053 | 0.147 |
+| Oracle (gold evidence) | 710 | 0.807 | 0.067 | 0.127 |
+
+- Retrieval is the bottleneck: accuracy follows how much of the gold evidence reaches the model.
+- Qwen3 1024 × 5 is significantly better than bge-base 512 × 5 (McNemar, Bonferroni-corrected). The whole filing matches the oracle at about 17× the tokens.
+- RAG cuts wrong answers from 37% to 9–15% by saying "not available".
+- The LLM judge agrees with a human on 80% of 30 blind answers (Cohen's κ 0.69) and was never more lenient.
+
+**RAGAS on FiQA** (100 test queries): faithfulness 0.93–0.95 and answer relevancy 0.69–0.75 for retrievers from nDCG@10 0.23 to 0.42, with no significant differences. Reference-free metrics barely respond to retrieval quality.
+
+Files: `results/financebench_generation.csv`, `results/judge_validation.csv`, `results/fiqa_ragas.csv`.
 
 ## Setup
 
@@ -109,12 +126,25 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 | Sizes 128–1024, bge-base / MiniLM / BM25 | `run_chunking_retrieval.py configs\financebench_chunking.yaml` |
 | Overlap at 128 tokens | `run_chunking_retrieval.py configs\financebench_chunking_overlap.yaml` |
 | Qwen3-Embedding, sizes up to 2048 | `run_chunking_retrieval.py configs\financebench_chunking_qwen3.yaml` |
+| Equal token budget (evidence coverage) | `run_chunking_budget.py configs\financebench_chunking_budget.yaml` |
+| Hybrid and open-corpus checks | `run_financebench_retrieval_extra.py configs\financebench_retrieval_extra.yaml` |
 | Figure | `plot_chunking.py` |
 
 **FinanceBench answers** (needs `.env`). Run the pilot with `--limit 5` first:
 ```
 .venv\Scripts\python.exe scripts\run_financebench_generation.py configs\financebench_generation.yaml --limit 5
 .venv\Scripts\python.exe scripts\run_financebench_generation.py configs\financebench_generation.yaml
+```
+
+**Judge validation** (hand-grade a blind sample, then score agreement):
+```
+.venv\Scripts\python.exe scripts\make_judge_sample.py
+.venv\Scripts\python.exe scripts\score_judge_validation.py
+```
+
+**RAGAS on FiQA** (needs `.env` and the saved test runs; pilot with `--limit 5`):
+```
+.venv\Scripts\python.exe scripts\run_fiqa_ragas.py configs\fiqa_ragas.yaml
 ```
 
 ## Repository layout
@@ -131,6 +161,7 @@ src/ragbench/
   chunking.py    token-based chunking and gold-evidence location
   llm.py         LLM client (Azure / Gemini / Ollama) with a disk cache
   answers.py     answer prompts, numeric scoring, LLM judge
+  ragas_llm.py   RAGAS adapter over the cached LLM client
 scripts/      experiment and check scripts (see above)
 results/      result tables (CSV) and figures
 docs/         plan
@@ -139,6 +170,6 @@ docs/         plan
 ## Notes
 
 - **Seeds:** seed 42 everywhere.
-- **Test split:** used only for final runs (`results/fiqa_test_log.txt`).
+- **Test split:** used only for final runs (`results/fiqa_test_log.txt`); the train split only for the Qwen3 overlap diagnostic.
 - **Licences:** FinanceBench is CC-BY-NC-4.0 and is used for coursework only.
-- **Possible pre-training overlap:** the embedding models may have seen FiQA-like text during pre-training, and recent LLMs may have seen the public filings. The closed-book setting measures the latter.
+- **Possible pre-training overlap:** the embedding models may have seen FiQA-like text during pre-training, and recent LLMs may have seen the public filings. The closed-book setting measures the latter. FinanceBench has no dev split, so its settings are chosen on the same 150 questions.
