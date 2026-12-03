@@ -8,12 +8,12 @@
 
 seed: 42
 
-llm:                        # TO FILL after the Azure check
+llm:                        # Azure, gpt-5.4-mini: quota 500K tokens/min, 500 requests/min (checked 3 Dec 2026)
   backend: azure            # azure | gemini | ollama
-  model: CHANGE-ME          # azure: the DEPLOYMENT name; gemini: e.g. a Flash model id; ollama: qwen2.5:3b
-  temperature: 0.0          # null for models that reject it (GPT-5 family reasoning models)
-  max_tokens: 800           # output limit; for reasoning models it includes hidden reasoning tokens (use ~2000)
-  reasoning_effort: null    # GPT-5 family: minimal | low | medium | high (low is enough here); null otherwise
+  model: gpt-5.4-mini       # the Azure DEPLOYMENT name (change it if you named the deployment differently)
+  temperature: null         # GPT-5 family reasoning models reject a temperature
+  max_tokens: 2000          # output limit; includes the hidden reasoning tokens
+  reasoning_effort: low     # minimal | low | medium | high; low is enough to read excerpts and do one calculation
   rpm: null                 # requests per minute cap for free tiers, e.g. 10
 judge: null                 # null = same model as llm; or a block like llm, ideally a stronger model
                             # (judge calls are short, so a flagship judge is cheap)
@@ -40,9 +40,13 @@ settings:
     chunk_tokens: 512
     overlap: 0.0
     top_k: 5
-  - name: no chunking (first 32k tokens)
+  - name: no chunking (whole filing, up to 200k tokens)
     kind: full_doc
-    max_context_tokens: 32000   # set from the model's context window; a 10-K is ~90k tokens on average
+    # Filings: median 84k bge tokens, max 328k; 13.6M tokens in total over the 150 questions.
+    # 200k keeps a margin under the model's input limit (to confirm on the model card); only filings
+    # longer than that are cut (36 questions have filings over 120k, 2 over 250k). The `hit` column
+    # says whether the evidence was inside the part given. Most of the cost of the run is here.
+    max_context_tokens: 200000
     skip: false
 
 output: results/financebench_generation.csv
