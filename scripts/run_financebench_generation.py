@@ -95,6 +95,9 @@ for d in sorted(fb["doc_name"].unique()):
 coverage = evidence_coverage  # shared with run_chunking_budget.py (ragbench.chunking)
 
 
+DOC_SHARE = {}  # open-corpus settings: (setting, question id) -> share of the context from the right filing
+
+
 def retrieval_contexts(s):
     """{question id: (list of chunk texts, hit, coverage)} for a retrieval setting."""
     size, overlap, k = s["chunk_tokens"], s.get("overlap", 0.0), s["top_k"]
@@ -110,15 +113,26 @@ def retrieval_contexts(s):
     q = model.encode([s.get("query_prefix", "") + x for x in fb["question"]], batch_size=16,
                      normalize_embeddings=True, convert_to_tensor=True).to(device=device, dtype=emb.dtype)
     out = {}
+    flat_doc = [d for d in doc_names for _ in spans[d]]
+    flat_span = [sp for d in doc_names for sp in spans[d]]
     with torch.no_grad():
         for qi, r in enumerate(fb.itertuples()):
             a, b = offsets[r.doc_name]
-            top = torch.topk((emb[a:b] @ q[qi]).float(), min(k, b - a)).indices.cpu().tolist()
-            chosen = [spans[r.doc_name][i] for i in top]
+            if s.get("open_corpus"):
+                # open corpus: search all chunks of all 84 filings; each excerpt is labelled with its
+                # source filing (as document metadata would be), so the model can see a wrong
+                # company or year. hit / coverage count only chunks of the question's own filing.
+                top = torch.topk((emb @ q[qi]).float(), k).indices.cpu().tolist()
+                chosen = [flat_span[i] for i in top if flat_doc[i] == r.doc_name]
+                ctx = [f"(source: {flat_doc[i]}) {texts[i]}" for i in top]
+                DOC_SHARE[(s["name"], r.financebench_id)] = round(len(chosen) / len(top), 3)
+            else:
+                top = [a + i for i in torch.topk((emb[a:b] @ q[qi]).float(), min(k, b - a)).indices.cpu().tolist()]
+                chosen = [flat_span[i] for i in top]
+                ctx = [texts[i] for i in top]
             hit = any(is_relevant(c, cp, cfg["min_overlap"]) for c in chosen
                       for piece in spans_by_q[r.financebench_id] for cp in piece)
-            out[r.financebench_id] = ([texts[a + i] for i in top], hit,
-                                      coverage(chosen, spans_by_q[r.financebench_id]))
+            out[r.financebench_id] = (ctx, hit, coverage(chosen, spans_by_q[r.financebench_id]))
     del model, emb
     if device == "cuda":
         torch.cuda.empty_cache()
@@ -200,7 +214,9 @@ for s in cfg["settings"]:
     system = CLOSED_BOOK_SYSTEM if s["kind"] == "closed_book" else ANSWER_SYSTEM
     for i, r in enumerate(fb.itertuples(), 1):
         contexts, hit, cov = ctx[r.financebench_id]
-        res = gen.complete_full(system, user_prompt(r.question, contexts, None if contexts is None else r.doc_name))
+        # open corpus: the filing is not named in the prompt (each excerpt carries its own source)
+        doc_label = None if (contexts is None or s.get("open_corpus")) else r.doc_name
+        res = gen.complete_full(system, user_prompt(r.question, contexts, doc_label))
         text = res["text"]
         numeric = is_numeric_gold(r.answer)
         if is_not_available(text):
@@ -215,6 +231,7 @@ for s in cfg["settings"]:
         answer_rows.append({"setting": name, "financebench_id": r.financebench_id, "doc_type": r.doc_type,
                             "question_type": r.question_type, "numeric_gold": numeric, "hit": hit,
                             "evidence_coverage": cov,
+                            "right_filing_share": DOC_SHARE.get((name, r.financebench_id), ""),
                             "verdict": verdict, "correct": verdict == "correct", "scored_by": reason,
                             "gold": r.answer, "final_answer": final_answer(text), "answer": text,
                             "input_tokens": res.get("input_tokens"), "output_tokens": res.get("output_tokens"),

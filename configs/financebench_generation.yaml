@@ -77,6 +77,23 @@ settings:
     overlap: 0.0
     top_k: 5
     skip: false
+  - name: Qwen3 1024 tok, top 5, open corpus
+    # Search over ALL 84 filings (not just the question's own); each excerpt is labelled with its
+    # source filing and the prompt does not name the filing. Retrieval check
+    # (run_financebench_retrieval_extra.py): full coverage at 5,120 tokens 0.347 vs 0.473 in the
+    # single-document setting; right filing on top for 67% of questions. Tests whether wrong-company
+    # or wrong-year context leads to wrong answers or to "not available".
+    kind: retrieval
+    open_corpus: true
+    retriever: Qwen/Qwen3-Embedding-0.6B
+    query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+    max_seq_length: 4096
+    dtype: bf16
+    batch_size: 4
+    chunk_tokens: 1024
+    overlap: 0.0
+    top_k: 5
+    skip: false   # pre-flight done, user go 3 Dec 2026 (~$0.75)
   - name: no chunking (whole filing, up to 200k tokens)
     kind: full_doc
     # Filings: median 84k bge tokens, max 328k; 13.6M tokens in total over the 150 questions.
