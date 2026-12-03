@@ -1,0 +1,29 @@
+# Diagnostic, not a result to tune on: each model on the FiQA TRAIN split (5,500 queries).
+# Why: Qwen3-Embedding rose from dev to test (0.425 -> 0.468) while every other model dropped
+# (bge 0.421 -> 0.406, MiniLM 0.387 -> 0.368). If a model was trained on FiQA data, it scores
+# unusually high on the split it saw. Comparing train / dev / test per model shows whether the
+# Qwen3 test number is inflated by training-data overlap. Corpus embeddings are cached, so only
+# the 5,500 queries are encoded (a few minutes).
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_baselines.py configs\fiqa_train_check.yaml
+
+seed: 42
+split: train
+k: 100
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null
+
+dense:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    query_prefix: ""
+  - name: BAAI/bge-base-en-v1.5
+    query_prefix: "Represent this sentence for searching relevant passages: "
+  - name: Qwen/Qwen3-Embedding-0.6B
+    query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+    max_seq_length: 512
+    dtype: bf16
+    batch_size: 16
+
+output: results/fiqa_train_check.csv

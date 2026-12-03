@@ -39,9 +39,12 @@ CLOSED_BOOK_SYSTEM = (
 JUDGE_SYSTEM = (
     "You grade answers to financial questions against a gold answer. Reply with JSON only: "
     '{"verdict": "correct" | "incorrect" | "not_available", "reason": "<one short sentence>"}. '
-    "correct: the answer states the same conclusion and the same key figures as the gold answer "
-    "(differences from rounding, about 1%, or from units and formatting are fine; extra correct "
-    "detail is fine). incorrect: a different conclusion, a wrong key figure, or a missing key part. "
+    "Grade what the question asks for. correct: the answer gives the same conclusion as the gold "
+    "answer and, where the question asks for a figure, the same figure (differences from rounding, "
+    "about 1%, or from units and formatting are fine). Supporting figures or reasons in the gold "
+    "answer that the question does not ask for are not required, and extra correct detail is fine; "
+    "but a figure the answer does state must not contradict the gold answer. incorrect: a different "
+    "conclusion, a wrong or contradicting figure, or a missing part that the question asks for. "
     "not_available: the answer says the information is not available or declines to answer.")
 
 

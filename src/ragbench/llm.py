@@ -74,8 +74,10 @@ class LLM:
         if path.exists():
             self.cache_hits += 1
             return {**json.loads(path.read_text(encoding="utf-8")), "cached": True}
+        t0 = time.time()
         out = self._call_with_retries(system, user)
         record = {"backend": self.backend, "model": self.model, **out,
+                  "latency_s": round(time.time() - t0, 2),  # includes any retry waits
                   "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
         tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
         tmp.write_text(json.dumps(record), encoding="utf-8")
@@ -107,7 +109,12 @@ class LLM:
     def _call_azure(self, system, user):
         if self._client is None:
             _load_env()
-            endpoint = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/")
+            from urllib.parse import urlparse
+
+            # keep only scheme + host: the portal often shows a full URL such as
+            # https://<resource>.services.ai.azure.com/openai/v1/responses
+            u = urlparse(os.environ["AZURE_OPENAI_ENDPOINT"].strip())
+            endpoint = f"{u.scheme}://{u.netloc}"
             key = os.environ["AZURE_OPENAI_API_KEY"]
             version = os.environ.get("AZURE_OPENAI_API_VERSION")
             if version:

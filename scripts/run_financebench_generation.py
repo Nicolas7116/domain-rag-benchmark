@@ -91,8 +91,26 @@ for d in sorted(fb["doc_name"].unique()):
     del loc
 
 # ---- contexts per setting ------------------------------------------------------------------
+def coverage(chosen, pieces):
+    """Share of the gold evidence covered by the given word ranges together (0-1), averaged over
+    a question's evidence pieces (best copy per piece). Unlike `hit` (one chunk mostly inside the
+    evidence), this shows whether the context holds the WHOLE evidence: a 128-token chunk with
+    the top of a long financial statement is a hit but covers only a small part of it."""
+    merged = []
+    for a, z in sorted(chosen):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], z)
+        else:
+            merged.append([a, z])
+    per_piece = []
+    for piece in pieces:
+        per_piece.append(max(sum(min(z, cz) - max(a, ca) for a, z in merged if min(z, cz) > max(a, ca))
+                             / max(1, cz - ca) for ca, cz in piece))
+    return round(float(np.mean(per_piece)), 3) if per_piece else None
+
+
 def retrieval_contexts(s):
-    """{question id: (list of chunk texts, hit)} for a retrieval setting."""
+    """{question id: (list of chunk texts, hit, coverage)} for a retrieval setting."""
     size, overlap, k = s["chunk_tokens"], s.get("overlap", 0.0), s["top_k"]
     spans = {d: chunk_spans(docs[d]["lengths"], size, overlap) for d in doc_names}
     chunk_ids = [f"{d}|{size}|{overlap}|{i}" for d in doc_names for i in range(len(spans[d]))]
@@ -113,7 +131,8 @@ def retrieval_contexts(s):
             chosen = [spans[r.doc_name][i] for i in top]
             hit = any(is_relevant(c, cp, cfg["min_overlap"]) for c in chosen
                       for piece in spans_by_q[r.financebench_id] for cp in piece)
-            out[r.financebench_id] = ([texts[a + i] for i in top], hit)
+            out[r.financebench_id] = ([texts[a + i] for i in top], hit,
+                                      coverage(chosen, spans_by_q[r.financebench_id]))
     del model, emb
     if device == "cuda":
         torch.cuda.empty_cache()
@@ -123,9 +142,9 @@ def retrieval_contexts(s):
 def contexts_for(s):
     kind = s["kind"]
     if kind == "closed_book":
-        return {r.financebench_id: (None, None) for r in fb.itertuples()}
+        return {r.financebench_id: (None, None, None) for r in fb.itertuples()}
     if kind == "oracle":
-        return {r.financebench_id: ([e["evidence_text"] for e in r.evidence], True) for r in fb.itertuples()}
+        return {r.financebench_id: ([e["evidence_text"] for e in r.evidence], True, 1.0) for r in fb.itertuples()}
     if kind == "full_doc":
         out = {}
         for r in fb.itertuples():
@@ -134,7 +153,8 @@ def contexts_for(s):
             # hit: the evidence lies inside the part of the filing that was given
             hit = any(is_relevant((0, end), cp, cfg["min_overlap"])
                       for piece in spans_by_q[r.financebench_id] for cp in piece)
-            out[r.financebench_id] = ([" ".join(docs[r.doc_name]["raw"][:end])], hit)
+            out[r.financebench_id] = ([" ".join(docs[r.doc_name]["raw"][:end])], hit,
+                                      coverage([(0, end)], spans_by_q[r.financebench_id]))
         return out
     if kind == "retrieval":
         return retrieval_contexts(s)
@@ -173,9 +193,15 @@ def summarise(rows):
                         "not_available": round(float(np.mean([x["verdict"] == "not_available" for x in sel])), 4),
                         "hit_rate": round(len(hits) / len(sel), 4) if (hits or miss) else "",
                         "accuracy_if_hit": acc(hits), "accuracy_if_miss": acc(miss),
+                        # coverage: share of the gold evidence inside the context (whole evidence = 1)
+                        "mean_coverage": round(float(np.mean(covs)), 3) if (covs := [x["evidence_coverage"] for x in sel if x["evidence_coverage"] is not None]) else "",
+                        "full_coverage_rate": round(float(np.mean([c >= 0.9 for c in covs])), 4) if covs else "",
+                        "accuracy_if_full_coverage": acc([x for x in sel if (x["evidence_coverage"] or 0) >= 0.9]) if covs else "",
                         "mean_input_tokens": round(float(np.mean([x["input_tokens"] or 0 for x in sel])), 1),
                         "total_input_tokens": int(sum(x["input_tokens"] or 0 for x in sel)),
-                        "total_output_tokens": int(sum(x["output_tokens"] or 0 for x in sel))})
+                        "total_output_tokens": int(sum(x["output_tokens"] or 0 for x in sel)),
+                        "median_latency_s": round(float(np.median([x["latency_s"] for x in sel if x["latency_s"] is not None])), 2)
+                        if any(x["latency_s"] is not None for x in sel) else ""})
     return out
 
 
@@ -187,7 +213,7 @@ for s in cfg["settings"]:
     ctx = contexts_for(s)
     system = CLOSED_BOOK_SYSTEM if s["kind"] == "closed_book" else ANSWER_SYSTEM
     for i, r in enumerate(fb.itertuples(), 1):
-        contexts, hit = ctx[r.financebench_id]
+        contexts, hit, cov = ctx[r.financebench_id]
         res = gen.complete_full(system, user_prompt(r.question, contexts, None if contexts is None else r.doc_name))
         text = res["text"]
         numeric = is_numeric_gold(r.answer)
@@ -202,9 +228,11 @@ for s in cfg["settings"]:
             verdict, reason = parse_judge(j["text"]), "llm judge"
         answer_rows.append({"setting": name, "financebench_id": r.financebench_id, "doc_type": r.doc_type,
                             "question_type": r.question_type, "numeric_gold": numeric, "hit": hit,
+                            "evidence_coverage": cov,
                             "verdict": verdict, "correct": verdict == "correct", "scored_by": reason,
                             "gold": r.answer, "final_answer": final_answer(text), "answer": text,
-                            "input_tokens": res.get("input_tokens"), "output_tokens": res.get("output_tokens")})
+                            "input_tokens": res.get("input_tokens"), "output_tokens": res.get("output_tokens"),
+                            "latency_s": res.get("latency_s")})
         if i % 25 == 0:
             print(f"  {i}/{len(fb)} (new calls {gen.calls}, cached {gen.cache_hits})", flush=True)
     write("output_answers", answer_rows)
@@ -215,10 +243,14 @@ for s in cfg["settings"]:
           f"input tokens {sum(x['input_tokens'] or 0 for x in a):,}", flush=True)
 
 print()
-print(f"{'setting':34s} {'group':>7s} {'n':>4s} {'acc':>6s} {'n/a':>6s} {'hit':>6s} {'acc|hit':>8s} {'acc|miss':>8s} {'in_tok':>9s}")
+print(f"{'setting':46s} {'group':>7s} {'n':>4s} {'acc':>6s} {'n/a':>6s} {'hit':>6s} {'cover':>6s} "
+      f"{'full':>6s} {'acc|full':>8s} {'in_tok':>10s}")
 for r in summarise(answer_rows):
     f = lambda v: f"{v:.3f}" if isinstance(v, float) else str(v)  # noqa: E731
-    print(f"{r['setting']:34s} {r['group']:>7s} {r['n']:4d} {f(r['accuracy']):>6s} {f(r['not_available']):>6s} "
-          f"{f(r['hit_rate']):>6s} {f(r['accuracy_if_hit']):>8s} {f(r['accuracy_if_miss']):>8s} {r['total_input_tokens']:9,d}")
+    print(f"{r['setting']:46s} {r['group']:>7s} {r['n']:4d} {f(r['accuracy']):>6s} {f(r['not_available']):>6s} "
+          f"{f(r['hit_rate']):>6s} {f(r['mean_coverage']):>6s} {f(r['full_coverage_rate']):>6s} "
+          f"{f(r['accuracy_if_full_coverage']):>8s} {r['total_input_tokens']:10,d}")
+print("cover = mean share of the gold evidence inside the context; full = share of questions with "
+      ">= 90% of it; acc|full = accuracy on those questions")
 print(f"\nLLM calls: new {gen.calls}, from cache {gen.cache_hits}")
 print(f"written: {ROOT / cfg['output']}\n         {ROOT / cfg['output_answers']}")
