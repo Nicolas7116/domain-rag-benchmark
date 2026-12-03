@@ -66,8 +66,14 @@ for s in cfg["setups"]:
 # ---- answers -------------------------------------------------------------------------------
 gen = llm_from_config(cfg["llm"])
 SYSTEM = cfg["answer_prompt"]
-_DECLINE = re.compile(r"\b(do(es)? not (contain|provide|address|answer|help)|not (enough|sufficient) "
-                      r"information|cannot (answer|determine))", re.I)
+_A = "(?:'|’)"  # straight or curly apostrophe
+# "declined": the answer says the passages do not answer the question (approximate, regex-based)
+_DECLINE = re.compile(
+    rf"\b(?:can{_A}?not|can{_A}t|unable to|not able to) (?:reliably )?"
+    rf"(?:determine|identify|answer|tell|say|name|confirm|recommend)"
+    rf"|\b(?:do|does)(?:n{_A}t| not) (?:really |directly |clearly )?"
+    rf"(?:contain|provide|address|answer|help|mention|name|identify|compare|say|specify)"
+    r"|\bnot (?:enough|sufficient) information", re.I)
 
 
 def user_msg(q, passages):
@@ -81,7 +87,7 @@ for name, top in setups.items():
         ctx = [doc_text[d] for d in top[q]]
         res = gen.complete_full(SYSTEM, user_msg(queries[q], ctx))
         rows.append({"setup": name, "query_id": q, "question": queries[q], "contexts": ctx,
-                     "answer": res["text"], "declined": bool(_DECLINE.search(res["text"])),
+                     "answer": res["text"], "declined_regex": bool(_DECLINE.search(res["text"])),
                      "input_tokens": res.get("input_tokens"), "output_tokens": res.get("output_tokens")})
     print(f"  done (new calls so far {gen.calls}, cached {gen.cache_hits})", flush=True)
 
@@ -113,6 +119,9 @@ for name in setups:
     for r, (_, sr) in zip(sel, res.iterrows()):
         r["faithfulness"] = sr.get("faithfulness")
         r["answer_relevancy"] = sr.get("answer_relevancy")
+        # declined = RAGAS's own judge found the answer non-committal: ResponseRelevancy is then
+        # exactly 0 (otherwise it is a mean cosine similarity, practically never 0)
+        r["declined"] = r["answer_relevancy"] == 0
 
 # ---- retrieval quality on the same queries, summary, outputs ---------------------------------
 summary = []
@@ -124,10 +133,16 @@ for s in cfg["setups"]:
     sel = [r for r in rows if r["setup"] == name]
     f = np.array([r["faithfulness"] for r in sel], dtype=float)
     a = np.array([r["answer_relevancy"] for r in sel], dtype=float)
+    d = np.array([r["declined"] for r in sel], dtype=bool)
     summary.append({"setup": name, "n": len(sel), "ndcg@10_sample": round(float(nd), 4),
                     "faithfulness": round(float(np.nanmean(f)), 4), "faithfulness_failed": int(np.isnan(f).sum()),
                     "answer_relevancy": round(float(np.nanmean(a)), 4), "relevancy_failed": int(np.isnan(a).sum()),
                     "declined_rate": round(float(np.mean([r["declined"] for r in sel])), 4),
+                    "declined_regex_rate": round(float(np.mean([r["declined_regex"] for r in sel])), 4),
+                    # RAGAS gives answer relevancy 0 to non-committal answers, so relevancy partly
+                    # measures the decline rate; these two are on the answered questions only
+                    "faithfulness_answered": round(float(np.nanmean(f[~d])), 4) if (~d).any() else "",
+                    "relevancy_answered": round(float(np.nanmean(a[~d])), 4) if (~d).any() else "",
                     "answer_input_tokens": int(sum(r["input_tokens"] or 0 for r in sel))})
 
 for key, data in (("output", summary), ("output_answers", rows)):
@@ -140,10 +155,14 @@ for key, data in (("output", summary), ("output_answers", rows)):
         w.writeheader()
         w.writerows(flat)
 
-print(f"\n{'setup':16s} {'nDCG@10':>8s} {'faithful':>9s} {'relevancy':>10s} {'declined':>9s} {'failed f/r':>11s}")
+fmt = lambda v: f"{v:.3f}" if isinstance(v, float) else "-"  # noqa: E731
+print(f"\n{'setup':16s} {'nDCG@10':>8s} {'faithful':>9s} {'relevancy':>10s} {'declined':>9s} "
+      f"{'faith|ans':>10s} {'rel|ans':>8s} {'failed f/r':>11s}")
 for s in summary:
     print(f"{s['setup']:16s} {s['ndcg@10_sample']:8.3f} {s['faithfulness']:9.3f} {s['answer_relevancy']:10.3f} "
-          f"{s['declined_rate']:9.3f} {s['faithfulness_failed']:>5d}/{s['relevancy_failed']}")
+          f"{s['declined_rate']:9.3f} {fmt(s['faithfulness_answered']):>10s} {fmt(s['relevancy_answered']):>8s} "
+          f"{s['faithfulness_failed']:>5d}/{s['relevancy_failed']}")
+print("faith|ans, rel|ans: on answered questions only (RAGAS scores a declined answer's relevancy as 0)")
 print(f"\nLLM calls: answers new {gen.calls} / cached {gen.cache_hits}; "
       f"RAGAS new {judge.calls if judge is not gen else 'incl.'} / cached {judge.cache_hits if judge is not gen else ''}")
 print(f"written: {ROOT / cfg['output']}\n         {ROOT / cfg['output_answers']}")
