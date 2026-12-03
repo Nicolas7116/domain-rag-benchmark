@@ -1,0 +1,27 @@
+# Qwen3-Embedding-0.6B on the FiQA dev split (no test labels). A newer, stronger embedding model
+# added for RQ2 next to MiniLM and bge-base. BM25 is re-run from cache only to keep the table complete.
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_baselines.py configs\fiqa_dev_qwen3.yaml
+# Expect roughly 15-40 minutes for the first run (57k passages; the model is 6x larger than bge-base).
+
+seed: 42
+split: dev
+k: 100
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null
+
+dense:
+  - name: Qwen/Qwen3-Embedding-0.6B
+    # Query instruction copied from the model card (generic web-search retrieval task), not tuned.
+    # Passages get no instruction.
+    query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+    max_seq_length: 512     # same input limit as bge-base on FiQA (few passages are longer); saves memory
+    dtype: bf16             # fp16 can overflow in decoder-based embedders
+    batch_size: 16
+    reference_ndcg10: null  # to look up: MTEB leaderboard, FiQA2018, Qwen3-Embedding-0.6B
+
+reference_ndcg10_bm25: 0.236
+
+output: results/fiqa_dev_qwen3.csv

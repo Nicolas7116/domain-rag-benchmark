@@ -50,7 +50,7 @@ from ragbench.chunking import (EvidenceLocator, chunk_spans, is_relevant,  # noq
                                split_words, token_lengths)
 from ragbench.data import load_financebench  # noqa: E402
 from ragbench.filings import document_text  # noqa: E402
-from ragbench.retrieval import _corpus_embeddings, bm25_index  # noqa: E402
+from ragbench.retrieval import _corpus_embeddings, bm25_index, load_encoder  # noqa: E402
 
 cfg_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "configs" / "financebench_chunking.yaml"
 cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
@@ -206,14 +206,15 @@ def write_results():
 for ret in cfg["retrievers"]:
     label = ret["label"]
     if ret["kind"] == "dense":
-        from sentence_transformers import SentenceTransformer
-
-        model = SentenceTransformer(ret["name"], device=device)
-        if device == "cuda":
-            model.half()
-        tokenizer = model.tokenizer
+        model, _ = load_encoder(ret["name"], ret.get("max_seq_length"), ret.get("dtype", "fp16"))
+        # chunk_tokenizer: measure chunk size with another model's tokenizer, so this model gets
+        # exactly the same chunks (e.g. Qwen3 on the bge-token chunks). Truncation is then checked
+        # with this model's own tokenizer below.
+        tokenizer = (AutoTokenizer.from_pretrained(ret["chunk_tokenizer"]) if ret.get("chunk_tokenizer")
+                     else model.tokenizer)
         max_tokens = model.max_seq_length
-        print(f"\n{label}: input limit {max_tokens} tokens", flush=True)
+        print(f"\n{label}: input limit {max_tokens} tokens, chunks measured with "
+              f"{ret.get('chunk_tokenizer') or 'its own tokenizer'}", flush=True)
     else:
         tokenizer = AutoTokenizer.from_pretrained(ret["tokenizer"])
         max_tokens = None
@@ -228,7 +229,14 @@ for ret in cfg["retrievers"]:
             t0 = time.time()
             spans, texts = chunk_corpus(lengths_by_doc, size, overlap)
             n_chunks = sum(len(v) for v in spans.values())
-            if max_tokens:
+            if max_tokens and ret.get("chunk_tokenizer"):
+                # chunks were measured with another tokenizer: count with the model's own one
+                over = 0
+                for d in doc_names:
+                    ids = model.tokenizer(texts[d], add_special_tokens=True)["input_ids"]
+                    over += sum(len(i) > max_tokens for i in ids)
+                trunc_share = over / n_chunks
+            elif max_tokens:
                 # tokens of a chunk = sum of its words' tokens + 2 special tokens
                 over = sum(int(lengths_by_doc[d][a:b].sum()) + 2 > max_tokens
                            for d in doc_names for a, b in spans[d])
@@ -242,14 +250,14 @@ for ret in cfg["retrievers"]:
             if ret["kind"] == "dense":
                 chunk_ids = [f"{d}|{size}|{overlap}|{i}" for d in doc_names for i in range(len(spans[d]))]
                 chunk_texts = [t for d in doc_names for t in texts[d]]
-                emb = _corpus_embeddings(model, ret["name"], chunk_ids, chunk_texts,
-                                         ret["batch_size"]).to(device)
+                bs = (ret.get("batch_sizes") or {}).get(size, ret["batch_size"])  # smaller for long chunks
+                emb = _corpus_embeddings(model, ret["name"], chunk_ids, chunk_texts, bs).to(device)
                 offsets, pos = {}, 0
                 for d in doc_names:
                     offsets[d] = (pos, pos + len(spans[d]))
                     pos += len(spans[d])
                 q_emb = model.encode([ret["query_prefix"] + q["query"] for q in questions],
-                                     batch_size=64, normalize_embeddings=True,
+                                     batch_size=16, normalize_embeddings=True,
                                      convert_to_tensor=True).to(device=device, dtype=emb.dtype)
                 with torch.no_grad():
                     for qi, q in enumerate(questions):

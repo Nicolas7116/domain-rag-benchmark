@@ -64,9 +64,11 @@ bm_run = cached("bm25", {"split": cfg["split"], "k": cfg["k"], **bm}, lambda: bm
 results.append(("BM25", evaluate_run(bm_run, qrels), cfg.get("reference_ndcg10_bm25")))
 
 for m in cfg["dense"]:
-    run = cached(m["name"], {"split": cfg["split"], "k": cfg["k"], "prefix": m["query_prefix"]},
-                 lambda m=m: dense_run(m["name"], doc_ids, doc_texts, queries,
-                                       query_prefix=m["query_prefix"], k=cfg["k"]))
+    # optional per-model settings (e.g. Qwen3-Embedding): input limit, precision, batch size
+    extra = {key: m[key] for key in ("max_seq_length", "dtype", "batch_size") if key in m}
+    run = cached(m["name"], {"split": cfg["split"], "k": cfg["k"], "prefix": m["query_prefix"], **extra},
+                 lambda m=m, extra=extra: dense_run(m["name"], doc_ids, doc_texts, queries,
+                                                    query_prefix=m["query_prefix"], k=cfg["k"], **extra))
     results.append((m["name"], evaluate_run(run, qrels), m.get("reference_ndcg10")))
 
 print()

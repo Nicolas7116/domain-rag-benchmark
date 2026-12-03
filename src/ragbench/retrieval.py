@@ -66,43 +66,61 @@ def bm25_run(doc_ids, doc_texts, queries, k=100, k1=1.2, b=0.75, stemmer=None):
     return run
 
 
-def _corpus_embeddings(model, model_name, doc_ids, doc_texts, batch_size):
-    """Embed the corpus once and cache it to disk (float16 .npy)."""
+def load_encoder(model_name, max_seq_length=None, dtype="fp16"):
+    """Load a sentence-transformers model on the GPU (if any).
+
+    dtype: "fp16" (default, used for MiniLM and bge) or "bf16" (safer for decoder-based embedders
+    such as Qwen3-Embedding, whose activations can overflow in fp16). max_seq_length overrides the
+    model's input limit (longer inputs are truncated by the model).
+    """
+    from sentence_transformers import SentenceTransformer
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = SentenceTransformer(model_name, device=device)
+    if max_seq_length:
+        model.max_seq_length = int(max_seq_length)
+    if device == "cuda":
+        model.to(torch.bfloat16 if dtype == "bf16" else torch.float16)
+    return model, device
+
+
+def _corpus_embeddings(model, model_name, doc_ids, doc_texts, batch_size, tag=""):
+    """Embed the corpus once and cache it to disk (float16 .npy). `tag` separates caches of the
+    same model with different settings (e.g. a non-default input limit)."""
     EMB_CACHE.mkdir(parents=True, exist_ok=True)
-    path = EMB_CACHE / f"{_safe(model_name)}_{_fingerprint(doc_ids)}.npy"
+    path = EMB_CACHE / f"{_safe(model_name)}{tag}_{_fingerprint(doc_ids)}.npy"
     if path.exists():
         arr = np.load(path)
     else:
         arr = model.encode(doc_texts, batch_size=batch_size, normalize_embeddings=True,
-                           convert_to_numpy=True, show_progress_bar=True).astype(np.float16)
+                           convert_to_tensor=True, show_progress_bar=True)
+        arr = arr.float().cpu().numpy().astype(np.float16)  # via float32: numpy has no bfloat16
         tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp.npy")
         np.save(tmp, arr)
         os.replace(tmp, path)
     return torch.from_numpy(arr)
 
 
-def dense_index(model_name, doc_ids, doc_texts, batch_size=64):
+def dense_index(model_name, doc_ids, doc_texts, batch_size=64, max_seq_length=None, dtype="fp16"):
     """Load the embedding model and the (cached) corpus embeddings onto the device.
 
     Returns (model, doc_emb, device). The corpus is embedded on the first call only.
+    fp16 fits the 4 GB card comfortably; cosine ranking is unaffected in practice.
     """
-    from sentence_transformers import SentenceTransformer
-
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = SentenceTransformer(model_name, device=device)
-    if device == "cuda":
-        model.half()  # fits the 4 GB card comfortably; cosine ranking is unaffected in practice
-    doc_emb = _corpus_embeddings(model, model_name, doc_ids, doc_texts, batch_size).to(device)
+    model, device = load_encoder(model_name, max_seq_length, dtype)
+    tag = f"_len{int(max_seq_length)}" if max_seq_length else ""
+    doc_emb = _corpus_embeddings(model, model_name, doc_ids, doc_texts, batch_size, tag).to(device)
     return model, doc_emb, device
 
 
 def dense_run(model_name, doc_ids, doc_texts, queries, query_prefix="", k=100,
-              batch_size=64, query_batch=256):
+              batch_size=64, query_batch=256, max_seq_length=None, dtype="fp16"):
     """Exact dense retrieval with cosine similarity (embeddings are normalised).
 
     query_prefix is prepended to queries only (for example the bge retrieval instruction).
     """
-    model, doc_emb, device = dense_index(model_name, doc_ids, doc_texts, batch_size)
+    model, doc_emb, device = dense_index(model_name, doc_ids, doc_texts, batch_size,
+                                         max_seq_length, dtype)
 
     qids = list(queries)
     q_texts = [query_prefix + queries[q] for q in qids]

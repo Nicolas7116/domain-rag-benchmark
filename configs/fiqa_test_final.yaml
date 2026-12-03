@@ -1,0 +1,54 @@
+# FINAL runs on the FiQA TEST split. Every setting below was chosen on dev (see CLAUDE.md log):
+# BM25 without stemming, bge query prefix, RRF k=10 with BM25 weight 0.5 (MiniLM) / 0.2 (bge-base),
+# re-ranker ms-marco-MiniLM-L12 on the top 50. Nothing here may be changed after looking at test results.
+# The script refuses to run again once the output exists (one run per configuration).
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_fiqa_test.py configs\fiqa_test_final.yaml
+
+seed: 42
+split: test
+k: 100                      # depth of each first-stage run
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stemmer: null
+
+dense:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    label: MiniLM
+    query_prefix: ""
+  - name: BAAI/bge-base-en-v1.5
+    label: bge-base
+    query_prefix: "Represent this sentence for searching relevant passages: "
+
+hybrid_tuned:               # from the dev grid (results/fiqa_dev_rrf_best.csv)
+  MiniLM: {rrf_k: 10, bm25_weight: 0.5}
+  bge-base: {rrf_k: 10, bm25_weight: 0.2}
+hybrid_untuned: {rrf_k: 60, bm25_weight: 1.0}   # reference only, not re-ranked
+
+reranker:
+  name: cross-encoder/ms-marco-MiniLM-L-12-v2
+  top_n: 50
+
+significance:
+  metric: ndcg@10
+  test: student             # paired t-test over queries (ranx)
+  alpha: 0.05               # Bonferroni-corrected over the planned comparisons below
+  planned:                  # [system A, system B]
+    - [bge-base, MiniLM]
+    - [bge-base, BM25]
+    - [Hybrid bge-base (tuned), bge-base]
+    - [Hybrid MiniLM (tuned), MiniLM]
+    - [Hybrid bge-base (tuned), Hybrid bge-base (untuned)]
+    - [Hybrid MiniLM (tuned), Hybrid MiniLM (untuned)]
+    - [BM25 + L12, BM25]
+    - [MiniLM + L12, MiniLM]
+    - [bge-base + L12, bge-base]
+    - [Hybrid MiniLM (tuned) + L12, Hybrid MiniLM (tuned)]
+    - [Hybrid bge-base (tuned) + L12, Hybrid bge-base (tuned)]
+
+output: results/fiqa_test_final.csv
+output_significance: results/fiqa_test_significance.csv
+output_pvalues: results/fiqa_test_pvalues_all.csv
+log: results/fiqa_test_log.txt
+runs_dir: runs/fiqa_test    # run files (gitignored), for later analysis

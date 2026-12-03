@@ -1,0 +1,1 @@
+2026-12-03T11:21:34 final test run, config fiqa_test_final.yaml, 648 queries, 12 systems, 873s
