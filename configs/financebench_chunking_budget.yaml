@@ -1,0 +1,22 @@
+# Chunking study at equal context size (RQ3), no LLM. Every retriever x chunk size gets the same
+# token budget (chunks taken in rank order until the next does not fit); reports how much of the
+# gold evidence the context holds. Chunk embeddings come from the chunking-study cache.
+#   .venv\Scripts\python.exe scripts\run_chunking_budget.py configs\financebench_chunking_budget.yaml
+
+seed: 42
+evidence_config: configs/financebench_chunking.yaml   # evidence location and relevance rule (same gold)
+
+sources:                    # retrievers, sizes and overlaps exactly as in these runs
+  - configs/financebench_chunking.yaml          # bge-base 128-1024, MiniLM 128/256, BM25 128-1024
+  - configs/financebench_chunking_overlap.yaml  # bge-base 128 with overlap 0.1 / 0.25
+  - configs/financebench_chunking_qwen3.yaml    # Qwen3 128-2048, BM25 2048
+
+budget_tokenizer: BAAI/bge-base-en-v1.5   # budgets in bge tokens, like the chunk sizes
+# 640 = 5 x 128; 2560 = 20 x 128 = 5 x 512 (the generation run's settings); 5120 = 5 x 1024;
+# 10240 = 5 x 2048
+budgets: [640, 1280, 2560, 5120, 10240]
+full_coverage: 0.9          # "full" = at least this share of the evidence in the context
+random_repeats: 20          # shuffles per question for the chance level
+
+output: results/financebench_chunking_budget.csv
+output_questions: results/financebench_chunking_budget_questions.csv

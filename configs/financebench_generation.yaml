@@ -49,6 +49,33 @@ settings:
     chunk_tokens: 512
     overlap: 0.0
     top_k: 5
+  # Qwen3-Embedding-0.6B on long chunks (it reads up to 32k tokens; bge stops at 512). Same chunks
+  # and settings as configs/financebench_chunking_qwen3.yaml, so embeddings come from that cache.
+  # skip: true until the equal-context check (run_chunking_budget.py) says which sizes are worth
+  # an LLM run, and the pre-flight is done (~$0.40-0.80 each).
+  - name: Qwen3 512 tok, top 5
+    kind: retrieval
+    retriever: Qwen/Qwen3-Embedding-0.6B
+    query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+    max_seq_length: 4096
+    dtype: bf16
+    batch_size: 8           # only used if the chunk embeddings are not cached
+    chunk_tokens: 512
+    overlap: 0.0
+    top_k: 5
+    skip: true
+  - name: Qwen3 1024 tok, top 5
+    # ~5,100 tokens of context
+    kind: retrieval
+    retriever: Qwen/Qwen3-Embedding-0.6B
+    query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+    max_seq_length: 4096
+    dtype: bf16
+    batch_size: 4
+    chunk_tokens: 1024
+    overlap: 0.0
+    top_k: 5
+    skip: true
   - name: no chunking (whole filing, up to 200k tokens)
     kind: full_doc
     # Filings: median 84k bge tokens, max 328k; 13.6M tokens in total over the 150 questions.

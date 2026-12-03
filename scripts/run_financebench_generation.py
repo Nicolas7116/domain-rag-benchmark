@@ -40,7 +40,8 @@ from transformers import AutoTokenizer  # noqa: E402
 from ragbench.answers import (ANSWER_SYSTEM, CLOSED_BOOK_SYSTEM, JUDGE_SYSTEM, final_answer,  # noqa: E402
                               is_not_available, is_numeric_gold, judge_prompt, numeric_match,
                               parse_judge, user_prompt)
-from ragbench.chunking import EvidenceLocator, chunk_spans, is_relevant, split_words, token_lengths  # noqa: E402
+from ragbench.chunking import (EvidenceLocator, chunk_spans, evidence_coverage, is_relevant,  # noqa: E402
+                               split_words, token_lengths)
 from ragbench.data import load_financebench  # noqa: E402
 from ragbench.filings import document_text  # noqa: E402
 from ragbench.llm import llm_from_config  # noqa: E402
@@ -91,22 +92,7 @@ for d in sorted(fb["doc_name"].unique()):
     del loc
 
 # ---- contexts per setting ------------------------------------------------------------------
-def coverage(chosen, pieces):
-    """Share of the gold evidence covered by the given word ranges together (0-1), averaged over
-    a question's evidence pieces (best copy per piece). Unlike `hit` (one chunk mostly inside the
-    evidence), this shows whether the context holds the WHOLE evidence: a 128-token chunk with
-    the top of a long financial statement is a hit but covers only a small part of it."""
-    merged = []
-    for a, z in sorted(chosen):
-        if merged and a <= merged[-1][1]:
-            merged[-1][1] = max(merged[-1][1], z)
-        else:
-            merged.append([a, z])
-    per_piece = []
-    for piece in pieces:
-        per_piece.append(max(sum(min(z, cz) - max(a, ca) for a, z in merged if min(z, cz) > max(a, ca))
-                             / max(1, cz - ca) for ca, cz in piece))
-    return round(float(np.mean(per_piece)), 3) if per_piece else None
+coverage = evidence_coverage  # shared with run_chunking_budget.py (ragbench.chunking)
 
 
 def retrieval_contexts(s):

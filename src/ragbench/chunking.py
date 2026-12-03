@@ -266,3 +266,23 @@ def is_relevant(chunk: tuple[int, int], evidence: tuple[int, int], min_overlap: 
     shared = overlap_words(chunk, evidence)
     smaller = min(chunk[1] - chunk[0], evidence[1] - evidence[0])
     return smaller > 0 and shared >= min_overlap * smaller
+
+
+def evidence_coverage(chosen, pieces):
+    """Share of the gold evidence covered by the given word ranges together (0-1), averaged over a
+    question's evidence pieces (best copy per piece); None if there are no pieces. Unlike
+    `is_relevant` (one chunk mostly inside the evidence), this says whether the context holds the
+    WHOLE evidence: a 128-token chunk with the top of a long financial statement is relevant but
+    covers only a small part of it.
+
+    chosen: list of (start, end) word ranges given to the LLM; pieces: list of pieces, each a list
+    of alternative (start, end) copies."""
+    merged = []
+    for a, z in sorted(chosen):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], z)
+        else:
+            merged.append([a, z])
+    per_piece = [max(sum(min(z, cz) - max(a, ca) for a, z in merged if min(z, cz) > max(a, ca))
+                     / max(1, cz - ca) for ca, cz in piece) for piece in pieces]
+    return round(float(np.mean(per_piece)), 3) if per_piece else None
