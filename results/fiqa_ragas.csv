@@ -1,0 +1,5 @@
+setup,n,ndcg@10_sample,faithfulness,faithfulness_failed,answer_relevancy,relevancy_failed,declined_rate,answer_input_tokens
+BM25,5,0.3194,1.0,0,0.6571,0,0.0,5209
+BM25 + L12,5,0.4005,0.9667,0,0.6556,0,0.0,5591
+MiniLM,5,0.4121,0.95,0,0.6662,0,0.0,4173
+bge-base,5,0.4516,0.8933,0,0.6688,0,0.0,5242
