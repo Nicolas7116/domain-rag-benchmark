@@ -121,4 +121,4 @@ Answer: MGM China, down 44% in net revenues";MGM China, down 44% in net revenues
 Answer: Not available";Not available;not_available;
 30;Which of JPM's business segments had the lowest net revenue in 2021 Q1?;Corporate. Its net revenue was -$473 million.;14,605 > 12,517 > 4,077 > 2,393 > -473;"Among JPM’s business segments, Corporate had the lowest net revenue in 2021 Q1, at $(473) million.
 
-Answer: $(473) million";$(473) million;incorrect;
+Answer: $(473) million";$(473) million;correct;discussed

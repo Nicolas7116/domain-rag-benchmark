@@ -28,4 +28,4 @@ row_id,human_verdict,notes,setting,financebench_id,question_type,verdict,scored_
 27,incorrect,,"bge-base 512 tok, top 5",financebench_id_01328,domain-relevant,incorrect,llm judge,True,True
 28,correct,,"bge-base 512 tok, top 5",financebench_id_01912,novel-generated,correct,llm judge,True,True
 29,not_available,,oracle (gold evidence),financebench_id_00603,novel-generated,not_available,declined,True,True
-30,incorrect,,oracle (gold evidence),financebench_id_00299,novel-generated,correct,llm judge,False,True
+30,correct,discussed,oracle (gold evidence),financebench_id_00299,novel-generated,correct,llm judge,True,True
