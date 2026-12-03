@@ -1,0 +1,224 @@
+"""Answer generation and correctness on FinanceBench (RQ4, and the LLM stage of RQ3).
+
+For each setting in the config, every question gets an answer from the LLM:
+  closed_book  no context (lower bound: what the model knows without retrieval)
+  oracle       the gold evidence passages (upper bound: perfect retrieval)
+  retrieval    top-k chunks of the question's own filing (single-document setting), from a dense
+               retriever on the same chunks as the chunking study (embeddings come from its cache)
+  full_doc     the start of the filing, up to max_context_tokens (no-chunking baseline)
+
+Scoring (src/ragbench/answers.py): numeric gold answers by numeric match (1% tolerance); other
+answers by an LLM judge against the gold answer and justification; "not available" replies are
+counted separately. For retrieval settings, `hit` says whether a retrieved chunk held the evidence,
+so correctness can be split by retrieval success.
+
+Outputs
+  results/financebench_answers.csv     one row per (setting, question): answer, verdict, tokens
+  results/financebench_generation.csv  one row per setting (and group): accuracy, not-available
+                                       rate, accuracy by retrieval hit/miss, token use
+LLM replies are cached in data/cache/llm/, so a re-run (or a crash) costs nothing for calls made.
+
+Usage (repo root):
+  .venv\\Scripts\\python.exe scripts\\run_financebench_generation.py configs\\financebench_generation.yaml
+  add --limit 5 for a pilot on the first 5 questions (checks the answer format and costs)
+"""
+import argparse
+import csv
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from transformers import AutoTokenizer  # noqa: E402
+
+from ragbench.answers import (ANSWER_SYSTEM, CLOSED_BOOK_SYSTEM, JUDGE_SYSTEM, final_answer,  # noqa: E402
+                              is_not_available, is_numeric_gold, judge_prompt, numeric_match,
+                              parse_judge, user_prompt)
+from ragbench.chunking import EvidenceLocator, chunk_spans, is_relevant, split_words, token_lengths  # noqa: E402
+from ragbench.data import load_financebench  # noqa: E402
+from ragbench.filings import document_text  # noqa: E402
+from ragbench.llm import llm_from_config  # noqa: E402
+from ragbench.retrieval import _corpus_embeddings, load_encoder  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("config", nargs="?", default=str(ROOT / "configs" / "financebench_generation.yaml"))
+ap.add_argument("--limit", type=int, default=None, help="only the first N questions (pilot)")
+args = ap.parse_args()
+cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+# evidence location settings are read from the chunking config, so both studies use the same gold
+ev_cfg = yaml.safe_load((ROOT / cfg["evidence_config"]).read_text(encoding="utf-8"))
+for key in ("evidence_match", "manual_spans", "reviewed_copies", "min_overlap"):
+    cfg[key] = ev_cfg.get(key)
+
+random.seed(cfg["seed"])
+np.random.seed(cfg["seed"])
+torch.manual_seed(cfg["seed"])
+
+# ---- questions, filings, evidence (same as the chunking study) --------------------------------
+fb = load_financebench().reset_index(drop=True)
+doc_names = sorted(fb["doc_name"].unique())  # all 84, so chunk ids match the chunking cache
+if args.limit:
+    fb = fb.head(args.limit)
+print(f"questions={len(fb)} documents={len(doc_names)}", flush=True)
+
+ctok = AutoTokenizer.from_pretrained(cfg["chunk_tokenizer"])
+tok_cache = {}
+docs = {}
+for d in doc_names:
+    raw, norm = split_words(document_text(d))
+    docs[d] = {"raw": raw, "norm": norm, "lengths": token_lengths(raw, ctok, tok_cache)}
+
+em = cfg["evidence_match"]
+spans_by_q = {}  # question id -> list of pieces, each a list of (start, end) copies
+for d in sorted(fb["doc_name"].unique()):
+    loc = EvidenceLocator(docs[d]["norm"], n=em["ngram"], min_frac=em["min_frac"],
+                          alt_frac=em.get("alt_frac"), numeric_fallback=em.get("numeric_fallback", True))
+    for _, r in fb[fb["doc_name"] == d].iterrows():
+        pieces = []
+        for pi, e in enumerate(r["evidence"]):
+            key = f"{r['financebench_id']}:{pi}"
+            _, hits = loc.locate(e["evidence_text"], (cfg.get("manual_spans") or {}).get(key),
+                                 (cfg.get("reviewed_copies") or {}).get(key))
+            if hits:
+                pieces.append([(a, z) for a, z, _ in hits])
+        spans_by_q[r["financebench_id"]] = pieces
+    del loc
+
+# ---- contexts per setting ------------------------------------------------------------------
+def retrieval_contexts(s):
+    """{question id: (list of chunk texts, hit)} for a retrieval setting."""
+    size, overlap, k = s["chunk_tokens"], s.get("overlap", 0.0), s["top_k"]
+    spans = {d: chunk_spans(docs[d]["lengths"], size, overlap) for d in doc_names}
+    chunk_ids = [f"{d}|{size}|{overlap}|{i}" for d in doc_names for i in range(len(spans[d]))]
+    texts = [" ".join(docs[d]["raw"][a:b]) for d in doc_names for a, b in spans[d]]
+    offsets, pos = {}, 0
+    for d in doc_names:
+        offsets[d] = (pos, pos + len(spans[d]))
+        pos += len(spans[d])
+    model, device = load_encoder(s["retriever"], s.get("max_seq_length"), s.get("dtype", "fp16"))
+    emb = _corpus_embeddings(model, s["retriever"], chunk_ids, texts, s.get("batch_size", 16)).to(device)
+    q = model.encode([s.get("query_prefix", "") + x for x in fb["question"]], batch_size=16,
+                     normalize_embeddings=True, convert_to_tensor=True).to(device=device, dtype=emb.dtype)
+    out = {}
+    with torch.no_grad():
+        for qi, r in enumerate(fb.itertuples()):
+            a, b = offsets[r.doc_name]
+            top = torch.topk((emb[a:b] @ q[qi]).float(), min(k, b - a)).indices.cpu().tolist()
+            chosen = [spans[r.doc_name][i] for i in top]
+            hit = any(is_relevant(c, cp, cfg["min_overlap"]) for c in chosen
+                      for piece in spans_by_q[r.financebench_id] for cp in piece)
+            out[r.financebench_id] = ([texts[a + i] for i in top], hit)
+    del model, emb
+    if device == "cuda":
+        torch.cuda.empty_cache()
+    return out
+
+
+def contexts_for(s):
+    kind = s["kind"]
+    if kind == "closed_book":
+        return {r.financebench_id: (None, None) for r in fb.itertuples()}
+    if kind == "oracle":
+        return {r.financebench_id: ([e["evidence_text"] for e in r.evidence], True) for r in fb.itertuples()}
+    if kind == "full_doc":
+        out = {}
+        for r in fb.itertuples():
+            L = docs[r.doc_name]["lengths"]
+            end = int(np.searchsorted(np.cumsum(L), s["max_context_tokens"], side="right"))
+            # hit: the evidence lies inside the part of the filing that was given
+            hit = any(is_relevant((0, end), cp, cfg["min_overlap"])
+                      for piece in spans_by_q[r.financebench_id] for cp in piece)
+            out[r.financebench_id] = ([" ".join(docs[r.doc_name]["raw"][:end])], hit)
+        return out
+    if kind == "retrieval":
+        return retrieval_contexts(s)
+    raise ValueError(f"unknown setting kind {kind}")
+
+
+# ---- generation and scoring ----------------------------------------------------------------
+gen = llm_from_config(cfg["llm"])
+judge = llm_from_config(cfg["judge"]) if cfg.get("judge") else gen
+answer_rows = []
+
+
+def write(path_key, rows):
+    p = ROOT / cfg[path_key]
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def summarise(rows):
+    out = []
+    groups = {"all": lambda r: True, "10k": lambda r: r["doc_type"] == "10k",
+              "other": lambda r: r["doc_type"] != "10k", "numeric": lambda r: r["numeric_gold"],
+              "text": lambda r: not r["numeric_gold"]}
+    for name in dict.fromkeys(r["setting"] for r in rows):
+        for g, keep in groups.items():
+            sel = [r for r in rows if r["setting"] == name and keep(r)]
+            if not sel:
+                continue
+            hits = [r for r in sel if r["hit"] is True]
+            miss = [r for r in sel if r["hit"] is False]
+            acc = lambda xs: round(float(np.mean([x["correct"] for x in xs])), 4) if xs else ""  # noqa: E731
+            out.append({"setting": name, "group": g, "n": len(sel), "accuracy": acc(sel),
+                        "not_available": round(float(np.mean([x["verdict"] == "not_available" for x in sel])), 4),
+                        "hit_rate": round(len(hits) / len(sel), 4) if (hits or miss) else "",
+                        "accuracy_if_hit": acc(hits), "accuracy_if_miss": acc(miss),
+                        "mean_input_tokens": round(float(np.mean([x["input_tokens"] or 0 for x in sel])), 1),
+                        "total_input_tokens": int(sum(x["input_tokens"] or 0 for x in sel)),
+                        "total_output_tokens": int(sum(x["output_tokens"] or 0 for x in sel))})
+    return out
+
+
+for s in cfg["settings"]:
+    if s.get("skip"):
+        continue
+    name = s["name"]
+    print(f"\n== {name} ({s['kind']})", flush=True)
+    ctx = contexts_for(s)
+    system = CLOSED_BOOK_SYSTEM if s["kind"] == "closed_book" else ANSWER_SYSTEM
+    for i, r in enumerate(fb.itertuples(), 1):
+        contexts, hit = ctx[r.financebench_id]
+        res = gen.complete_full(system, user_prompt(r.question, contexts, None if contexts is None else r.doc_name))
+        text = res["text"]
+        numeric = is_numeric_gold(r.answer)
+        if is_not_available(text):
+            verdict, reason = "not_available", "declined"
+        elif numeric:
+            verdict = "correct" if numeric_match(text, r.answer) else "incorrect"
+            reason = "numeric match" if verdict == "correct" else "numeric mismatch"
+        else:
+            j = judge.complete_full(JUDGE_SYSTEM, judge_prompt(r.question, r.answer, r.justification,
+                                                                final_answer(text) if len(text) > 1500 else text))
+            verdict, reason = parse_judge(j["text"]), "llm judge"
+        answer_rows.append({"setting": name, "financebench_id": r.financebench_id, "doc_type": r.doc_type,
+                            "question_type": r.question_type, "numeric_gold": numeric, "hit": hit,
+                            "verdict": verdict, "correct": verdict == "correct", "scored_by": reason,
+                            "gold": r.answer, "final_answer": final_answer(text), "answer": text,
+                            "input_tokens": res.get("input_tokens"), "output_tokens": res.get("output_tokens")})
+        if i % 25 == 0:
+            print(f"  {i}/{len(fb)} (new calls {gen.calls}, cached {gen.cache_hits})", flush=True)
+    write("output_answers", answer_rows)
+    write("output", summarise(answer_rows))
+    a = [x for x in answer_rows if x["setting"] == name]
+    print(f"  accuracy {np.mean([x['correct'] for x in a]):.3f}  not available "
+          f"{np.mean([x['verdict'] == 'not_available' for x in a]):.3f}  "
+          f"input tokens {sum(x['input_tokens'] or 0 for x in a):,}", flush=True)
+
+print()
+print(f"{'setting':34s} {'group':>7s} {'n':>4s} {'acc':>6s} {'n/a':>6s} {'hit':>6s} {'acc|hit':>8s} {'acc|miss':>8s} {'in_tok':>9s}")
+for r in summarise(answer_rows):
+    f = lambda v: f"{v:.3f}" if isinstance(v, float) else str(v)  # noqa: E731
+    print(f"{r['setting']:34s} {r['group']:>7s} {r['n']:4d} {f(r['accuracy']):>6s} {f(r['not_available']):>6s} "
+          f"{f(r['hit_rate']):>6s} {f(r['accuracy_if_hit']):>8s} {f(r['accuracy_if_miss']):>8s} {r['total_input_tokens']:9,d}")
+print(f"\nLLM calls: new {gen.calls}, from cache {gen.cache_hits}")
+print(f"written: {ROOT / cfg['output']}\n         {ROOT / cfg['output_answers']}")

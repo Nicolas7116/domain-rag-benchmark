@@ -1,0 +1,24 @@
+# FINAL test run for Qwen3-Embedding-0.6B (added after the main test runs). Settings as on dev
+# (configs/fiqa_dev_qwen3.yaml): model-card instruction, input limit 512, bf16. Compared with the
+# saved test runs of the main study (runs/fiqa_test/). The script refuses to run twice.
+# Run from the repo root: .venv\Scripts\python.exe scripts\run_fiqa_test_extra.py configs\fiqa_test_qwen3.yaml
+
+k: 100
+model:
+  label: Qwen3-0.6B
+  name: Qwen/Qwen3-Embedding-0.6B
+  query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 512
+  dtype: bf16
+  batch_size: 16
+
+metric: ndcg@10
+alpha: 0.05                 # Bonferroni over the comparisons below
+compare_with:               # name -> saved run file
+  bge-base: bge-base.json
+  Hybrid bge-base (tuned): Hybrid_bge-base_tuned.json
+  MiniLM: MiniLM.json
+
+runs_dir: runs/fiqa_test
+output: results/fiqa_test_qwen3.csv
+log: results/fiqa_test_log.txt
