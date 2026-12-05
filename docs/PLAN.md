@@ -9,7 +9,7 @@
 - **Question:** How much does domain-specific financial text hurt general-purpose retrieval, and which design choices (lexical vs dense vs hybrid, embedding model, re-ranking, chunk size) reduce that gap? Do retrieval gains carry over to answers?
 - **Retrieval benchmark:** FiQA-2018, 57,638 passages. Dev split (500 queries) for all tuning, test split (648 queries) for final numbers only, one run per configuration.
 - **Chunking and answer benchmark:** FinanceBench, 150 questions answered from 84 source filings (64 10-Ks, 8 10-Qs, 6 8-Ks, 6 earnings releases), about 189 MB.
-- **Status (3 Dec 2026):** all main experiments are done: FiQA tuning and test runs, chunking study (including equal-context and open-corpus checks), FinanceBench answer generation (8 settings), judge validation, RAGAS. Remaining: one optional open-corpus generation run, figures, failure analysis, report and slides.
+- **Status (3 Dec 2026):** all main experiments are done: FiQA tuning and test runs, chunking study (including equal-context and open-corpus checks), FinanceBench answer generation (8 settings), judge validation, RAGAS. Remaining: figures, failure analysis, report and slides.
 - **Limits:** pretrained models may have seen FiQA-like text (and Qwen3 likely the FiQA test set); FinanceBench has no dev/test split, so its settings are chosen on the same 150 questions; recent LLMs may have seen the public filings (measured by a closed-book setting).
 
 ## 1. Motivation
@@ -93,7 +93,7 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: 12 
 - Qwen3 1024 × 5 is significantly better than bge 512 × 5 (+0.127, McNemar p 0.005, Bonferroni 0.043) and the only retrieval setting significantly above closed-book.
 - The whole filing matches the oracle at about 17× the tokens of Qwen3 1024 × 5 (about $0.07 vs $0.004 per question) and twice the latency.
 - RAG lowers wrong answers from 37% (closed-book) to 9–15% by saying "not available"; correct / not available / wrong are reported separately.
-- **Planned (optional):** Qwen3 1024 × 5 in the open corpus (excerpts labelled with their source filing), to test whether wrong-company or wrong-year context leads to wrong answers.
+- **Open corpus** (Qwen3 1024 × 5 over all 84 filings, excerpts labelled with their source filing): correct 0.487 / not available 0.340 / wrong 0.173, against 0.567 / 0.287 / 0.147 with the document known. Losing the document filter costs 8 points (McNemar p 0.012), mostly turned into "not available"; the wrong-answer rate does not rise significantly (p 0.45).
 
 **FiQA, RAGAS** (100 test queries; BM25, BM25 + L12, MiniLM, bge-base): faithfulness 0.93–0.95 and answer relevancy 0.69–0.75 while nDCG@10 goes from 0.23 to 0.42; no paired difference is significant, and per query nDCG correlates only weakly with faithfulness (Spearman 0.18). **Reference-free metrics barely respond to retrieval quality**: the LLM stays faithful to whatever passages it gets, and FiQA passages are usually on topic even when not labelled relevant. Gold-answer evaluation (FinanceBench) is needed to see the effect of retrieval.
 
@@ -114,14 +114,14 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: 12 
 - **Code:** package `src/ragbench/` driven by YAML configs in `configs/`, one script per experiment in `scripts/`. Notebooks are not used (confirmed with the professor).
 - **Reproducibility:** seed 42; embeddings, runs and LLM replies cached on disk; test runs refuse to run twice and are logged in `results/fiqa_test_log.txt`.
 - **Hardware:** NVIDIA RTX 3050 Ti (4 GB); embedding models up to 0.6B parameters in fp16/bf16.
-- **Cost:** about $13 of LLM calls at list price so far (Azure for Students credit).
+- **Cost:** about €12–13 of LLM calls in total (Azure portal, 19.6M tokens; Azure for Students credit).
 
 ## 7. Timeline
 
 | Dates | Work |
 |---|---|
 | Nov 18 – Dec 3 | Done: data, FiQA tuning and test runs, chunking study, equal-context and open-corpus checks, generation (8 settings), judge validation, RAGAS. |
-| Dec 4–6 | Optional open-corpus generation run; figures; failure analysis. |
+| Dec 4–6 | Open-corpus generation run (done); figures; failure analysis. |
 | Dec 7–13 | Technical report, slides, README. |
 | Dec 14–16 | Buffer and rehearsal. |
 | **Dec 17** | Final presentation. |

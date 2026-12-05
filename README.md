@@ -41,12 +41,14 @@ Files: `results/financebench_chunking_*.csv`, `results/financebench_retrieval_ex
 | Closed-book | 150 | 0.387 | 0.240 | 0.373 |
 | bge-base 512 tokens, top 5 | 2,800 | 0.440 | 0.440 | 0.120 |
 | Qwen3 1024 tokens, top 5 | 5,300 | **0.567** | 0.287 | 0.147 |
+| Qwen3 1024 tokens, top 5, all 84 filings searched | 5,500 | 0.487 | 0.340 | 0.173 |
 | Whole filing | 89,600 | 0.800 | 0.053 | 0.147 |
 | Oracle (gold evidence) | 710 | 0.807 | 0.067 | 0.127 |
 
 - Retrieval is the bottleneck: accuracy follows how much of the gold evidence reaches the model.
 - Qwen3 1024 × 5 is significantly better than bge-base 512 × 5 (McNemar, Bonferroni-corrected). The whole filing matches the oracle at about 17× the tokens.
 - RAG cuts wrong answers from 37% to 9–15% by saying "not available".
+- Without the document filter (all 84 filings searched), accuracy drops by 8 points (p 0.012), mostly into "not available" rather than wrong answers.
 - The LLM judge agrees with a human on 80% of 30 blind answers (Cohen's κ 0.69) and was never more lenient.
 
 **RAGAS on FiQA** (100 test queries): faithfulness 0.93–0.95 and answer relevancy 0.69–0.75 for retrievers from nDCG@10 0.23 to 0.42, with no significant differences. Reference-free metrics barely respond to retrieval quality.
