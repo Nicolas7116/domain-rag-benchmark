@@ -1,0 +1,32 @@
+# Domain adaptation (RQ1): fine-tune bge-base-en-v1.5 on the FiQA TRAIN split; model selection on
+# DEV (nDCG@10 per epoch). The chosen checkpoint is run once on test with run_fiqa_test_extra.py.
+#   .venv\Scripts\python.exe scripts\finetune_embedder.py configs\fiqa_finetune_bge.yaml --smoke   (2-min check)
+#   .venv\Scripts\python.exe scripts\finetune_embedder.py configs\fiqa_finetune_bge.yaml
+
+seed: 42
+base_model: BAAI/bge-base-en-v1.5
+query_prefix: "Represent this sentence for searching relevant passages: "   # as in all bge runs
+
+# Two variants, compared on dev (allowed: dev is for choices). Settings are standard for
+# sentence-embedding fine-tuning, not tuned further.
+variants:
+  - name: inbatch           # multiple-negatives ranking loss, in-batch negatives only
+    hard_negatives: false
+  - name: hardneg           # + one mined hard negative per pair
+    hard_negatives: true
+hard_negatives:
+  ranks: [30, 100]          # sample from the base model's ranks 30-99 (top ranks skipped: FiQA labels
+                            # are sparse, so unlabelled top passages are often relevant)
+
+epochs: 3
+batch_size: 32              # pairs per batch (fits 4 GB with gradient checkpointing and fp16 autocast)
+lr: 2.0e-5
+warmup: 0.1                 # share of steps with linear warm-up, then linear decay
+weight_decay: 0.01
+scale: 20                   # similarity scale (inverse temperature 0.05) in the loss
+max_seq_length_query: 64
+max_seq_length_train: 256   # passages during training (mean FiQA passage ~180 tokens)
+max_seq_length_eval: 512    # as in the baseline runs
+
+output_dir: models/bge-base-fiqa
+output: results/fiqa_finetune_dev.csv

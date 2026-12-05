@@ -1,0 +1,23 @@
+# FINAL test run for the fine-tuned bge-base (domain adaptation on FiQA train, chosen on dev with
+# configs/fiqa_finetune_bge.yaml -> results/fiqa_finetune_dev.csv). Evaluated exactly like the
+# baseline bge-base (query instruction, input limit 512, fp16). The script refuses to run twice.
+#   .venv\Scripts\python.exe scripts\run_fiqa_test_extra.py configs\fiqa_test_bge_ft.yaml
+
+k: 100
+model:
+  label: bge-base-FiQA-ft
+  name: models/bge-base-fiqa/VARIANT/epochN   # TO FILL: best dev checkpoint, before running
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  batch_size: 64
+
+metric: ndcg@10
+alpha: 0.05                 # Bonferroni over the comparisons below
+compare_with:               # name -> saved test run file
+  bge-base: bge-base.json                         # same model before fine-tuning
+  Hybrid bge-base (tuned): Hybrid_bge-base_tuned.json
+  Qwen3-0.6B: Qwen3-0.6B.json                     # newer, 6x larger, likely contaminated
+  MiniLM: MiniLM.json
+
+runs_dir: runs/fiqa_test
+output: results/fiqa_test_bge_ft.csv
+log: results/fiqa_test_log.txt

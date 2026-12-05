@@ -1,0 +1,30 @@
+# Open-corpus FinanceBench with a filing router before retrieval (no answer LLM).
+#   .venv\Scripts\python.exe scripts\run_financebench_routing.py configs\financebench_routing.yaml
+# The LLM router makes 150 short calls (catalog of 84 filings + question, ~2k tokens each, ~$0.30);
+# replies are cached. Prompt fixed in src/ragbench/routing.py.
+
+seed: 42
+evidence_config: configs/financebench_chunking.yaml
+split: configs/financebench_split.yaml     # dev/test by company; report test for clean numbers
+chunk_tokenizer: BAAI/bge-base-en-v1.5
+sizes: [1024, 512]
+budgets: [2560, 5120, 10240]
+full_coverage: 0.9
+router_k: 3
+
+retriever:
+  name: Qwen/Qwen3-Embedding-0.6B
+  query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 4096
+  dtype: bf16
+  batch_sizes: {512: 8, 1024: 4}   # only used if the chunk embeddings are not cached
+
+router_llm:                 # same model and settings family as the generator
+  backend: azure
+  model: gpt-5.4-mini
+  temperature: null
+  max_tokens: 1000
+  reasoning_effort: low
+
+output: results/financebench_routing.csv
+output_questions: results/financebench_routing_questions.csv

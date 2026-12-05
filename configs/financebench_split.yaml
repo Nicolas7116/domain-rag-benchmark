@@ -1,0 +1,45 @@
+# FinanceBench dev/test split by company (scripts/make_financebench_split.py). Fixed: do not regenerate.
+seed_used: 42
+rule: by company; dev about 0.33 of questions with >= 10 non-10-K questions
+dev:
+  companies:
+  - Amazon
+  - Amcor
+  - Block
+  - Boeing
+  - CVS Health
+  - Costco
+  - Foot Locker
+  - Johnson & Johnson
+  - MGM Resorts
+  - Nike
+  - Paypal
+  questions: 51
+  non_10k_questions: 16
+  filings: 30
+test:
+  companies:
+  - 3M
+  - AES Corporation
+  - AMD
+  - Activision Blizzard
+  - Adobe
+  - American Express
+  - American Water Works
+  - Best Buy
+  - Coca-Cola
+  - Corning
+  - General Mills
+  - JPMorgan
+  - Kraft Heinz
+  - Lockheed Martin
+  - Microsoft
+  - Netflix
+  - PepsiCo
+  - Pfizer
+  - Ulta Beauty
+  - Verizon
+  - Walmart
+  questions: 99
+  non_10k_questions: 22
+  filings: 54

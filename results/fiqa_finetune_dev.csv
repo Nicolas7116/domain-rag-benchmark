@@ -1,0 +1,2 @@
+variant,epoch,ndcg@10,mrr@10,recall@5,recall@10,train_loss,seconds
+inbatch,0,0.4218,0.4939,0.4122,0.4975,,982

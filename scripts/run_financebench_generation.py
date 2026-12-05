@@ -46,6 +46,7 @@ from ragbench.data import load_financebench  # noqa: E402
 from ragbench.filings import document_text  # noqa: E402
 from ragbench.llm import llm_from_config  # noqa: E402
 from ragbench.retrieval import _corpus_embeddings, load_encoder  # noqa: E402
+from ragbench.routing import build_catalog, route_questions  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("config", nargs="?", default=str(ROOT / "configs" / "financebench_generation.yaml"))
@@ -108,6 +109,11 @@ def retrieval_contexts(s):
     for d in doc_names:
         offsets[d] = (pos, pos + len(spans[d]))
         pos += len(spans[d])
+    routes = None
+    if s.get("router"):  # {"method": rule | llm, "k": N, "llm": {...}} (open corpus only)
+        rc = s["router"]
+        routes = route_questions(fb, build_catalog(load_financebench()), rc["method"], rc.get("k", 3),
+                                 llm_from_config(rc["llm"]) if rc["method"] == "llm" else None)
     model, device = load_encoder(s["retriever"], s.get("max_seq_length"), s.get("dtype", "fp16"))
     emb = _corpus_embeddings(model, s["retriever"], chunk_ids, texts, s.get("batch_size", 16)).to(device)
     q = model.encode([s.get("query_prefix", "") + x for x in fb["question"]], batch_size=16,
@@ -122,7 +128,13 @@ def retrieval_contexts(s):
                 # open corpus: search all chunks of all 84 filings; each excerpt is labelled with its
                 # source filing (as document metadata would be), so the model can see a wrong
                 # company or year. hit / coverage count only chunks of the question's own filing.
-                top = torch.topk((emb @ q[qi]).float(), k).indices.cpu().tolist()
+                sims = (emb @ q[qi]).float()
+                routed = routes.get(r.financebench_id) if routes else None
+                if routed:  # filing router: search only the routed filings (empty route -> no filter)
+                    cand = torch.cat([torch.arange(*offsets[d], device=sims.device) for d in routed])
+                    top = cand[torch.topk(sims[cand], min(k, len(cand))).indices].cpu().tolist()
+                else:
+                    top = torch.topk(sims, k).indices.cpu().tolist()
                 chosen = [flat_span[i] for i in top if flat_doc[i] == r.doc_name]
                 ctx = [f"(source: {flat_doc[i]}) {texts[i]}" for i in top]
                 DOC_SHARE[(s["name"], r.financebench_id)] = round(len(chosen) / len(top), 3)
