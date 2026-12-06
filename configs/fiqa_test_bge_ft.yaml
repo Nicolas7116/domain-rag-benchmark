@@ -1,12 +1,14 @@
-# FINAL test run for the fine-tuned bge-base (domain adaptation on FiQA train, chosen on dev with
-# configs/fiqa_finetune_bge.yaml -> results/fiqa_finetune_dev.csv). Evaluated exactly like the
-# baseline bge-base (query instruction, input limit 512, fp16). The script refuses to run twice.
+# FINAL test run for the fine-tuned bge-base (domain adaptation on FiQA train). Chosen on dev:
+# configs/fiqa_finetune_bge_v2.yaml, variant hn_lr5e-6 (hard negatives, lr 5e-6, temperature 0.02),
+# epoch 1: dev nDCG@10 0.4350 vs base 0.4218 (results/fiqa_finetune_dev_v2.csv; the first run,
+# results/fiqa_finetune_dev.csv, gave no gain). Evaluated exactly like the baseline bge-base (query
+# instruction, input limit 512 checked). The script refuses to run twice.
 #   .venv\Scripts\python.exe scripts\run_fiqa_test_extra.py configs\fiqa_test_bge_ft.yaml
 
 k: 100
 model:
   label: bge-base-FiQA-ft
-  name: models/bge-base-fiqa/VARIANT/epochN   # TO FILL: best dev checkpoint, before running
+  name: models/bge-base-fiqa-v2/hn_lr5e-6/epoch1   # best dev checkpoint (filled 6 Dec 2026)
   query_prefix: "Represent this sentence for searching relevant passages: "
   batch_size: 64
 
