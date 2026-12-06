@@ -1,0 +1,18 @@
+# Transfer check: fine-tuned bge-base (FiQA train) vs base bge-base on FinanceBench evidence
+# coverage at equal token budgets (same method as financebench_chunking_budget.yaml). No LLM.
+# Base bge embeddings come from the cache; the fine-tuned model embeds ~114k chunks (GPU, ~10-15 min).
+#   .venv\Scripts\python.exe scripts\run_chunking_budget.py configs\financebench_chunking_budget_bgeft.yaml
+
+seed: 42
+evidence_config: configs/financebench_chunking.yaml   # evidence location and relevance rule (same gold)
+
+sources:
+  - configs/financebench_chunking_bgeft.yaml    # bge-base and bge-base-FiQA-ft, 128-1024
+
+budget_tokenizer: BAAI/bge-base-en-v1.5
+budgets: [640, 1280, 2560, 5120, 10240]
+full_coverage: 0.9
+random_repeats: 20
+
+output: results/financebench_chunking_budget_bgeft.csv
+output_questions: results/financebench_chunking_budget_bgeft_questions.csv
