@@ -1,0 +1,44 @@
+# Long-context re-ranking on FinanceBench (no answer LLM). First stage Qwen3-Embedding (cached chunk
+# embeddings); re-rankers that read whole 1024-token chunks re-score the top N.
+# Choices (re-ranker, instruction, depth N) on the DEV split; report TEST.
+#   .venv\Scripts\python.exe scripts\run_financebench_rerank.py configs\financebench_rerank.yaml --limit 3   (quick check)
+#   .venv\Scripts\python.exe scripts\run_financebench_rerank.py configs\financebench_rerank.yaml
+
+seed: 42
+evidence_config: configs/financebench_chunking.yaml
+split: configs/financebench_split.yaml
+chunk_tokenizer: BAAI/bge-base-en-v1.5
+sizes: [1024, 512]
+modes: [single]             # single = inside the question's own filing; add "open" for all 84 filings
+depths: [10, 20, 50]        # re-rank the first-stage top N (scores computed once at the largest N)
+budgets: [2560, 5120, 10240]
+full_coverage: 0.9
+
+first_stage:
+  name: Qwen/Qwen3-Embedding-0.6B
+  query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 4096
+  dtype: bf16
+  batch_sizes: {512: 8, 1024: 4}
+
+rerankers:
+  - label: Qwen3-Reranker generic
+    kind: qwen3
+    name: Qwen/Qwen3-Reranker-0.6B
+    instruction: "Given a web search query, retrieve relevant passages that answer the query"   # model-card default
+    max_length: 2048        # 1024 bge tokens ~ 1,300 Qwen tokens + prompt
+    batch_size: 4
+  - label: Qwen3-Reranker finance
+    kind: qwen3
+    name: Qwen/Qwen3-Reranker-0.6B
+    instruction: "Given a question about a company's financial filing, judge whether the passage contains the information needed to answer it"
+    max_length: 2048
+    batch_size: 4
+  - label: bge-reranker-v2-m3
+    kind: cross_encoder
+    name: BAAI/bge-reranker-v2-m3
+    max_length: 2048
+    batch_size: 4
+
+output: results/financebench_rerank.csv
+output_questions: results/financebench_rerank_questions.csv
