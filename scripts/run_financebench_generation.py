@@ -6,6 +6,10 @@ For each setting in the config, every question gets an answer from the LLM:
   retrieval    top-k chunks of the question's own filing (single-document setting), from a dense
                retriever on the same chunks as the chunking study (embeddings come from its cache)
   full_doc     the start of the filing, up to max_context_tokens (no-chunking baseline)
+A retrieval setting with `rerank: {cache: <file in data/cache/rerank/>, depth: N}` takes the
+first-stage top N scored by scripts/run_financebench_rerank.py (scores and chunk ids from its cache;
+no model is loaded), sorts them by re-ranker score and keeps the top_k. With `split:` in the config
+the summary also has dev / test groups (FinanceBench split by company).
 
 Scoring (src/ragbench/answers.py): numeric gold answers by numeric match (1% tolerance); other
 answers by an LLM judge against the gold answer and justification; "not available" replies are
@@ -21,6 +25,8 @@ LLM replies are cached in data/cache/llm/, so a re-run (or a crash) costs nothin
 Usage (repo root):
   .venv\\Scripts\\python.exe scripts\\run_financebench_generation.py configs\\financebench_generation.yaml
   add --limit 5 for a pilot on the first 5 questions (checks the answer format and costs)
+  add --only "<text>" to run only settings whose name contains it
+  add --contexts-only to build contexts and print coverage without any LLM call (free check)
 """
 import argparse
 import csv
@@ -51,6 +57,9 @@ from ragbench.routing import build_catalog, route_questions  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("config", nargs="?", default=str(ROOT / "configs" / "financebench_generation.yaml"))
 ap.add_argument("--limit", type=int, default=None, help="only the first N questions (pilot)")
+ap.add_argument("--only", default=None, help="only settings whose name contains this text")
+ap.add_argument("--contexts-only", action="store_true",
+                help="build the contexts and print hit / coverage / context size; no LLM calls")
 args = ap.parse_args()
 cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
 # evidence location settings are read from the chunking config, so both studies use the same gold
@@ -68,6 +77,10 @@ doc_names = sorted(fb["doc_name"].unique())  # all 84, so chunk ids match the ch
 if args.limit:
     fb = fb.head(args.limit)
 print(f"questions={len(fb)} documents={len(doc_names)}", flush=True)
+SPLIT_OF = {}
+if cfg.get("split"):  # dev / test by company (configs/financebench_split.yaml)
+    _dev = set(yaml.safe_load((ROOT / cfg["split"]).read_text(encoding="utf-8"))["dev"]["companies"])
+    SPLIT_OF = {r.financebench_id: ("dev" if r.company in _dev else "test") for r in fb.itertuples()}
 
 ctok = AutoTokenizer.from_pretrained(cfg["chunk_tokenizer"])
 tok_cache = {}
@@ -109,6 +122,9 @@ def retrieval_contexts(s):
     for d in doc_names:
         offsets[d] = (pos, pos + len(spans[d]))
         pos += len(spans[d])
+    if s.get("rerank"):
+        return reranked_contexts(s, texts, flat_index={cid: i for i, cid in enumerate(chunk_ids)},
+                                 flat_span=[sp for d in doc_names for sp in spans[d]])
     routes = None
     if s.get("router"):  # {"method": rule | llm, "k": N, "llm": {...}} (open corpus only)
         rc = s["router"]
@@ -151,6 +167,30 @@ def retrieval_contexts(s):
     return out
 
 
+def reranked_contexts(s, texts, flat_index, flat_span):
+    """Single-document setting re-ranked with cached scores (see run_financebench_rerank.py)."""
+    import json
+    rc = s["rerank"]
+    path = ROOT / "data" / "cache" / "rerank" / rc["cache"]
+    cache = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for r in fb.itertuples():
+        e = cache.get(r.financebench_id)
+        if e is None or "top" not in e:
+            raise SystemExit(f"{path.name}: no scored chunk ids for {r.financebench_id}; "
+                             "re-run scripts/run_financebench_rerank.py (it adds them from its cache)")
+        n = rc["depth"]
+        ranked = [cid for _, cid in sorted(zip(e["scores"][:n], e["top"][:n]), key=lambda x: -x[0])]
+        ranked += e["top"][n:]
+        top = [flat_index[cid] for cid in ranked[:s["top_k"]]]
+        assert all(cid.startswith(r.doc_name + "|") for cid in ranked[:s["top_k"]])
+        chosen = [flat_span[i] for i in top]
+        hit = any(is_relevant(c, cp, cfg["min_overlap"]) for c in chosen
+                  for piece in spans_by_q[r.financebench_id] for cp in piece)
+        out[r.financebench_id] = ([texts[i] for i in top], hit, coverage(chosen, spans_by_q[r.financebench_id]))
+    return out
+
+
 def contexts_for(s):
     kind = s["kind"]
     if kind == "closed_book":
@@ -190,7 +230,10 @@ def write(path_key, rows):
 
 def summarise(rows):
     out = []
-    groups = {"all": lambda r: True, "10k": lambda r: r["doc_type"] == "10k",
+    groups = {"all": lambda r: True, **({"dev": lambda r: SPLIT_OF[r["financebench_id"]] == "dev",
+                                         "test": lambda r: SPLIT_OF[r["financebench_id"]] == "test"}
+                                        if SPLIT_OF else {}),
+              "10k": lambda r: r["doc_type"] == "10k",
               "other": lambda r: r["doc_type"] != "10k", "numeric": lambda r: r["numeric_gold"],
               "text": lambda r: not r["numeric_gold"]}
     for name in dict.fromkeys(r["setting"] for r in rows):
@@ -218,11 +261,23 @@ def summarise(rows):
 
 
 for s in cfg["settings"]:
-    if s.get("skip"):
+    if s.get("skip") or (args.only and args.only not in s["name"]):
         continue
     name = s["name"]
     print(f"\n== {name} ({s['kind']})", flush=True)
     ctx = contexts_for(s)
+    if args.contexts_only:
+        v = [x for x in ctx.values() if x[0] is not None]
+        covs = [c for _, _, c in v if c is not None]
+        ntok = [len(ctok(" ".join(c), add_special_tokens=False)["input_ids"]) for c, _, _ in v]
+        if v:
+            print(f"  questions {len(v)}  hit {np.mean([bool(h) for _, h, _ in v]):.3f}  mean coverage "
+                  f"{np.mean(covs):.3f}  full (>=0.9) {np.mean([c >= 0.9 for c in covs]):.3f}  "
+                  f"context bge tokens mean {np.mean(ntok):,.0f} max {max(ntok):,}", flush=True)
+        for g in (("dev", "test") if SPLIT_OF and covs else ()):
+            cg = [c for k, (_, _, c) in ctx.items() if SPLIT_OF[k] == g and c is not None]
+            print(f"    {g}: n {len(cg)}  mean coverage {np.mean(cg):.3f}  full {np.mean([c >= 0.9 for c in cg]):.3f}")
+        continue
     system = CLOSED_BOOK_SYSTEM if s["kind"] == "closed_book" else ANSWER_SYSTEM
     for i, r in enumerate(fb.itertuples(), 1):
         contexts, hit, cov = ctx[r.financebench_id]
@@ -257,6 +312,8 @@ for s in cfg["settings"]:
           f"{np.mean([x['verdict'] == 'not_available' for x in a]):.3f}  "
           f"input tokens {sum(x['input_tokens'] or 0 for x in a):,}", flush=True)
 
+if args.contexts_only:
+    sys.exit(0)
 print()
 print(f"{'setting':46s} {'group':>7s} {'n':>4s} {'acc':>6s} {'n/a':>6s} {'hit':>6s} {'cover':>6s} "
       f"{'full':>6s} {'acc|full':>8s} {'in_tok':>10s}")
