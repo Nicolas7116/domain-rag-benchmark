@@ -2,58 +2,70 @@
 
 Web & Data Science (Politecnico di Milano), individual project #22.
 
-How well does general-purpose retrieval work on financial text, and which choices help? This repository compares lexical (BM25), dense and hybrid (RRF) retrieval, several embedding models and cross-encoder re-ranking on **FiQA-2018**, studies chunk size on the long filings behind **FinanceBench**, and measures whether retrieval quality carries over to LLM answers. The full plan is in [docs/PLAN.md](docs/PLAN.md).
+How well does general-purpose retrieval work on financial text, and which choices help? This repository compares lexical (BM25), dense and hybrid (RRF) retrieval, several embedding models, domain fine-tuning and re-ranking on **FiQA-2018**; studies chunk size, long-context re-ranking and an agentic re-query loop on the long filings behind **FinanceBench**; and measures whether retrieval quality carries over to LLM answers, with two generators. The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Results
 
-**FiQA test split** (648 queries, each configuration run once; nDCG@10):
+### FiQA retrieval (test split, 648 queries, each configuration run once; nDCG@10)
 
 | System | nDCG@10 | + re-ranking (ms-marco-MiniLM-L12) |
 |---|---|---|
 | BM25 | 0.238 | 0.330 |
 | MiniLM (all-MiniLM-L6-v2) | 0.368 | 0.394 |
-| bge-base-en-v1.5 | **0.406** | 0.390 |
+| bge-base-en-v1.5 | 0.406 | 0.390 |
 | Hybrid RRF, MiniLM (tuned on dev) | 0.388 | 0.387 |
-| Hybrid RRF, bge-base (tuned on dev) | **0.407** | 0.386 |
+| Hybrid RRF, bge-base (tuned on dev) | 0.407 | 0.386 |
+| **bge-base fine-tuned on FiQA train** | **0.429** | |
 
 - BM25, MiniLM and bge-base reproduce published values (0.236, 0.369, 0.407).
 - The embedding model matters most: bge-base is significantly better than MiniLM and BM25 (paired t-test, Bonferroni-corrected).
 - Tuned hybrid helps MiniLM (+0.020) but not bge-base. Untuned RRF (k = 60, equal weights) is significantly worse.
 - Re-ranking helps only BM25 and adds about 600 ms per query.
+- **Fine-tuning** bge-base on the 5.5k FiQA training queries (contrastive loss, mined hard negatives) gives +0.023 over the base model (p < 0.0001), but only with BGE's own recipe (lr 5e-6, temperature 0.02); standard settings overfitted and gained nothing. The gain does not transfer to FinanceBench filings.
 - Qwen3-Embedding-0.6B scores 0.468 on test but does not beat bge-base on dev or train, which points to training-data overlap with the public test set.
 
-Files: `results/fiqa_test_final.csv`, `results/fiqa_test_significance.csv`, `results/fiqa_train_check.csv`.
+Files: `results/fiqa_test_final.csv`, `results/fiqa_test_significance.csv`, `results/fiqa_test_bge_ft.csv`, `results/fiqa_finetune_dev*.csv`, `results/fiqa_train_check.csv`.
 
-**Chunking on FinanceBench** (search inside each question's own filing):
+### Chunking and retrieval on FinanceBench (search inside each question's own filing)
 
 ![chunking](results/figures/chunking_bge_hit.png)
 
 - The best chunk size depends on the model's input limit: bge-base (512-token limit) gets worse beyond 128 tokens on 10-Ks, while Qwen3-Embedding (32k) keeps improving up to 2048.
-- Compared at an equal token budget, small chunks have the highest hit rate but the lowest share of questions whose whole evidence is in the context. Qwen3 at 512–1024 tokens gives the highest full coverage (e.g. 0.473 vs 0.353 for bge-base at 5,120 tokens).
-- Hybrid with BM25 adds no significant coverage. Searching all 84 filings instead of the question's own lowers coverage for every retriever; Qwen3 puts the right filing on top for 67% of questions.
+- At an equal token budget, small chunks have the highest hit rate but the lowest share of questions whose whole evidence is in the context ("full coverage"). Qwen3 at 512–1024 tokens is best among first-stage retrievers (0.473 vs 0.353 for bge-base at 5,120 tokens).
+- **Long-context re-ranking** (Qwen3-Reranker-0.6B on the top 50 of 512-token chunks, chosen on a dev split by company) raises test full coverage at 5,120 tokens from 0.384 to 0.515 (p 0.007); the gain is on 10-Ks. Unlike on FiQA, re-ranking pays off here.
+- Hybrid with BM25 adds no significant coverage. Searching all 84 filings lowers coverage for every retriever; a rule-based filing router fixes company selection but sends short filings (8-Ks, earnings releases) to the 10-K.
 
-Files: `results/financebench_chunking_*.csv`, `results/financebench_retrieval_extra.csv`.
+Files: `results/financebench_chunking_*.csv`, `results/financebench_rerank*.csv`, `results/financebench_retrieval_extra.csv`, `results/financebench_routing*.csv`.
 
-**Answers on FinanceBench** (gpt-5.4-mini, 150 questions per setting):
+### Answers on FinanceBench (150 questions; test = 99 questions of 21 held-out companies)
 
-| Setting | Context tokens | Correct | Not available | Wrong |
-|---|---|---|---|---|
-| Closed-book | 150 | 0.387 | 0.240 | 0.373 |
-| bge-base 512 tokens, top 5 | 2,800 | 0.440 | 0.440 | 0.120 |
-| Qwen3 1024 tokens, top 5 | 5,300 | **0.567** | 0.287 | 0.147 |
-| Qwen3 1024 tokens, top 5, all 84 filings searched | 5,500 | 0.487 | 0.340 | 0.173 |
-| Whole filing | 89,600 | 0.800 | 0.053 | 0.147 |
-| Oracle (gold evidence) | 710 | 0.807 | 0.067 | 0.127 |
+| Setting (generator gpt-5.4-mini) | Context tokens | Correct | Not available | Wrong | Correct (test) |
+|---|---|---|---|---|---|
+| Closed-book | 150 | 0.387 | 0.240 | 0.373 | 0.364 |
+| bge-base 512 tokens, top 5 | 2,800 | 0.440 | 0.440 | 0.120 | 0.354 |
+| Qwen3 1024 tokens, top 5 | 5,300 | 0.567 | 0.287 | 0.147 | 0.495 |
+| Qwen3 1024 tokens, top 5, all 84 filings | 5,500 | 0.487 | 0.340 | 0.173 | 0.424 |
+| Qwen3 512 + re-ranker, top 10 | 5,300 | 0.667 | 0.167 | 0.167 | 0.586 |
+| **+ re-query loop** | 5,700 | **0.773** | 0.040 | 0.187 | **0.737** |
+| Whole filing | 89,600 | 0.800 | 0.053 | 0.147 | 0.778 |
+| Oracle (gold evidence) | 710 | 0.807 | 0.067 | 0.127 | 0.788 |
 
-- Retrieval is the bottleneck: accuracy follows how much of the gold evidence reaches the model.
-- Qwen3 1024 × 5 is significantly better than bge-base 512 × 5 (McNemar, Bonferroni-corrected). The whole filing matches the oracle at about 17× the tokens.
-- RAG cuts wrong answers from 37% to 9–15% by saying "not available".
-- Without the document filter (all 84 filings searched), accuracy drops by 8 points (p 0.012), mostly into "not available" rather than wrong answers.
+- **Retrieval is the bottleneck:** accuracy follows how much of the gold evidence reaches the model.
+- **Re-query loop:** when the model says "not available", it writes up to 3 queries in the filing's wording, the new chunks are retrieved and re-ranked, and it answers again. +15 / −0 questions on test (p 0.0001), +7 / −0 over a control that adds the same amount of text from the original ranking (p 0.016). The result is **not significantly below the whole filing (p 0.34) at about 1/16 of the input tokens.**
+- RAG cuts wrong answers from 37% (closed-book) to 9–19% by saying "not available"; correct / not available / wrong are reported separately.
+- Without the document filter (all 84 filings searched), accuracy drops by 8 points (p 0.012), mostly into "not available".
+
+**Generator comparison** (GPT-6.2 Sol instead of gpt-5.4-mini, same contexts and judge): with context the two are statistically the same (oracle 0.800 vs 0.807; re-ranked 0.707 vs 0.667, p 0.26; re-query 0.787 vs 0.773, p 0.81). Sol's only large gain is closed-book (0.573 vs 0.387), where it recalls FinanceBench-computed figures to the decimal without any document, which points to benchmark contamination. The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005). Whole filing was not run with Sol (deployment rate limit below the largest prompts).
+
+**Robustness:**
 - The LLM judge agrees with a human on 80% of 30 blind answers (Cohen's κ 0.69) and was never more lenient.
+- A stronger, independent judge (GPT-6.2 Sol) agrees with the main judge on 95% of 884 judged answers (κ 0.86), changes accuracies by at most 3.3 points and leaves every comparison unchanged.
+- Bootstrap 95% intervals agree with the McNemar tests (test intervals are about ±0.08 wide).
+- The ranking of settings is the same at every numeric tolerance from 0 to 5%.
 
 **RAGAS on FiQA** (100 test queries): faithfulness 0.93–0.95 and answer relevancy 0.69–0.75 for retrievers from nDCG@10 0.23 to 0.42, with no significant differences. Reference-free metrics barely respond to retrieval quality.
 
-Files: `results/financebench_generation.csv`, `results/judge_validation.csv`, `results/fiqa_ragas.csv`.
+Files: `results/financebench_generation*.csv`, `results/financebench_requery*.csv`, `results/financebench_generator_comparison.csv`, `results/judge_validation.csv`, `results/rejudge_summary.csv`, `results/robustness_*.csv`, `results/fiqa_ragas.csv`.
 
 ## Setup
 
@@ -69,7 +81,7 @@ pip install -r requirements.txt
 Do not upgrade langchain beyond 0.3: `ragas` 0.2 breaks with newer versions (pins are in `requirements.txt`).
 
 **Keys.** Copy `.env.example` to `.env` (gitignored) and fill in:
-- `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY`, for answer generation.
+- `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY`, for answer generation and judging (deployments `gpt-5.4-mini` and, for the generator comparison and re-judge, `gpt-6.2-sol`).
 - `HF_TOKEN`, only for gated models.
 
 Never commit `.env`.
@@ -100,11 +112,11 @@ Everything goes in `data/` (gitignored):
 
 ## Reproducing the results
 
-Run from the repo root, one GPU job at a time. Every script reads one config from `configs/` and writes to `results/`. Embeddings, runs and LLM replies are cached under `data/cache/`, so re-runs are fast.
+Run from the repo root, one GPU job at a time. Every script reads one config from `configs/` and writes to `results/`. Embeddings, runs, re-ranker scores and LLM replies are cached under `data/cache/`, so re-runs are fast and cost nothing for calls already made. Commands below are `.venv\Scripts\python.exe scripts\<command>`.
 
 **FiQA, dev split (tuning):**
 
-| Step | Command (`.venv\Scripts\python.exe scripts\...`) |
+| Step | Command |
 |---|---|
 | Baselines (BM25, MiniLM, bge-base) | `run_baselines.py configs\fiqa_dev_baselines.yaml` |
 | BM25 stemming check | `bm25_stemmer_check.py` |
@@ -113,6 +125,7 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 | Full matrix with L12 | `run_matrix_dev.py configs\fiqa_dev_matrix_l12.yaml` |
 | RRF tuning | `run_rrf_tuning.py configs\fiqa_dev_rrf_tuning.yaml` |
 | Qwen3-Embedding | `run_baselines.py configs\fiqa_dev_qwen3.yaml` |
+| Fine-tuning bge-base (first run; retry with BGE's recipe) | `finetune_embedder.py configs\fiqa_finetune_bge.yaml`; `finetune_embedder.py configs\fiqa_finetune_bge_v2.yaml --variant hn_lr5e-6` |
 
 **FiQA, test split (final numbers, run once).** The scripts refuse to run again once their output exists.
 
@@ -120,8 +133,9 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 |---|---|
 | 12 final configurations and significance tests | `run_fiqa_test.py configs\fiqa_test_final.yaml` |
 | Qwen3-Embedding against the saved runs | `run_fiqa_test_extra.py configs\fiqa_test_qwen3.yaml` |
+| Fine-tuned bge-base against the saved runs | `run_fiqa_test_extra.py configs\fiqa_test_bge_ft.yaml` |
 
-**FinanceBench chunking:**
+**FinanceBench retrieval:**
 
 | Step | Command |
 |---|---|
@@ -129,25 +143,30 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 | Overlap at 128 tokens | `run_chunking_retrieval.py configs\financebench_chunking_overlap.yaml` |
 | Qwen3-Embedding, sizes up to 2048 | `run_chunking_retrieval.py configs\financebench_chunking_qwen3.yaml` |
 | Equal token budget (evidence coverage) | `run_chunking_budget.py configs\financebench_chunking_budget.yaml` |
+| Transfer check of the FiQA-fine-tuned model | `run_chunking_budget.py configs\financebench_chunking_budget_bgeft.yaml` |
 | Hybrid and open-corpus checks | `run_financebench_retrieval_extra.py configs\financebench_retrieval_extra.yaml` |
+| Dev/test split by company (fixed) | `make_financebench_split.py` |
+| Filing router (rule; LLM router optional, `--no-llm` to skip it) | `run_financebench_routing.py configs\financebench_routing.yaml` |
+| Long-context re-ranking | `run_financebench_rerank.py configs\financebench_rerank.yaml` |
 | Figure | `plot_chunking.py` |
 
-**FinanceBench answers** (needs `.env`). Run the pilot with `--limit 5` first:
-```
-.venv\Scripts\python.exe scripts\run_financebench_generation.py configs\financebench_generation.yaml --limit 5
-.venv\Scripts\python.exe scripts\run_financebench_generation.py configs\financebench_generation.yaml
-```
+**FinanceBench answers** (needs `.env`; pilot with `--limit 5`, free coverage check with `--contexts-only`):
 
-**Judge validation** (hand-grade a blind sample, then score agreement):
-```
-.venv\Scripts\python.exe scripts\make_judge_sample.py
-.venv\Scripts\python.exe scripts\score_judge_validation.py
-```
+| Step | Command |
+|---|---|
+| All settings, gpt-5.4-mini | `run_financebench_generation.py configs\financebench_generation.yaml` |
+| Re-query loop (free check with `--plan-only`) | `run_financebench_requery.py configs\financebench_requery.yaml` |
+| GPT-6.2 Sol as generator | `run_financebench_generation.py configs\financebench_generation_sol.yaml`; `run_financebench_requery.py configs\financebench_requery_sol.yaml` |
+| Generator comparison table (free) | `compare_generators.py` |
 
-**RAGAS on FiQA** (needs `.env` and the saved test runs; pilot with `--limit 5`):
-```
-.venv\Scripts\python.exe scripts\run_fiqa_ragas.py configs\fiqa_ragas.yaml
-```
+**Evaluation checks:**
+
+| Step | Command |
+|---|---|
+| Judge validation: blind sample, then agreement | `make_judge_sample.py`; `score_judge_validation.py` |
+| Re-judge with a stronger model (dry run with `--dry-run`) | `run_rejudge.py configs\rejudge.yaml` |
+| Bootstrap intervals and numeric-tolerance sensitivity (free) | `robustness_stats.py` |
+| RAGAS on FiQA (needs the saved test runs) | `run_fiqa_ragas.py configs\fiqa_ragas.yaml` |
 
 ## Repository layout
 
@@ -158,11 +177,12 @@ src/ragbench/
   filings.py     filing text extraction (PDF and HTML) with a text cache
   retrieval.py   BM25 (bm25s) and exact dense search, embedding cache
   fusion.py      reciprocal rank fusion (weighted)
-  reranking.py   cross-encoder re-ranking
+  reranking.py   cross-encoder re-ranking; Qwen3-Reranker (long inputs)
   evaluation.py  ranx metrics
-  chunking.py    token-based chunking and gold-evidence location
+  chunking.py    token-based chunking, gold-evidence location, evidence coverage
+  routing.py     filing catalog and filing routers (rule, LLM)
   llm.py         LLM client (Azure / Gemini / Ollama) with a disk cache
-  answers.py     answer prompts, numeric scoring, LLM judge
+  answers.py     answer, re-query and judge prompts; numeric scoring
   ragas_llm.py   RAGAS adapter over the cached LLM client
 scripts/      experiment and check scripts (see above)
 results/      result tables (CSV) and figures
@@ -172,6 +192,8 @@ docs/         plan
 ## Notes
 
 - **Seeds:** seed 42 everywhere.
-- **Test split:** used only for final runs (`results/fiqa_test_log.txt`); the train split only for the Qwen3 overlap diagnostic.
+- **FiQA splits:** test only for final runs (`results/fiqa_test_log.txt`); train for fine-tuning and the Qwen3 overlap diagnostic; dev for every choice.
+- **FinanceBench split:** 51 dev questions (11 companies) for new pipeline choices, 99 test questions (21 companies) for clean numbers. Choices made before the split (chunk sizes, the first generation settings) used all 150 questions; the re-query loop has no tuned parameters.
 - **Licences:** FinanceBench is CC-BY-NC-4.0 and is used for coursework only.
-- **Possible pre-training overlap:** the embedding models may have seen FiQA-like text during pre-training, and recent LLMs may have seen the public filings. The closed-book setting measures the latter. FinanceBench has no dev split, so its settings are chosen on the same 150 questions.
+- **Possible pre-training overlap:** the embedding models may have seen FiQA-like text, Qwen3-Embedding likely the FiQA test set, and GPT-6.2 Sol likely FinanceBench (closed-book recall of benchmark-computed figures). Closed-book settings and held-out splits are used to detect this.
+- **Cost:** about €20 of Azure calls in total (estimate; gpt-5.4-mini and GPT-6.2 Sol; Azure for Students credit).
