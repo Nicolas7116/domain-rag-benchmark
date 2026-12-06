@@ -1,0 +1,73 @@
+setting,group,n,metric,value,ci_low,ci_high
+closed-book,all,150,correct,0.3867,0.3067,0.4667
+oracle (gold evidence),all,150,correct,0.8067,0.74,0.8667
+"bge-base 128 tok, overlap 0.25, top 5",all,150,correct,0.34,0.2667,0.42
+"bge-base 128 tok, overlap 0.25, top 20",all,150,correct,0.4667,0.3867,0.5467
+"bge-base 512 tok, top 5",all,150,correct,0.44,0.36,0.52
+"Qwen3 512 tok, top 5",all,150,correct,0.5267,0.4467,0.6067
+"Qwen3 1024 tok, top 5",all,150,correct,0.5667,0.4867,0.6467
+"Qwen3 1024 tok, top 5, open corpus",all,150,correct,0.4867,0.4067,0.5667
+"Qwen3 512 tok + Qwen3-Reranker, top 10",all,150,correct,0.6667,0.5933,0.74
+"no chunking (whole filing, up to 200k tokens)",all,150,correct,0.8,0.7333,0.86
+"Qwen3 512 + re-ranker, top 10, re-query",all,150,correct,0.7733,0.7,0.84
+"Qwen3 512 + re-ranker, top 10, more of the same",all,150,correct,0.7267,0.6533,0.7933
+closed-book,all,150,na,0.24,0.1733,0.3133
+oracle (gold evidence),all,150,na,0.0667,0.0267,0.1067
+"bge-base 128 tok, overlap 0.25, top 5",all,150,na,0.5733,0.4933,0.6533
+"bge-base 128 tok, overlap 0.25, top 20",all,150,na,0.4333,0.3533,0.5133
+"bge-base 512 tok, top 5",all,150,na,0.44,0.36,0.52
+"Qwen3 512 tok, top 5",all,150,na,0.36,0.2867,0.44
+"Qwen3 1024 tok, top 5",all,150,na,0.2867,0.2133,0.36
+"Qwen3 1024 tok, top 5, open corpus",all,150,na,0.34,0.2667,0.4133
+"Qwen3 512 tok + Qwen3-Reranker, top 10",all,150,na,0.1667,0.1067,0.2267
+"no chunking (whole filing, up to 200k tokens)",all,150,na,0.0533,0.02,0.0933
+"Qwen3 512 + re-ranker, top 10, re-query",all,150,na,0.04,0.0133,0.0733
+"Qwen3 512 + re-ranker, top 10, more of the same",all,150,na,0.0933,0.0467,0.14
+closed-book,all,150,wrong,0.3733,0.3,0.4533
+oracle (gold evidence),all,150,wrong,0.1267,0.0733,0.18
+"bge-base 128 tok, overlap 0.25, top 5",all,150,wrong,0.0867,0.0467,0.1333
+"bge-base 128 tok, overlap 0.25, top 20",all,150,wrong,0.1,0.0533,0.1533
+"bge-base 512 tok, top 5",all,150,wrong,0.12,0.0733,0.1733
+"Qwen3 512 tok, top 5",all,150,wrong,0.1133,0.0667,0.1667
+"Qwen3 1024 tok, top 5",all,150,wrong,0.1467,0.0933,0.2067
+"Qwen3 1024 tok, top 5, open corpus",all,150,wrong,0.1733,0.1133,0.2333
+"Qwen3 512 tok + Qwen3-Reranker, top 10",all,150,wrong,0.1667,0.1067,0.2267
+"no chunking (whole filing, up to 200k tokens)",all,150,wrong,0.1467,0.0933,0.2067
+"Qwen3 512 + re-ranker, top 10, re-query",all,150,wrong,0.1867,0.1267,0.2533
+"Qwen3 512 + re-ranker, top 10, more of the same",all,150,wrong,0.18,0.12,0.24
+closed-book,test,99,correct,0.3636,0.2727,0.4646
+oracle (gold evidence),test,99,correct,0.7879,0.7071,0.8687
+"bge-base 128 tok, overlap 0.25, top 5",test,99,correct,0.2626,0.1818,0.3535
+"bge-base 128 tok, overlap 0.25, top 20",test,99,correct,0.3838,0.2929,0.4848
+"bge-base 512 tok, top 5",test,99,correct,0.3535,0.2626,0.4444
+"Qwen3 512 tok, top 5",test,99,correct,0.4141,0.3232,0.5152
+"Qwen3 1024 tok, top 5",test,99,correct,0.4949,0.3939,0.596
+"Qwen3 1024 tok, top 5, open corpus",test,99,correct,0.4242,0.3333,0.5253
+"Qwen3 512 tok + Qwen3-Reranker, top 10",test,99,correct,0.5859,0.4848,0.6768
+"no chunking (whole filing, up to 200k tokens)",test,99,correct,0.7778,0.697,0.8586
+"Qwen3 512 + re-ranker, top 10, re-query",test,99,correct,0.7374,0.6566,0.8182
+"Qwen3 512 + re-ranker, top 10, more of the same",test,99,correct,0.6667,0.5758,0.7576
+closed-book,test,99,na,0.2424,0.1616,0.3333
+oracle (gold evidence),test,99,na,0.0808,0.0303,0.1414
+"bge-base 128 tok, overlap 0.25, top 5",test,99,na,0.6263,0.5253,0.7172
+"bge-base 128 tok, overlap 0.25, top 20",test,99,na,0.4949,0.3939,0.596
+"bge-base 512 tok, top 5",test,99,na,0.5051,0.404,0.6061
+"Qwen3 512 tok, top 5",test,99,na,0.4343,0.3333,0.5354
+"Qwen3 1024 tok, top 5",test,99,na,0.3232,0.2323,0.4141
+"Qwen3 1024 tok, top 5, open corpus",test,99,na,0.3737,0.2828,0.4747
+"Qwen3 512 tok + Qwen3-Reranker, top 10",test,99,na,0.2222,0.1414,0.303
+"no chunking (whole filing, up to 200k tokens)",test,99,na,0.0505,0.0101,0.101
+"Qwen3 512 + re-ranker, top 10, re-query",test,99,na,0.0404,0.0101,0.0808
+"Qwen3 512 + re-ranker, top 10, more of the same",test,99,na,0.1212,0.0606,0.1919
+closed-book,test,99,wrong,0.3939,0.2929,0.4949
+oracle (gold evidence),test,99,wrong,0.1313,0.0707,0.202
+"bge-base 128 tok, overlap 0.25, top 5",test,99,wrong,0.1111,0.0505,0.1818
+"bge-base 128 tok, overlap 0.25, top 20",test,99,wrong,0.1212,0.0606,0.1919
+"bge-base 512 tok, top 5",test,99,wrong,0.1414,0.0808,0.2121
+"Qwen3 512 tok, top 5",test,99,wrong,0.1515,0.0808,0.2222
+"Qwen3 1024 tok, top 5",test,99,wrong,0.1818,0.1111,0.2626
+"Qwen3 1024 tok, top 5, open corpus",test,99,wrong,0.202,0.1212,0.2828
+"Qwen3 512 tok + Qwen3-Reranker, top 10",test,99,wrong,0.1919,0.1111,0.2727
+"no chunking (whole filing, up to 200k tokens)",test,99,wrong,0.1717,0.101,0.2427
+"Qwen3 512 + re-ranker, top 10, re-query",test,99,wrong,0.2222,0.1414,0.303
+"Qwen3 512 + re-ranker, top 10, more of the same",test,99,wrong,0.2121,0.1313,0.2929

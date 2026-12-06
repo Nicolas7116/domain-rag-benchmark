@@ -1,0 +1,1801 @@
+setting,financebench_id,verdict,scored_by_judge,split,verdict_strong,correct_mini,correct_strong
+closed-book,financebench_id_03029,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_04672,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_00499,correct,True,test,correct,True,True
+closed-book,financebench_id_01226,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01865,correct,True,test,correct,True,True
+closed-book,financebench_id_00807,correct,True,test,correct,True,True
+closed-book,financebench_id_00941,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01858,correct,True,test,correct,True,True
+closed-book,financebench_id_02987,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_07966,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_04735,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_07507,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_03856,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_00438,correct,True,test,correct,True,True
+closed-book,financebench_id_00591,correct,True,test,incorrect,True,False
+closed-book,financebench_id_01319,correct,False,test,correct,True,True
+closed-book,financebench_id_00540,not_available,False,test,not_available,False,False
+closed-book,financebench_id_10420,not_available,False,test,not_available,False,False
+closed-book,financebench_id_06655,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_08135,correct,False,dev,correct,True,True
+closed-book,financebench_id_08286,correct,False,dev,correct,True,True
+closed-book,financebench_id_03882,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_01935,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_00799,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_01079,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_01148,correct,True,dev,correct,True,True
+closed-book,financebench_id_00684,correct,True,dev,correct,True,True
+closed-book,financebench_id_01936,incorrect,True,dev,correct,False,True
+closed-book,financebench_id_01928,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_01930,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_03069,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_00222,correct,True,test,correct,True,True
+closed-book,financebench_id_00995,correct,True,test,incorrect,True,False
+closed-book,financebench_id_01198,correct,True,test,incorrect,True,False
+closed-book,financebench_id_00917,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01279,correct,True,test,correct,True,True
+closed-book,financebench_id_00563,correct,True,test,correct,True,True
+closed-book,financebench_id_00757,correct,True,test,correct,True,True
+closed-book,financebench_id_00476,not_available,False,test,not_available,False,False
+closed-book,financebench_id_01028,correct,True,test,incorrect,True,False
+closed-book,financebench_id_00723,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00720,not_available,False,test,not_available,False,False
+closed-book,financebench_id_01351,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01964,correct,True,test,correct,True,True
+closed-book,financebench_id_01981,correct,True,test,correct,True,True
+closed-book,financebench_id_05718,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_04254,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_00070,correct,True,test,correct,True,True
+closed-book,financebench_id_02608,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_04417,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00685,correct,True,test,correct,True,True
+closed-book,financebench_id_01077,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01275,correct,True,test,correct,True,True
+closed-book,financebench_id_00288,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00460,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01902,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_04660,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_03838,correct,False,dev,correct,True,True
+closed-book,financebench_id_07661,incorrect,False,dev,incorrect,False,False
+closed-book,financebench_id_10285,incorrect,False,dev,incorrect,False,False
+closed-book,financebench_id_00517,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_01091,correct,True,dev,correct,True,True
+closed-book,financebench_id_00678,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_01290,correct,True,dev,correct,True,True
+closed-book,financebench_id_00464,correct,True,dev,correct,True,True
+closed-book,financebench_id_00494,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_00585,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_03473,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_09724,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_06272,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_10130,not_available,False,test,not_available,False,False
+closed-book,financebench_id_02981,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_01346,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00005,correct,True,test,correct,True,True
+closed-book,financebench_id_04209,correct,False,dev,correct,True,True
+closed-book,financebench_id_05915,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_00790,correct,True,dev,correct,True,True
+closed-book,financebench_id_01107,correct,True,dev,correct,True,True
+closed-book,financebench_id_01244,correct,True,dev,correct,True,True
+closed-book,financebench_id_00839,correct,True,dev,correct,True,True
+closed-book,financebench_id_00822,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_04103,not_available,False,test,not_available,False,False
+closed-book,financebench_id_03471,not_available,False,test,not_available,False,False
+closed-book,financebench_id_04854,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_10136,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00956,correct,True,dev,correct,True,True
+closed-book,financebench_id_00669,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_00711,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_00651,correct,True,dev,correct,True,True
+closed-book,financebench_id_01484,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_01488,correct,True,dev,correct,True,True
+closed-book,financebench_id_01490,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_01491,correct,True,dev,correct,True,True
+closed-book,financebench_id_01487,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_00299,correct,True,test,correct,True,True
+closed-book,financebench_id_02119,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_00206,correct,True,test,correct,True,True
+closed-book,financebench_id_00394,correct,True,test,correct,True,True
+closed-book,financebench_id_02049,correct,True,test,correct,True,True
+closed-book,financebench_id_10499,not_available,False,test,not_available,False,False
+closed-book,financebench_id_04412,correct,False,test,correct,True,True
+closed-book,financebench_id_03031,not_available,False,test,not_available,False,False
+closed-book,financebench_id_03718,correct,False,test,correct,True,True
+closed-book,financebench_id_04171,incorrect,False,dev,incorrect,False,False
+closed-book,financebench_id_03849,incorrect,False,dev,incorrect,False,False
+closed-book,financebench_id_01254,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_00382,correct,True,dev,correct,True,True
+closed-book,financebench_id_01911,not_available,False,dev,not_available,False,False
+closed-book,financebench_id_01912,correct,True,dev,correct,True,True
+closed-book,financebench_id_00407,incorrect,True,dev,incorrect,False,False
+closed-book,financebench_id_04700,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_00552,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_04458,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_03282,not_available,False,test,not_available,False,False
+closed-book,financebench_id_04302,correct,False,dev,correct,True,True
+closed-book,financebench_id_03531,incorrect,False,dev,incorrect,False,False
+closed-book,financebench_id_04080,incorrect,False,dev,incorrect,False,False
+closed-book,financebench_id_01163,correct,True,dev,correct,True,True
+closed-book,financebench_id_00080,correct,True,dev,correct,True,True
+closed-book,financebench_id_04980,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_01009,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_00735,correct,True,test,correct,True,True
+closed-book,financebench_id_01328,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_03620,not_available,False,test,not_available,False,False
+closed-book,financebench_id_04481,not_available,False,test,not_available,False,False
+closed-book,financebench_id_01482,correct,True,test,correct,True,True
+closed-book,financebench_id_00705,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_00882,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_01474,correct,True,test,correct,True,True
+closed-book,financebench_id_01476,correct,True,test,correct,True,True
+closed-book,financebench_id_00302,correct,True,test,correct,True,True
+closed-book,financebench_id_00702,correct,True,test,incorrect,True,False
+closed-book,financebench_id_02416,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_00283,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00724,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_02419,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_00746,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00521,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00601,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00603,correct,True,test,incorrect,True,False
+closed-book,financebench_id_00605,not_available,False,test,not_available,False,False
+closed-book,financebench_id_00606,correct,True,test,correct,True,True
+closed-book,financebench_id_00859,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_02024,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_00216,correct,True,test,correct,True,True
+closed-book,financebench_id_00215,correct,True,test,correct,True,True
+closed-book,financebench_id_00566,incorrect,True,test,incorrect,False,False
+closed-book,financebench_id_06247,not_available,False,test,not_available,False,False
+closed-book,financebench_id_04784,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_06741,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_03029,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04672,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00499,incorrect,True,test,incorrect,False,False
+oracle (gold evidence),financebench_id_01226,incorrect,True,test,incorrect,False,False
+oracle (gold evidence),financebench_id_01865,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00807,incorrect,True,test,incorrect,False,False
+oracle (gold evidence),financebench_id_00941,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01858,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02987,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_07966,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04735,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_07507,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_03856,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00438,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00591,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01319,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00540,incorrect,True,test,incorrect,False,False
+oracle (gold evidence),financebench_id_10420,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_06655,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_08135,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_08286,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_03882,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_01935,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00799,incorrect,True,dev,incorrect,False,False
+oracle (gold evidence),financebench_id_01079,not_available,False,dev,not_available,False,False
+oracle (gold evidence),financebench_id_01148,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00684,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01936,incorrect,True,dev,incorrect,False,False
+oracle (gold evidence),financebench_id_01928,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01930,incorrect,True,dev,incorrect,False,False
+oracle (gold evidence),financebench_id_03069,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00222,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00995,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01198,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00917,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_01279,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00563,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00757,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00476,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_01028,correct,True,test,incorrect,True,False
+oracle (gold evidence),financebench_id_00723,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00720,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01351,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01964,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01981,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_05718,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_04254,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00070,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02608,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04417,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00685,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01077,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_01275,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00288,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00460,incorrect,True,test,incorrect,False,False
+oracle (gold evidence),financebench_id_01902,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_04660,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_03838,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_07661,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_10285,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_00517,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01091,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00678,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01290,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00464,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00494,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00585,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_03473,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_09724,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_06272,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_10130,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_02981,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_01346,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00005,incorrect,True,test,incorrect,False,False
+oracle (gold evidence),financebench_id_04209,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_05915,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_00790,incorrect,True,dev,incorrect,False,False
+oracle (gold evidence),financebench_id_01107,not_available,False,dev,not_available,False,False
+oracle (gold evidence),financebench_id_01244,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00839,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00822,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_04103,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_03471,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04854,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_10136,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_00956,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00669,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00711,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00651,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01484,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01488,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01490,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01491,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01487,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00299,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02119,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00206,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00394,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02049,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_10499,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04412,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_03031,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_03718,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04171,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_03849,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_01254,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00382,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_01911,incorrect,True,dev,incorrect,False,False
+oracle (gold evidence),financebench_id_01912,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00407,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_04700,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_00552,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_04458,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_03282,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04302,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_03531,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_04080,correct,False,dev,correct,True,True
+oracle (gold evidence),financebench_id_01163,correct,True,dev,correct,True,True
+oracle (gold evidence),financebench_id_00080,incorrect,True,dev,incorrect,False,False
+oracle (gold evidence),financebench_id_04980,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_01009,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00735,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_01328,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_03620,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_04481,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_01482,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00705,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00882,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01474,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_01476,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00302,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00702,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02416,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00283,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_00724,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02419,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00746,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00521,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_00601,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00603,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_00605,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_00606,not_available,False,test,not_available,False,False
+oracle (gold evidence),financebench_id_00859,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_02024,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00216,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00215,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_00566,correct,True,test,correct,True,True
+oracle (gold evidence),financebench_id_06247,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_04784,correct,False,test,correct,True,True
+oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03029,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04672,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00499,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01226,correct,True,test,incorrect,True,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01865,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00807,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00941,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01858,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02987,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_07966,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04735,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_07507,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03856,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00438,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00591,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01319,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00540,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10420,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06655,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_08135,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_08286,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03882,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01935,correct,True,dev,incorrect,True,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00799,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01079,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01148,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00684,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01936,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01928,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01930,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03069,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00222,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00995,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01198,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00917,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01279,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00563,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00757,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00476,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01028,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00723,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00720,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01351,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01964,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01981,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_05718,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04254,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00070,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02608,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04417,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00685,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01077,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01275,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00288,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01902,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04660,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03838,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_07661,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10285,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00517,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01091,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00678,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01290,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00464,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00494,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03473,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_09724,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10130,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02981,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01346,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00005,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04209,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_05915,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00790,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01107,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01244,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00839,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00822,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04103,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03471,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04854,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00956,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00669,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00711,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00651,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01484,incorrect,True,dev,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01488,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01490,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01491,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01487,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00299,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02119,incorrect,True,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00206,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00394,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02049,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10499,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04412,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03031,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03718,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04171,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03849,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01254,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00382,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01911,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01912,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00407,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04700,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00552,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04458,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03282,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04302,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03531,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04080,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01163,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00080,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04980,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01009,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00735,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_03620,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04481,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01482,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00705,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00882,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01474,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_01476,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00302,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00702,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02416,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02419,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00746,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00521,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00601,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00603,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00605,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00606,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00859,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_02024,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00216,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00215,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_00566,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06247,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_04784,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06741,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03029,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04672,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01226,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01865,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00807,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00941,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01858,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02987,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_07966,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04735,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_07507,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03856,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00438,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00591,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01319,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00540,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10420,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_06655,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_08135,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_08286,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03882,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01935,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00799,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01079,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01148,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00684,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01936,incorrect,True,dev,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01928,incorrect,True,dev,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01930,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03069,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00222,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00995,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01198,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00917,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01279,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00563,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00757,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00476,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01028,correct,True,test,incorrect,True,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00723,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00720,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01351,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01964,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01981,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_05718,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04254,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00070,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02608,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04417,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00685,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01077,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01275,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00288,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01902,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04660,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03838,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_07661,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10285,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00517,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01091,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00678,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01290,correct,True,dev,incorrect,True,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00464,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00494,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03473,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_09724,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_06272,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10130,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02981,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01346,incorrect,True,test,correct,False,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00005,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04209,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_05915,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00790,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01107,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01244,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00839,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00822,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04103,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03471,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04854,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00956,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00669,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00711,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00651,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01484,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01488,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01490,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01491,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01487,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00299,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02119,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00206,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00394,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02049,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10499,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04412,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03031,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03718,correct,False,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04171,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03849,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01254,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00382,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01911,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01912,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00407,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04700,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00552,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04458,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03282,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04302,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03531,correct,False,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04080,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01163,correct,True,dev,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00080,not_available,False,dev,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04980,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01009,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00735,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_03620,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04481,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01482,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00705,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00882,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01474,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_01476,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00302,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00702,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02416,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00746,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00521,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00601,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00603,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00605,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00606,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00859,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_02024,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00216,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00215,correct,True,test,correct,True,True
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_00566,correct,True,test,incorrect,True,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_06247,not_available,False,test,not_available,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_04784,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_06741,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_03029,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04672,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_01226,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_01865,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00807,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00941,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01858,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_02987,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_07966,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04735,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_07507,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03856,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00438,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00591,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01319,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00540,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_10420,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_06655,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_08135,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_08286,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03882,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01935,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00799,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01079,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01148,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00684,incorrect,True,dev,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_01936,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01928,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01930,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03069,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00222,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00995,correct,True,test,incorrect,True,False
+"bge-base 512 tok, top 5",financebench_id_01198,correct,True,test,incorrect,True,False
+"bge-base 512 tok, top 5",financebench_id_00917,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01279,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00563,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00757,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00476,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01028,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00723,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00720,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01351,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01964,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01981,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_04254,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00070,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_02608,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_04417,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00685,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01077,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01275,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00288,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_04660,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_03838,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_07661,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_10285,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00517,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01091,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00678,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01290,incorrect,True,dev,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_00464,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00494,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_09724,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_10130,incorrect,False,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_02981,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01346,incorrect,True,test,correct,False,True
+"bge-base 512 tok, top 5",financebench_id_00005,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04209,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_05915,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00790,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01107,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01244,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00839,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00822,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_04103,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_03471,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04854,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_10136,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00956,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00669,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00711,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00651,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01484,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01488,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01490,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01491,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01487,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00299,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_02119,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00206,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00394,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_02049,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_10499,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04412,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03031,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03718,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_04171,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_03849,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01254,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00382,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01911,incorrect,True,dev,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_01912,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00407,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_04700,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00552,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04458,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03282,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_04302,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_03531,correct,False,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_04080,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01163,correct,True,dev,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00080,not_available,False,dev,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04980,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01009,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_00735,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_03620,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04481,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_01482,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00705,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00882,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01474,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_01476,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00302,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00702,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_02416,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_00746,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00521,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00601,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00603,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00605,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00606,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00859,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_02024,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00216,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_00215,correct,True,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_00566,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_06247,not_available,False,test,not_available,False,False
+"bge-base 512 tok, top 5",financebench_id_04784,correct,False,test,correct,True,True
+"bge-base 512 tok, top 5",financebench_id_06741,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_03029,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04672,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00499,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01226,correct,True,test,incorrect,True,False
+"Qwen3 512 tok, top 5",financebench_id_01865,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00807,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00941,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01858,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_02987,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_07966,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_04735,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_07507,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03856,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00438,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00591,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01319,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00540,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_06655,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_08135,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_08286,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03882,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01935,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00799,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01079,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01148,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00684,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01936,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01928,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01930,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03069,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00222,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00995,correct,True,test,incorrect,True,False
+"Qwen3 512 tok, top 5",financebench_id_01198,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00917,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01279,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00563,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00757,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00476,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01028,correct,True,test,incorrect,True,False
+"Qwen3 512 tok, top 5",financebench_id_00723,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00720,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01351,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01964,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01981,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_04254,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00070,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_02608,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04417,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00685,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01077,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01275,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00288,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_04660,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03838,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_07661,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_10285,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00517,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01091,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00678,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01290,correct,True,dev,incorrect,True,False
+"Qwen3 512 tok, top 5",financebench_id_00464,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00494,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_09724,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_10130,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_02981,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01346,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_04209,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_05915,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00790,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01107,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01244,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00839,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00822,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04103,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_03471,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_04854,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_00956,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00669,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00711,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00651,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01484,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01488,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01490,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01491,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01487,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00299,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_00206,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00394,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_02049,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_10499,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_04412,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_03031,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03718,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04171,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03849,incorrect,False,dev,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_01254,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00382,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01911,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01912,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00407,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04700,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00552,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_04458,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03282,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04302,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_03531,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04080,correct,False,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01163,correct,True,dev,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00080,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_04980,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01009,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00735,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_03620,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_04481,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_01482,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00705,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00882,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01474,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_01476,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00302,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00702,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_02416,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_00746,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00521,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00601,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_00603,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00605,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00606,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00859,correct,True,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_02024,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00216,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_00215,correct,True,test,incorrect,True,False
+"Qwen3 512 tok, top 5",financebench_id_00566,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_06247,not_available,False,test,not_available,False,False
+"Qwen3 512 tok, top 5",financebench_id_04784,correct,False,test,correct,True,True
+"Qwen3 512 tok, top 5",financebench_id_06741,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03029,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04672,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01226,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01865,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00807,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00941,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01858,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_02987,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_07966,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04735,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_07507,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_03856,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00438,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00591,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01319,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00540,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_06655,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_08135,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_08286,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_03882,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01935,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00799,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01079,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01148,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00684,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01936,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01928,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01930,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03069,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00222,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00995,correct,True,test,incorrect,True,False
+"Qwen3 1024 tok, top 5",financebench_id_01198,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00917,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01279,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00563,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00757,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00476,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01028,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00723,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00720,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01351,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01964,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01981,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04254,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00070,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_02608,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04417,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00685,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01077,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01275,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00288,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04660,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03838,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_07661,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_10285,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00517,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01091,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00678,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01290,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00464,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00494,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_09724,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_10130,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_02981,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01346,incorrect,True,test,correct,False,True
+"Qwen3 1024 tok, top 5",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04209,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_05915,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00790,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01107,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01244,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00839,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00822,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04103,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03471,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04854,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00956,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00669,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00711,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00651,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01484,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01488,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01490,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01491,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01487,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00299,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00206,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00394,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_02049,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_10499,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04412,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_03031,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_03718,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04171,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03849,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01254,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00382,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01911,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01912,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00407,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04700,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00552,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04458,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_03282,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04302,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_03531,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04080,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01163,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00080,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_04980,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01009,incorrect,True,test,correct,False,True
+"Qwen3 1024 tok, top 5",financebench_id_00735,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03620,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04481,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01482,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00705,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00882,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01474,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_01476,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00302,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00702,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_02416,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00724,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_02419,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00746,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00521,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00601,correct,True,test,incorrect,True,False
+"Qwen3 1024 tok, top 5",financebench_id_00603,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00605,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00606,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00859,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_02024,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5",financebench_id_00216,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00215,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_00566,correct,True,test,incorrect,True,False
+"Qwen3 1024 tok, top 5",financebench_id_06247,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_04784,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5",financebench_id_06741,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03029,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04672,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00499,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01226,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01865,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00807,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00941,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01858,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02987,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_07966,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04735,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_07507,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03856,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00438,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00591,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01319,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00540,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_06655,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_08135,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_08286,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03882,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01935,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00799,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01079,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01148,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00684,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01936,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01928,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01930,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03069,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00222,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00995,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01198,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00917,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01279,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00563,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00757,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00476,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01028,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00723,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00720,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01351,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01964,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01981,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04254,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00070,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02608,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04417,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00685,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01077,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01275,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00288,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04660,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03838,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_07661,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10285,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00517,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01091,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00678,correct,True,dev,incorrect,True,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01290,incorrect,True,dev,correct,False,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00464,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00494,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_09724,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10130,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02981,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01346,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04209,correct,False,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_05915,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00790,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01107,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01244,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00839,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00822,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04103,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03471,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04854,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00956,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00669,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00711,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00651,incorrect,True,dev,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01484,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01488,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01490,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01491,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01487,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00299,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00206,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00394,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02049,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10499,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04412,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03031,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03718,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04171,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03849,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01254,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00382,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01911,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01912,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00407,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04700,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00552,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04458,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03282,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04302,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03531,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04080,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01163,correct,True,dev,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00080,not_available,False,dev,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04980,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01009,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00735,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03620,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04481,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01482,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00705,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00882,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01474,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_01476,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00302,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00702,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02416,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00724,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00746,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00521,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00601,incorrect,True,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00603,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00605,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00606,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00859,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_02024,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00216,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00215,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_00566,correct,True,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_06247,not_available,False,test,not_available,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_04784,correct,False,test,correct,True,True
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_06741,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03029,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04672,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01226,correct,True,test,incorrect,True,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01865,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00807,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00941,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01858,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02987,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_07966,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04735,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_07507,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03856,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00438,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00591,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01319,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00540,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06655,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_08135,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_08286,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03882,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01935,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00799,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01079,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01148,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00684,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01936,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01928,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01930,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03069,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00222,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00995,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01198,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00917,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01279,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00563,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00757,incorrect,True,test,correct,False,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00476,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01028,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00723,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00720,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01351,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01964,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01981,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04254,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00070,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02608,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04417,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00685,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01077,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01275,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00288,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00460,correct,True,test,incorrect,True,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04660,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03838,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_07661,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10285,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00517,correct,True,dev,incorrect,True,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01091,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00678,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01290,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00464,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00494,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_09724,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10130,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02981,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01346,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04209,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_05915,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00790,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01107,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01244,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00839,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00822,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04103,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03471,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04854,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00956,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00669,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00711,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00651,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01484,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01488,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01490,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01491,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01487,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00299,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00206,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00394,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02049,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10499,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04412,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03031,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03718,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04171,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03849,incorrect,False,dev,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01254,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00382,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01911,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01912,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00407,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04700,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00552,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04458,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03282,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04302,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03531,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04080,correct,False,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01163,correct,True,dev,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00080,not_available,False,dev,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04980,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01009,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00735,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03620,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04481,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01482,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00705,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00882,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01474,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01476,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00302,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00702,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02416,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02419,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00746,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00521,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00601,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00603,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00605,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00606,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00859,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02024,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00216,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00215,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00566,correct,True,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06247,not_available,False,test,not_available,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04784,correct,False,test,correct,True,True
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06741,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03029,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04672,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01226,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01865,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00807,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00941,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01858,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02987,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_07966,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04735,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_07507,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03856,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00438,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00591,correct,True,test,incorrect,True,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01319,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00540,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_06655,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_08135,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_08286,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03882,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01935,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00799,incorrect,True,dev,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01079,not_available,False,dev,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01148,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00684,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01936,incorrect,True,dev,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01928,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01930,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03069,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00222,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00995,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01198,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00917,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01279,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00563,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00757,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00476,not_available,False,test,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01028,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00723,not_available,False,test,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00720,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01351,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01964,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01981,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04254,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00070,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02608,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04417,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00685,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01077,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01275,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00288,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00460,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04660,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03838,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_07661,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10285,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00517,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01091,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00678,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01290,incorrect,True,dev,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00464,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00494,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_09724,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10130,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02981,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01346,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04209,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_05915,not_available,False,dev,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00790,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01107,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01244,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00839,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00822,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04103,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03471,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04854,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00956,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00669,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00711,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00651,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01484,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01488,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01490,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01491,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01487,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00299,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00206,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00394,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02049,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10499,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04412,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03031,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03718,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04171,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03849,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01254,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00382,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01911,not_available,False,dev,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01912,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00407,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04700,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00552,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04458,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03282,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04302,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03531,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04080,correct,False,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01163,correct,True,dev,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00080,incorrect,True,dev,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04980,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01009,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00735,not_available,False,test,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03620,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04481,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01482,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00705,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00882,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01474,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_01476,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00302,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00702,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02416,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00724,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00746,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00521,not_available,False,test,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00601,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00603,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00605,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00606,not_available,False,test,not_available,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00859,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_02024,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00216,incorrect,True,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00215,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_00566,correct,True,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_06247,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_04784,correct,False,test,correct,True,True
+"no chunking (whole filing, up to 200k tokens)",financebench_id_06741,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03029,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03029,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04672,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04672,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00499,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01226,correct,True,test,incorrect,True,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01226,correct,True,test,incorrect,True,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01865,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01865,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00807,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00807,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00941,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00941,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01858,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01858,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02987,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02987,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_07966,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_07966,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04735,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04735,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_07507,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_07507,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03856,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03856,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00438,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00438,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00591,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00591,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01319,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01319,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00540,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00540,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06655,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06655,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_08135,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_08135,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_08286,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_08286,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03882,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03882,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01935,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01935,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00799,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00799,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01079,not_available,False,dev,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01079,not_available,False,dev,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01148,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01148,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00684,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00684,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01936,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01936,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01928,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01928,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01930,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01930,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03069,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03069,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00222,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00222,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00995,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00995,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01198,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01198,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00917,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00917,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01279,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01279,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00563,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00563,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00757,incorrect,True,test,correct,False,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00757,incorrect,True,test,correct,False,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00476,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00476,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01028,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01028,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00723,incorrect,True,test,correct,False,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00723,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00720,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00720,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01351,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01351,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01964,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01964,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01981,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01981,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_05718,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04254,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04254,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00070,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00070,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02608,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02608,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04417,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04417,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00685,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00685,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01077,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01077,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01275,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01275,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00288,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00288,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00460,correct,True,test,incorrect,True,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00460,correct,True,test,incorrect,True,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01902,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04660,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04660,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03838,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03838,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_07661,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_07661,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10285,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10285,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00517,correct,True,dev,incorrect,True,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00517,correct,True,dev,incorrect,True,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01091,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01091,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00678,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00678,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01290,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01290,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00464,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00464,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00494,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00494,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00585,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_09724,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_09724,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10130,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10130,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02981,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02981,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01346,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01346,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00005,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04209,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04209,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_05915,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_05915,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00790,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00790,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01107,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01107,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01244,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01244,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00839,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00839,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00822,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00822,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04103,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04103,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03471,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03471,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04854,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04854,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00956,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00956,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00669,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00669,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00711,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00711,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00651,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00651,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01484,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01484,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01488,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01488,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01490,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01490,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01491,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01491,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01487,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01487,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00299,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00299,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02119,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00206,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00206,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00394,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00394,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02049,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02049,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10499,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10499,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04412,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04412,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03031,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03031,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03718,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03718,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04171,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04171,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03849,incorrect,False,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03849,incorrect,False,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01254,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01254,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00382,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00382,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01911,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01911,incorrect,True,dev,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01912,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01912,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00407,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00407,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04700,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04700,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00552,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00552,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04458,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04458,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03282,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03282,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04302,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04302,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03531,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03531,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04080,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04080,correct,False,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01163,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01163,correct,True,dev,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00080,not_available,False,dev,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00080,not_available,False,dev,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04980,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04980,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01009,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01009,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00735,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00735,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01328,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03620,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03620,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04481,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04481,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01482,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01482,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00705,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00705,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00882,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00882,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01474,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01474,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_01476,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01476,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00302,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00302,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00702,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00702,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02416,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02416,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00283,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00724,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02419,incorrect,True,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00746,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00746,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00521,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00521,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00601,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00601,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00603,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00603,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00605,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00605,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00606,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00606,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00859,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00859,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02024,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_02024,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00216,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00216,not_available,False,test,not_available,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00215,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00215,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00566,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00566,correct,True,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06247,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06247,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04784,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04784,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06741,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06741,correct,False,test,correct,True,True
