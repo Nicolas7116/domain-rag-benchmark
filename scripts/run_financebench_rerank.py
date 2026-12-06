@@ -39,6 +39,7 @@ from ragbench.chunking import (EvidenceLocator, chunk_spans, evidence_coverage, 
                                split_words, token_lengths)
 from ragbench.data import DATA, load_financebench  # noqa: E402
 from ragbench.filings import document_text  # noqa: E402
+from ragbench.reranking import Qwen3Reranker  # noqa: E402
 from ragbench.retrieval import _corpus_embeddings, load_encoder  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -89,36 +90,6 @@ lengths = {d: token_lengths(docs[d]["raw"], tok, tcache) for d in doc_names}
 
 
 # ---- re-rankers -------------------------------------------------------------------------------
-class Qwen3Reranker:
-    """Model-card usage of Qwen/Qwen3-Reranker-*: P("yes") from the last-token logits."""
-    PREFIX = ("<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the "
-              "Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n")
-    SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
-
-    def __init__(self, name, max_length, batch_size, instruction):
-        from transformers import AutoModelForCausalLM
-        self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
-        self.model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16).to(device).eval()
-        self.yes, self.no = self.tok.convert_tokens_to_ids("yes"), self.tok.convert_tokens_to_ids("no")
-        self.pre = self.tok.encode(self.PREFIX, add_special_tokens=False)
-        self.suf = self.tok.encode(self.SUFFIX, add_special_tokens=False)
-        self.max_length, self.bs, self.instruction = max_length, batch_size, instruction
-
-    @torch.no_grad()
-    def score(self, query, passages):
-        out = []
-        for s in range(0, len(passages), self.bs):
-            texts = [f"<Instruct>: {self.instruction}\n<Query>: {query}\n<Document>: {p}" for p in passages[s:s + self.bs]]
-            enc = self.tok(texts, padding=False, truncation="longest_first", return_attention_mask=False,
-                           max_length=self.max_length - len(self.pre) - len(self.suf))
-            enc["input_ids"] = [self.pre + ids + self.suf for ids in enc["input_ids"]]
-            enc = self.tok.pad(enc, padding=True, return_tensors="pt").to(device)
-            logits = self.model(**enc, logits_to_keep=1).logits[:, -1, :]
-            two = torch.stack([logits[:, self.no], logits[:, self.yes]], dim=1).float()
-            out += torch.softmax(two, dim=1)[:, 1].cpu().tolist()
-        return out
-
-
 class CrossEncoderReranker:
     def __init__(self, name, max_length, batch_size):
         from sentence_transformers import CrossEncoder
@@ -133,7 +104,7 @@ class CrossEncoderReranker:
 
 def make_reranker(r):
     if r["kind"] == "qwen3":
-        return Qwen3Reranker(r["name"], r["max_length"], r["batch_size"], r["instruction"])
+        return Qwen3Reranker(r["name"], r["max_length"], r["batch_size"], r["instruction"], device)
     return CrossEncoderReranker(r["name"], r["max_length"], r["batch_size"])
 
 

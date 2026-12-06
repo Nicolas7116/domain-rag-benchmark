@@ -55,6 +55,7 @@ class LLM:
         self._client = None
         self._last_call = 0.0
         self.calls = self.cache_hits = 0
+        self.cache_only = False  # True: a reply not in the cache raises instead of calling the API
         LLM_CACHE.mkdir(parents=True, exist_ok=True)
 
     # ---- cache --------------------------------------------------------------------------------
@@ -77,6 +78,8 @@ class LLM:
         if path.exists():
             self.cache_hits += 1
             return {**json.loads(path.read_text(encoding="utf-8")), "cached": True}
+        if self.cache_only:
+            raise RuntimeError("cache_only: this prompt is not in the LLM cache (no API call made)")
         t0 = time.time()
         out = self._call_with_retries(system, user)
         record = {"backend": self.backend, "model": self.model, **out,

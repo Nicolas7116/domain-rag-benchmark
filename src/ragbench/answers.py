@@ -36,6 +36,30 @@ CLOSED_BOOK_SYSTEM = (
     "of the form 'Answer: <answer>', giving the number with its unit, or a short sentence for "
     "non-numeric questions, or 'Answer: Not available'.")
 
+REQUERY_SYSTEM = (
+    "You help search one company filing (an SEC 10-K, 10-Q, 8-K or an earnings release). A first "
+    "search of the filing did not find the information needed to answer the question. Write up to "
+    "three new search queries that could find it in this filing. Use the wording the filing itself "
+    "would use: names of financial statements, line items, notes or sections (for example "
+    "'consolidated statements of cash flows purchases of property, plant and equipment'). If the "
+    "question needs several figures, write one query per figure. Reply with the queries only, one "
+    "per line, without numbering.")
+
+
+def requery_prompt(question: str, doc_name: str, first_answer: str) -> str:
+    return (f"Filing: {doc_name}\nQuestion: {question}\n\n"
+            f"The analyst's reply after the first search:\n{first_answer}")
+
+
+def parse_queries(text: str, max_queries: int = 3) -> list[str]:
+    out = []
+    for line in (text or "").splitlines():
+        q = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip().strip('"').strip()
+        if len(q) >= 3 and q.lower() not in {x.lower() for x in out}:
+            out.append(q)
+    return out[:max_queries]
+
+
 JUDGE_SYSTEM = (
     "You grade answers to financial questions against a gold answer. Reply with JSON only: "
     '{"verdict": "correct" | "incorrect" | "not_available", "reason": "<one short sentence>"}. '
