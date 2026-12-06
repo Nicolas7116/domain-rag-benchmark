@@ -1,0 +1,42 @@
+# Fine-tuning retry (5 Dec 2026). The first run (configs/fiqa_finetune_bge.yaml, lr 2e-5, scale 20,
+# 3 epochs) gave no dev gain and overfitted after epoch 1. Changes, each aimed at a likely cause:
+#   - lr 5e-6 (gentler update of a model already trained with large batches)
+#   - scale 50 = temperature 0.02, the value in BGE's own fine-tuning recipe (was 0.05)
+#   - 1 epoch with a dev check every quarter epoch (catch the peak before overfitting)
+# Selection on DEV only; the test split is run once only if a checkpoint clearly beats the base model.
+#   .venv\Scripts\python.exe scripts\finetune_embedder.py configs\fiqa_finetune_bge_v2.yaml --variant hn_lr5e-6
+#   .venv\Scripts\python.exe scripts\finetune_embedder.py configs\fiqa_finetune_bge_v2.yaml --variant hn_lr1e-5   (optional)
+
+seed: 42
+base_model: BAAI/bge-base-en-v1.5
+query_prefix: "Represent this sentence for searching relevant passages: "
+
+variants:
+  - name: hn_lr5e-6
+    hard_negatives: true
+    lr: 5.0e-6
+    epochs: 1
+    scale: 50
+    eval_every: 0.25
+  - name: hn_lr1e-5
+    hard_negatives: true
+    lr: 1.0e-5
+    epochs: 1
+    scale: 50
+    eval_every: 0.25
+hard_negatives:
+  ranks: [30, 100]
+
+# defaults (as in the first run)
+epochs: 1
+batch_size: 32
+lr: 5.0e-6
+warmup: 0.1
+weight_decay: 0.01
+scale: 50
+max_seq_length_query: 64
+max_seq_length_train: 256
+max_seq_length_eval: 512
+
+output_dir: models/bge-base-fiqa-v2
+output: results/fiqa_finetune_dev_v2.csv
