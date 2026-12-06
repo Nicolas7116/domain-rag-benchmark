@@ -1,0 +1,66 @@
+# Generator comparison (extension 5): the same settings and contexts as
+# configs/financebench_generation.yaml, with GPT-6.2 Sol writing the answers instead of
+# gpt-5.4-mini. Setting names are identical, so answers pair by (setting, question) with the main run.
+# Main judge: gpt-5.4-mini with the study's settings (same judge as every other result, and not the
+# generator, so no self-grading); second judge: GPT-6.2 Sol (as in the re-judge), for a two-judge check.
+# The expensive whole-filing setting is listed last; --only "<name>" runs one setting.
+#   .venv\Scripts\python.exe scripts\run_financebench_generation.py configs\financebench_generation_sol.yaml --limit 3   (pilot)
+#   .venv\Scripts\python.exe scripts\run_financebench_generation.py configs\financebench_generation_sol.yaml
+
+seed: 42
+llm:                        # generator: GPT-6.2 Sol, same settings as the mini generator (reasoning low)
+  backend: azure
+  model: gpt-6.2-sol
+  temperature: null
+  max_tokens: 2000
+  reasoning_effort: low
+  rpm: 100                  # below the 125 RPM quota
+judge:                      # main judge: identical to the study's judge
+  backend: azure
+  model: gpt-5.4-mini
+  temperature: null
+  max_tokens: 2000
+  reasoning_effort: low
+  rpm: null
+judge2:                     # second judge: as in configs/rejudge.yaml
+  backend: azure
+  model: gpt-6.2-sol
+  temperature: null
+  max_tokens: 4000
+  reasoning_effort: medium
+  rpm: 100
+evidence_config: configs/financebench_chunking.yaml
+chunk_tokenizer: BAAI/bge-base-en-v1.5
+split: configs/financebench_split.yaml
+settings:
+- name: closed-book
+  kind: closed_book
+- name: oracle (gold evidence)
+  kind: oracle
+- name: Qwen3 1024 tok, top 5
+  kind: retrieval
+  retriever: Qwen/Qwen3-Embedding-0.6B
+  query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 4096
+  dtype: bf16
+  batch_size: 4
+  chunk_tokens: 1024
+  overlap: 0.0
+  top_k: 5
+- name: Qwen3 512 tok + Qwen3-Reranker, top 10
+  kind: retrieval
+  retriever: Qwen/Qwen3-Embedding-0.6B
+  chunk_tokens: 512
+  overlap: 0.0
+  top_k: 10
+  rerank:
+    cache: Qwen3-Reranker_finance_512_single_3613f0f99a74.json
+    depth: 50
+- name: no chunking (whole filing, up to 200k tokens)
+  kind: full_doc
+  max_context_tokens: 200000
+  skip: true                # not run for Sol: the deployment's quota is 125k tokens/min (slider maximum,
+                            # 6 Dec 2026), below the largest prompts (up to 200k); a capped filing would
+                            # not pair with the mini's answers
+output: results/financebench_generation_sol.csv
+output_answers: results/financebench_answers_sol.csv

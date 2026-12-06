@@ -216,6 +216,10 @@ def contexts_for(s):
 # ---- generation and scoring ----------------------------------------------------------------
 gen = llm_from_config(cfg["llm"])
 judge = llm_from_config(cfg["judge"]) if cfg.get("judge") else gen
+# optional second judge (e.g. the generator itself when the main judge is another model): only for
+# judge-scored answers; adds verdict_judge2 / accuracy_judge2. Numeric and "not available" verdicts
+# do not involve a judge and are copied.
+judge2 = llm_from_config(cfg["judge2"]) if cfg.get("judge2") else None
 answer_rows = []
 
 
@@ -245,6 +249,9 @@ def summarise(rows):
             miss = [r for r in sel if r["hit"] is False]
             acc = lambda xs: round(float(np.mean([x["correct"] for x in xs])), 4) if xs else ""  # noqa: E731
             out.append({"setting": name, "group": g, "n": len(sel), "accuracy": acc(sel),
+                        **({"accuracy_judge2": round(float(np.mean([x["correct_judge2"] for x in sel])), 4)}
+                           if judge2 else {}),
+                        "wrong": round(float(np.mean([x["verdict"] == "incorrect" for x in sel])), 4),
                         "not_available": round(float(np.mean([x["verdict"] == "not_available" for x in sel])), 4),
                         "hit_rate": round(len(hits) / len(sel), 4) if (hits or miss) else "",
                         "accuracy_if_hit": acc(hits), "accuracy_if_miss": acc(miss),
@@ -295,6 +302,10 @@ for s in cfg["settings"]:
             j = judge.complete_full(JUDGE_SYSTEM, judge_prompt(r.question, r.answer, r.justification,
                                                                 final_answer(text) if len(text) > 1500 else text))
             verdict, reason = parse_judge(j["text"]), "llm judge"
+        verdict2 = verdict
+        if judge2 is not None and reason == "llm judge":
+            verdict2 = parse_judge(judge2.complete_full(JUDGE_SYSTEM, judge_prompt(
+                r.question, r.answer, r.justification, final_answer(text) if len(text) > 1500 else text))["text"])
         answer_rows.append({"setting": name, "financebench_id": r.financebench_id, "doc_type": r.doc_type,
                             "question_type": r.question_type, "numeric_gold": numeric, "hit": hit,
                             "evidence_coverage": cov,
@@ -302,7 +313,8 @@ for s in cfg["settings"]:
                             "verdict": verdict, "correct": verdict == "correct", "scored_by": reason,
                             "gold": r.answer, "final_answer": final_answer(text), "answer": text,
                             "input_tokens": res.get("input_tokens"), "output_tokens": res.get("output_tokens"),
-                            "latency_s": res.get("latency_s")})
+                            "latency_s": res.get("latency_s"),
+                            **({"verdict_judge2": verdict2, "correct_judge2": verdict2 == "correct"} if judge2 else {})})
         if i % 25 == 0:
             print(f"  {i}/{len(fb)} (new calls {gen.calls}, cached {gen.cache_hits})", flush=True)
     write("output_answers", answer_rows)

@@ -1,0 +1,52 @@
+# Re-query loop with GPT-6.2 Sol as the generator (extension 5); otherwise identical to
+# configs/financebench_requery.yaml. Sol writes the answers and the rewritten queries; the judge is
+# gpt-5.4-mini as in the main study. Run AFTER configs/financebench_generation_sol.yaml: its re-ranked
+# setting is this loop's first round, read from the LLM cache (check with --plan-only, free).
+#   .venv\Scripts\python.exe scripts\run_financebench_requery.py configs\financebench_requery_sol.yaml --plan-only
+#   .venv\Scripts\python.exe scripts\run_financebench_requery.py configs\financebench_requery_sol.yaml
+
+seed: 42
+evidence_config: configs/financebench_chunking.yaml
+split: configs/financebench_split.yaml
+chunk_tokenizer: BAAI/bge-base-en-v1.5
+chunk_tokens: 512
+
+llm:                        # identical to configs/financebench_generation_sol.yaml (cache key)
+  backend: azure
+  model: gpt-6.2-sol
+  temperature: null
+  max_tokens: 2000
+  reasoning_effort: low
+  rpm: 100
+judge:                      # the study's judge (identical block)
+  backend: azure
+  model: gpt-5.4-mini
+  temperature: null
+  max_tokens: 2000
+  reasoning_effort: low
+  rpm: null
+
+base:                       # first round = the best generation setting
+  rerank_cache: Qwen3-Reranker_finance_512_single_3613f0f99a74.json
+  depth: 50
+  top_k: 10                 # ~5,120 tokens
+
+# second round (only when the first answer is "not available")
+max_queries: 3              # rewritten queries per question
+depth: 50                   # first-stage candidates re-scored per new query
+extra_tokens: 5120          # added context (both the re-query arm and the "more of the same" control)
+
+first_stage:
+  name: Qwen/Qwen3-Embedding-0.6B
+  query_prefix: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 4096
+  dtype: bf16
+  batch_size: 8             # only used if the chunk embeddings are not cached
+reranker:                   # as chosen on dev in configs/financebench_rerank.yaml
+  name: Qwen/Qwen3-Reranker-0.6B
+  instruction: "Given a question about a company's financial filing, judge whether the passage contains the information needed to answer it"
+  max_length: 2048
+  batch_size: 4
+
+output: results/financebench_requery_sol.csv
+output_answers: results/financebench_requery_answers_sol.csv
