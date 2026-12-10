@@ -33,3 +33,6 @@ CLAUDE.md
 .idea/
 .DS_Store
 Thumbs.db
+
+# Report, slides and submission documents (kept local / on Overleaf, not in the repo)
+docs/report/
