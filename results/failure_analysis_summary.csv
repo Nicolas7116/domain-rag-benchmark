@@ -1,0 +1,10 @@
+group,cause,n,wrong,not_available,whole_filing_correct,oracle_correct,share_of_failures
+generator,reasoning,3,3,0,1,3,0.136
+question/gold,definition,3,3,0,0,0,0.136
+question/gold,fiscal-year,2,0,2,1,0,0.091
+question/gold,gold,3,3,0,0,1,0.136
+question/gold,subjective,1,1,0,0,0,0.045
+retrieval,miss,4,4,0,2,4,0.182
+retrieval,partial,3,3,0,3,3,0.136
+scoring,absence,2,0,2,0,0,0.091
+scoring,judge,1,1,0,0,1,0.045
