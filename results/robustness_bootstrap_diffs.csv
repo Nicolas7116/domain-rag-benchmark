@@ -1,19 +1,19 @@
 a,b,group,n,diff_correct,ci_low,ci_high,share_boot_le_0
-"Qwen3 512 + re-ranker, top 10, re-query","no chunking (whole filing, up to 200k tokens)",all,150,-0.0267,-0.0733,0.02,0.8876
-"Qwen3 512 + re-ranker, top 10, re-query",oracle (gold evidence),all,150,-0.0333,-0.1,0.0333,0.8656
+"Qwen3 512 + re-ranker, top 10, re-query","no chunking (whole filing, up to 200k tokens)",all,150,-0.02,-0.0733,0.0333,0.8197
+"Qwen3 512 + re-ranker, top 10, re-query",oracle (gold evidence),all,150,-0.0267,-0.0933,0.04,0.8139
 "Qwen3 512 + re-ranker, top 10, re-query","Qwen3 512 tok + Qwen3-Reranker, top 10",all,150,0.1067,0.06,0.16,0.0
 "Qwen3 512 + re-ranker, top 10, re-query","Qwen3 512 + re-ranker, top 10, more of the same",all,150,0.0467,0.0133,0.08,0.0009
 "Qwen3 512 tok + Qwen3-Reranker, top 10","Qwen3 1024 tok, top 5",all,150,0.1,0.0133,0.1867,0.0135
-"Qwen3 1024 tok, top 5","bge-base 512 tok, top 5",all,150,0.1267,0.0467,0.2133,0.0013
+"Qwen3 1024 tok, top 5","bge-base 512 tok, top 5",all,150,0.1467,0.06,0.2333,0.0003
 "Qwen3 1024 tok, top 5","Qwen3 1024 tok, top 5, open corpus",all,150,0.08,0.0267,0.14,0.0045
-"Qwen3 512 tok + Qwen3-Reranker, top 10",closed-book,all,150,0.28,0.18,0.38,0.0
+"Qwen3 512 tok + Qwen3-Reranker, top 10",closed-book,all,150,0.2933,0.1933,0.3933,0.0
 "no chunking (whole filing, up to 200k tokens)",oracle (gold evidence),all,150,-0.0067,-0.06,0.0533,0.6329
-"Qwen3 512 + re-ranker, top 10, re-query","no chunking (whole filing, up to 200k tokens)",test,99,-0.0404,-0.101,0.0202,0.9276
-"Qwen3 512 + re-ranker, top 10, re-query",oracle (gold evidence),test,99,-0.0505,-0.1414,0.0303,0.8993
+"Qwen3 512 + re-ranker, top 10, re-query","no chunking (whole filing, up to 200k tokens)",test,99,-0.0303,-0.101,0.0303,0.8601
+"Qwen3 512 + re-ranker, top 10, re-query",oracle (gold evidence),test,99,-0.0404,-0.1313,0.0505,0.8482
 "Qwen3 512 + re-ranker, top 10, re-query","Qwen3 512 tok + Qwen3-Reranker, top 10",test,99,0.1515,0.0808,0.2222,0.0
 "Qwen3 512 + re-ranker, top 10, re-query","Qwen3 512 + re-ranker, top 10, more of the same",test,99,0.0707,0.0202,0.1212,0.001
 "Qwen3 512 tok + Qwen3-Reranker, top 10","Qwen3 1024 tok, top 5",test,99,0.0909,-0.0303,0.2121,0.0771
-"Qwen3 1024 tok, top 5","bge-base 512 tok, top 5",test,99,0.1414,0.0303,0.2525,0.0051
+"Qwen3 1024 tok, top 5","bge-base 512 tok, top 5",test,99,0.1717,0.0606,0.2828,0.0009
 "Qwen3 1024 tok, top 5","Qwen3 1024 tok, top 5, open corpus",test,99,0.0707,0.0101,0.1414,0.0179
-"Qwen3 512 tok + Qwen3-Reranker, top 10",closed-book,test,99,0.2222,0.0909,0.3535,0.0004
+"Qwen3 512 tok + Qwen3-Reranker, top 10",closed-book,test,99,0.2424,0.1111,0.3737,0.0001
 "no chunking (whole filing, up to 200k tokens)",oracle (gold evidence),test,99,-0.0101,-0.0808,0.0606,0.6634

@@ -146,15 +146,15 @@ closed-book,financebench_id_01290,10k,domain-relevant,False,,,,correct,True,llm 
 closed-book,financebench_id_00464,10k,novel-generated,False,,,,correct,True,llm judge,"Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.","Yes. Boeing’s commercial airplane business is cyclical because airline demand for new aircraft depends on economic conditions, air travel demand, and access to financing.","Answer: Yes. Boeing’s commercial airplane business is cyclical because airline demand for new aircraft depends on economic conditions, air travel demand, and access to financing.",123,35,1.89,correct,True
 closed-book,financebench_id_00494,10k,novel-generated,False,,,,incorrect,False,llm judge,"Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",Boeing expected to raise 737 production from 31 to 38 aircraft per month later in FY2023 and 787 production from 3 to 5 aircraft per month by year-end.,Answer: Boeing expected to raise 737 production from 31 to 38 aircraft per month later in FY2023 and 787 production from 3 to 5 aircraft per month by year-end.,126,43,1.41,incorrect,False
 closed-book,financebench_id_00585,10k,novel-generated,False,,,,not_available,False,declined,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",Not available,Answer: Not available,131,70,1.79,not_available,False
-closed-book,financebench_id_03473,10k,metrics-generated,True,,,,incorrect,False,numeric mismatch,0.01,1.42%,"Coca-Cola reported FY2017 net income attributable to shareowners of $1,248 million. Average total assets were $87,583 million, calculated from $87,270 million in FY2016 and $87,896 million in FY2017. Dividing $1,248 million by $87,583 million gives an ROA of 1.42%.
+closed-book,financebench_id_03473,10k,metrics-generated,True,,,,correct,True,numeric match,0.01,1.42%,"Coca-Cola reported FY2017 net income attributable to shareowners of $1,248 million. Average total assets were $87,583 million, calculated from $87,270 million in FY2016 and $87,896 million in FY2017. Dividing $1,248 million by $87,583 million gives an ROA of 1.42%.
 
-Answer: 1.42%",187,149,2.25,incorrect,False
+Answer: 1.42%",187,149,2.25,correct,True
 closed-book,financebench_id_09724,10k,metrics-generated,True,,,,correct,True,numeric match,39.7%,39.73%,"Coca-Cola’s FY2021 cost of goods sold was $15,357 million and net operating revenues were $38,655 million. Dividing cost of goods sold by net operating revenues gives 39.73%.
 
 Answer: 39.73%",144,77,1.63,correct,True
-closed-book,financebench_id_06272,10k,metrics-generated,True,,,,incorrect,False,numeric mismatch,0.8,79.82%,"Coca-Cola paid $7,616 million in cash dividends and reported $9,542 million in net income attributable to shareholders in FY2022. Dividing cash dividends paid by attributable net income gives the payout ratio.
+closed-book,financebench_id_06272,10k,metrics-generated,True,,,,correct,True,numeric match,0.8,79.82%,"Coca-Cola paid $7,616 million in cash dividends and reported $9,542 million in net income attributable to shareholders in FY2022. Dividing cash dividends paid by attributable net income gives the payout ratio.
 
-Answer: 79.82%",169,132,2.57,incorrect,False
+Answer: 79.82%",169,132,2.57,correct,True
 closed-book,financebench_id_10130,10k,metrics-generated,True,,,,not_available,False,declined,63.86,Not available,"I don’t have the verified accounts payable, inventory, and cost of sales figures needed to calculate Corning’s FY2020 DPO reliably.
 
 Answer: Not available",197,36,1.58,not_available,False
@@ -490,15 +490,15 @@ oracle (gold evidence),financebench_id_00494,10k,novel-generated,False,True,1.0,
 oracle (gold evidence),financebench_id_00585,10k,novel-generated,False,True,1.0,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","Boeing’s effective tax rate fell from 14.8% in FY2021 to −0.6% in FY2022, a decrease of 15.4 percentage points.","Boeing recorded a $31 million tax expense on a $5,022 million pretax loss in FY2022, versus a $743 million tax benefit on a $5,033 million pretax loss in FY2021.
 
 Answer: Boeing’s effective tax rate fell from 14.8% in FY2021 to −0.6% in FY2022, a decrease of 15.4 percentage points.",524,89,1.61,incorrect,False
-oracle (gold evidence),financebench_id_03473,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
+oracle (gold evidence),financebench_id_03473,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
 
-Answer: 1.46%",1569,69,1.49,incorrect,False
+Answer: 1.46%",1569,69,1.49,correct,True
 oracle (gold evidence),financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.73%,"FY2021 cost of goods sold as a percentage of net operating revenues was $15,357 million ÷ $38,655 million × 100 = 39.73%.
 
 Answer: 39.73%",609,46,1.44,correct,True
-oracle (gold evidence),financebench_id_06272,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.8,79.82%,"Coca-Cola paid $7,616 million in cash dividends and reported $9,542 million in net income attributable to shareholders. The payout ratio is $7,616 million ÷ $9,542 million × 100.
+oracle (gold evidence),financebench_id_06272,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.8,79.82%,"Coca-Cola paid $7,616 million in cash dividends and reported $9,542 million in net income attributable to shareholders. The payout ratio is $7,616 million ÷ $9,542 million × 100.
 
-Answer: 79.82%",1372,56,1.24,incorrect,False
+Answer: 79.82%",1372,56,1.24,correct,True
 oracle (gold evidence),financebench_id_10130,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,63.86,63.86 days,"Average accounts payable was ($1,587 million + $1,174 million) ÷ 2 = $1,380.5 million. Inventory increased by $118 million, so DPO was 365 × 1,380.5 ÷ (7,772 + 118).
 
 Answer: 63.86 days",1315,69,1.58,correct,True
@@ -533,9 +533,9 @@ Answer: 0.68x",806,60,1.52,correct,True
 oracle (gold evidence),financebench_id_04854,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,$3215.00,"$3,215.4 million","FY2020 free cash flow was $3,676.2 million in operating cash flow minus $460.8 million in capital expenditures.
 
 Answer: $3,215.4 million",1270,40,1.28,correct,True
-oracle (gold evidence),financebench_id_10136,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.54,54.03%,"The FY2022 retention ratio was ($2,707.3 million in net earnings attributable to General Mills − $1,244.5 million in cash dividends paid) ÷ $2,707.3 million.
+oracle (gold evidence),financebench_id_10136,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.54,54.03%,"The FY2022 retention ratio was ($2,707.3 million in net earnings attributable to General Mills − $1,244.5 million in cash dividends paid) ÷ $2,707.3 million.
 
-Answer: 54.03%",1677,54,1.43,incorrect,False
+Answer: 54.03%",1677,54,1.43,correct,True
 oracle (gold evidence),financebench_id_00956,10k,domain-relevant,False,True,1.0,,correct,True,llm judge,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.","No, FY2022 reported sales growth was modest.","Worldwide sales rose 1.3% to $94.9 billion in FY2022, down from 13.6% growth in FY2021. Volume contributed 6.9 percentage points, but pricing and currency effects offset most of that gain.
 
 Answer: No, FY2022 reported sales growth was modest.",362,68,1.55,correct,True
@@ -870,15 +870,15 @@ Answer: Yes—Boeing’s gross margin improved to 5.3% in FY2022, up from 4.8% i
 "Qwen3 1024 tok, top 5",financebench_id_00585,10k,novel-generated,False,True,1.0,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",A decrease of 15.4 percentage points.,"Boeing’s effective tax rate fell from 14.8% in FY2021 to −0.6% in FY2022.
 
 Answer: A decrease of 15.4 percentage points.",5427,44,1.28,incorrect,False
-"Qwen3 1024 tok, top 5",financebench_id_03473,10k,metrics-generated,True,True,0.752,,incorrect,False,numeric mismatch,0.01,1.46%,"Average total assets were $87,583 million, calculated as ($87,270 million + $87,896 million) ÷ 2. FY2017 consolidated net income of $1,283 million divided by average total assets gives a return on assets of 1.46%.
+"Qwen3 1024 tok, top 5",financebench_id_03473,10k,metrics-generated,True,True,0.752,,correct,True,numeric match,0.01,1.46%,"Average total assets were $87,583 million, calculated as ($87,270 million + $87,896 million) ÷ 2. FY2017 consolidated net income of $1,283 million divided by average total assets gives a return on assets of 1.46%.
 
-Answer: 1.46%",5911,67,1.46,incorrect,False
+Answer: 1.46%",5911,67,1.46,correct,True
 "Qwen3 1024 tok, top 5",financebench_id_09724,10k,metrics-generated,True,False,0.0,,not_available,False,declined,39.7%,Not available,"The excerpts show cost of goods sold and net operating revenues for Coca-Cola’s equity method investees, not for Coca-Cola itself. The company’s FY2021 COGS margin cannot be calculated from the provided text.
 
 Answer: Not available",5501,51,1.34,not_available,False
-"Qwen3 1024 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.747,,incorrect,False,numeric mismatch,0.8,79.82%,"Cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the FY2022 dividend payout ratio.
+"Qwen3 1024 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.747,,correct,True,numeric match,0.8,79.82%,"Cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the FY2022 dividend payout ratio.
 
-Answer: 79.82%",5637,42,1.54,incorrect,False
+Answer: 79.82%",5637,42,1.54,correct,True
 "Qwen3 1024 tok, top 5",financebench_id_10130,10k,metrics-generated,True,False,0.0,,not_available,False,declined,63.86,Not available,"Corning reports FY2020 DPO of 44 days, but the excerpts do not provide the FY2019 and FY2020 accounts payable balances or FY2020 cost of goods sold needed to calculate DPO to two decimal places using the specified formula.
 
 Answer: Not available",5565,59,1.5,not_available,False
@@ -915,9 +915,9 @@ Answer: 0.68 times",5662,43,1.35,correct,True
 "Qwen3 1024 tok, top 5",financebench_id_04854,10k,metrics-generated,True,False,0.465,,not_available,False,declined,$3215.00,Not available,"The provided cash flow excerpt does not show total cash from operations or capital expenditures for FY2020, so free cash flow cannot be calculated.
 
 Answer: Not available",5656,35,1.46,not_available,False
-"Qwen3 1024 tok, top 5",financebench_id_10136,10k,metrics-generated,True,True,0.477,,incorrect,False,numeric mismatch,0.54,54.03%,"The FY2022 retention ratio was ($2,707.3 million in net earnings attributable to General Mills − $1,244.5 million in cash dividends paid) ÷ $2,707.3 million.
+"Qwen3 1024 tok, top 5",financebench_id_10136,10k,metrics-generated,True,True,0.477,,correct,True,numeric match,0.54,54.03%,"The FY2022 retention ratio was ($2,707.3 million in net earnings attributable to General Mills − $1,244.5 million in cash dividends paid) ÷ $2,707.3 million.
 
-Answer: 54.03%",5544,54,1.59,incorrect,False
+Answer: 54.03%",5544,54,1.59,correct,True
 "Qwen3 1024 tok, top 5",financebench_id_00956,10k,domain-relevant,False,True,1.0,,correct,True,llm judge,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.",No. J&J’s FY2022 financials show modest sales growth and declining earnings.,"Worldwide sales grew 1.3% in FY2022, down from 13.6% in FY2021, while net earnings fell 14.1%. The five-year compound annual growth rate for worldwide sales was 4.4%.
 
 Answer: No. J&J’s FY2022 financials show modest sales growth and declining earnings.",5671,74,1.47,correct,True
@@ -1262,15 +1262,15 @@ Answer: Yes, Boeing’s gross margin improved to 5.3% in FY2022.",5499,129,2.23,
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00585,10k,novel-generated,False,True,1.0,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",A decrease of 15.4 percentage points.,"Using Boeing’s consolidated results summary, the effective tax rate fell from 14.8% in FY2021 to −0.6% in FY2022.
 
 Answer: A decrease of 15.4 percentage points.",5413,48,1.43,incorrect,False
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,10k,metrics-generated,True,True,0.379,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,10k,metrics-generated,True,True,0.379,,correct,True,numeric match,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
 
-Answer: 1.46%",5750,69,1.68,incorrect,False
+Answer: 1.46%",5750,69,1.68,correct,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.73%,"FY2021 cost of goods sold as a percentage of net operating revenues was $15,357 million ÷ $38,655 million × 100 = 39.73%.
 
 Answer: 39.73%",5609,46,1.45,correct,True
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,10k,metrics-generated,True,True,0.908,,incorrect,False,numeric mismatch,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,10k,metrics-generated,True,True,0.908,,correct,True,numeric match,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
 
-Answer: 79.82%",5608,42,1.33,incorrect,False
+Answer: 79.82%",5608,42,1.33,correct,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10130,10k,metrics-generated,True,True,0.95,,correct,True,numeric match,63.86,63.86 days,"Average accounts payable was $1,380.5 million. FY2020 COGS was $7,772 million ($11,303 million in revenue less $3,531 million in gross profit), and inventory increased by $118 million. Using the specified formula, DPO was 365 × 1,380.5 ÷ (7,772 + 118).
 
 Answer: 63.86 days",5842,123,2.13,correct,True
@@ -1305,9 +1305,9 @@ Answer: 0.68×",5690,43,1.46,correct,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04854,10k,metrics-generated,True,True,0.452,,correct,True,numeric match,$3215.00,"$3,215.4 million","FY2020 operating cash flow of $3,676.2 million minus capital expenditures of $460.8 million equals $3,215.4 million.
 
 Answer: $3,215.4 million",5654,44,1.22,correct,True
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,10k,metrics-generated,True,True,0.404,,incorrect,False,numeric mismatch,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,10k,metrics-generated,True,True,0.404,,correct,True,numeric match,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
 
-Answer: 54.05%",5411,48,1.33,incorrect,False
+Answer: 54.05%",5411,48,1.33,correct,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00956,10k,domain-relevant,False,True,1.0,,correct,True,llm judge,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.","No, J&J’s FY2022 financials show modest sales growth and declining pretax earnings.","FY2022 worldwide sales grew 1.3%, down from 13.6% in FY2021 and below the five-year compound annual growth rate of 4.4%. Pretax earnings also fell from $22.8 billion to $21.7 billion.
 
 Answer: No, J&J’s FY2022 financials show modest sales growth and declining pretax earnings.",5470,81,1.4,correct,True

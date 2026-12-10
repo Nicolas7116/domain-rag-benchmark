@@ -536,13 +536,13 @@ Answer: A decrease of 15.4 percentage points.",5413,48
 more of the same,financebench_id_00585,dev,10k,False,incorrect,False,1.0,5095,10,,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",A decrease of 15.4 percentage points.,"Using Boeing’s consolidated results summary, the effective tax rate fell from 14.8% in FY2021 to −0.6% in FY2022.
 
 Answer: A decrease of 15.4 percentage points.",5413,48
-single round,financebench_id_03473,test,10k,False,incorrect,False,0.379,5093,10,,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
+single round,financebench_id_03473,test,10k,False,correct,True,0.379,5093,10,,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
 
 Answer: 1.46%",5750,69
-re-query,financebench_id_03473,test,10k,False,incorrect,False,0.379,5093,10,,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
+re-query,financebench_id_03473,test,10k,False,correct,True,0.379,5093,10,,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
 
 Answer: 1.46%",5750,69
-more of the same,financebench_id_03473,test,10k,False,incorrect,False,0.379,5093,10,,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
+more of the same,financebench_id_03473,test,10k,False,correct,True,0.379,5093,10,,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were ($87,270 million + $87,896 million) ÷ 2 = $87,583 million. Dividing net income by average total assets gives an ROA of 1.46%.
 
 Answer: 1.46%",5750,69
 single round,financebench_id_09724,test,10k,False,correct,True,1.0,5096,10,,39.7%,39.73%,"FY2021 cost of goods sold as a percentage of net operating revenues was $15,357 million ÷ $38,655 million × 100 = 39.73%.
@@ -554,13 +554,13 @@ Answer: 39.73%",5609,46
 more of the same,financebench_id_09724,test,10k,False,correct,True,1.0,5096,10,,39.7%,39.73%,"FY2021 cost of goods sold as a percentage of net operating revenues was $15,357 million ÷ $38,655 million × 100 = 39.73%.
 
 Answer: 39.73%",5609,46
-single round,financebench_id_06272,test,10k,False,incorrect,False,0.908,5096,10,,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
+single round,financebench_id_06272,test,10k,False,correct,True,0.908,5096,10,,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
 
 Answer: 79.82%",5608,42
-re-query,financebench_id_06272,test,10k,False,incorrect,False,0.908,5096,10,,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
+re-query,financebench_id_06272,test,10k,False,correct,True,0.908,5096,10,,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
 
 Answer: 79.82%",5608,42
-more of the same,financebench_id_06272,test,10k,False,incorrect,False,0.908,5096,10,,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
+more of the same,financebench_id_06272,test,10k,False,correct,True,0.908,5096,10,,0.8,79.82%,"FY2022 cash dividends paid of $7,616 million divided by net income attributable to shareowners of $9,542 million gives the dividend payout ratio.
 
 Answer: 79.82%",5608,42
 single round,financebench_id_10130,test,10k,False,correct,True,0.95,5092,10,,63.86,63.86 days,"Average accounts payable was $1,380.5 million. FY2020 COGS was $7,772 million ($11,303 million in revenue less $3,531 million in gross profit), and inventory increased by $118 million. Using the specified formula, DPO was 365 × 1,380.5 ÷ (7,772 + 118).
@@ -665,13 +665,13 @@ Answer: $3,215.4 million",5654,44
 more of the same,financebench_id_04854,test,10k,False,correct,True,0.452,5090,10,,$3215.00,"$3,215.4 million","FY2020 operating cash flow of $3,676.2 million minus capital expenditures of $460.8 million equals $3,215.4 million.
 
 Answer: $3,215.4 million",5654,44
-single round,financebench_id_10136,test,10k,False,incorrect,False,0.404,4887,10,,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
+single round,financebench_id_10136,test,10k,False,correct,True,0.404,4887,10,,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
 
 Answer: 54.05%",5411,48
-re-query,financebench_id_10136,test,10k,False,incorrect,False,0.404,4887,10,,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
+re-query,financebench_id_10136,test,10k,False,correct,True,0.404,4887,10,,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
 
 Answer: 54.05%",5411,48
-more of the same,financebench_id_10136,test,10k,False,incorrect,False,0.404,4887,10,,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
+more of the same,financebench_id_10136,test,10k,False,correct,True,0.404,4887,10,,0.54,54.05%,"The FY2022 retention ratio was calculated as 1 − ($1,244 million in cash dividends paid ÷ $2,707.3 million in net earnings attributable to General Mills).
 
 Answer: 54.05%",5411,48
 single round,financebench_id_00956,dev,10k,False,correct,True,1.0,5095,10,,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.","No, J&J’s FY2022 financials show modest sales growth and declining pretax earnings.","FY2022 worldwide sales grew 1.3%, down from 13.6% in FY2021 and below the five-year compound annual growth rate of 4.4%. Pretax earnings also fell from $22.8 billion to $21.7 billion.

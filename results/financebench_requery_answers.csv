@@ -144,13 +144,13 @@ re-query,financebench_id_00540,test,10k,True,incorrect,False,1.0,9727,20,consoli
 Answer: 12.1x",10485,196
 more of the same,financebench_id_00540,test,10k,True,not_available,False,0.5,9731,20,,AES has converted inventory 9.5 times in FY 2022.,Not available,"AES is a बिजली/utility and power-generation company, and the provided excerpts do not include an inventory balance for FY2022, so an inventory turnover ratio cannot be calculated from the supplied text. For this type of business, conventional inventory turnover is often not a meaningful performance metric anyway because the business is driven by generation, distribution, and fuel/energy purchases rather than holding large product inventories.  
 Answer: Not available",10579,172
-single round,financebench_id_10420,test,10k,False,incorrect,False,0.0,4642,10,,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
+single round,financebench_id_10420,test,10k,False,correct,True,0.0,4642,10,,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
 
 Answer: -1.53%",5220,195
-re-query,financebench_id_10420,test,10k,False,incorrect,False,0.0,4642,10,,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
+re-query,financebench_id_10420,test,10k,False,correct,True,0.0,4642,10,,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
 
 Answer: -1.53%",5220,195
-more of the same,financebench_id_10420,test,10k,False,incorrect,False,0.0,4642,10,,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
+more of the same,financebench_id_10420,test,10k,False,correct,True,0.0,4642,10,,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
 
 Answer: -1.53%",5220,195
 single round,financebench_id_06655,dev,10k,False,correct,True,1.0,5091,10,,93.86,93.87 days,"Using FY2016 AP of 25,309 and FY2017 AP of 34,616, average accounts payable is 29,962.5. FY2017 COGS is 111,934 and inventory increased by 4,586, so the denominator is 116,520; DPO = 365 × 29,962.5 / 116,520 = 93.87 days.
@@ -508,13 +508,13 @@ re-query,financebench_id_00585,dev,10k,False,incorrect,False,1.0,5095,10,,"Effec
 Answer: -0.6% in FY2022 vs. 14.8% in FY2021, down 15.4 percentage points",5413,120
 more of the same,financebench_id_00585,dev,10k,False,incorrect,False,1.0,5095,10,,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","-0.6% in FY2022 vs. 14.8% in FY2021, down 15.4 percentage points","Boeing’s effective tax rate fell from 14.8% in FY2021 to -0.6% in FY2022, a decrease of 15.4 percentage points.  
 Answer: -0.6% in FY2022 vs. 14.8% in FY2021, down 15.4 percentage points",5413,120
-single round,financebench_id_03473,test,10k,False,incorrect,False,0.379,5093,10,,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
+single round,financebench_id_03473,test,10k,False,correct,True,0.379,5093,10,,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
 
 Answer: 1.46%",5750,193
-re-query,financebench_id_03473,test,10k,False,incorrect,False,0.379,5093,10,,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
+re-query,financebench_id_03473,test,10k,False,correct,True,0.379,5093,10,,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
 
 Answer: 1.46%",5750,193
-more of the same,financebench_id_03473,test,10k,False,incorrect,False,0.379,5093,10,,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
+more of the same,financebench_id_03473,test,10k,False,correct,True,0.379,5093,10,,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
 
 Answer: 1.46%",5750,193
 single round,financebench_id_09724,test,10k,False,correct,True,1.0,5096,10,,39.7%,39.7%,"COGS margin is calculated as cost of goods sold divided by net operating revenues: 15,357 / 38,655 = 39.7%.  
@@ -523,13 +523,13 @@ re-query,financebench_id_09724,test,10k,False,correct,True,1.0,5096,10,,39.7%,39
 Answer: 39.7%",5609,85
 more of the same,financebench_id_09724,test,10k,False,correct,True,1.0,5096,10,,39.7%,39.7%,"COGS margin is calculated as cost of goods sold divided by net operating revenues: 15,357 / 38,655 = 39.7%.  
 Answer: 39.7%",5609,85
-single round,financebench_id_06272,test,10k,False,incorrect,False,0.908,5096,10,,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
+single round,financebench_id_06272,test,10k,False,correct,True,0.908,5096,10,,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
 
 Answer: 79.80%",5608,140
-re-query,financebench_id_06272,test,10k,False,incorrect,False,0.908,5096,10,,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
+re-query,financebench_id_06272,test,10k,False,correct,True,0.908,5096,10,,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
 
 Answer: 79.80%",5608,140
-more of the same,financebench_id_06272,test,10k,False,incorrect,False,0.908,5096,10,,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
+more of the same,financebench_id_06272,test,10k,False,correct,True,0.908,5096,10,,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
 
 Answer: 79.80%",5608,140
 single round,financebench_id_10130,test,10k,False,correct,True,0.95,5092,10,,63.86,63.87 days,"Using the provided figures: FY2020 COGS = $11,303 million − $3,531 million = $7,772 million; inventory change = $2,438 million − $2,320 million = $118 million; average accounts payable = ($1,174 million + $1,587 million) / 2 = $1,380.5 million.  
@@ -636,21 +636,21 @@ re-query,financebench_id_04854,test,10k,False,correct,True,0.452,5090,10,,$3215.
 Answer: $3,215.4 million",5654,75
 more of the same,financebench_id_04854,test,10k,False,correct,True,0.452,5090,10,,$3215.00,"$3,215.4 million","Cash from operations was $3,676.2 million and capex was $460.8 million, so free cash flow equals $3,215.4 million.  
 Answer: $3,215.4 million",5654,75
-single round,financebench_id_10136,test,10k,False,incorrect,False,0.404,4887,10,,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
+single round,financebench_id_10136,test,10k,False,correct,True,0.404,4887,10,,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2,707.3 - 1,244.5}{2,707.3} = 54.04\%
 \]
 
 Answer: 54.04%",5411,201
-re-query,financebench_id_10136,test,10k,False,incorrect,False,0.404,4887,10,,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
+re-query,financebench_id_10136,test,10k,False,correct,True,0.404,4887,10,,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2,707.3 - 1,244.5}{2,707.3} = 54.04\%
 \]
 
 Answer: 54.04%",5411,201
-more of the same,financebench_id_10136,test,10k,False,incorrect,False,0.404,4887,10,,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
+more of the same,financebench_id_10136,test,10k,False,correct,True,0.404,4887,10,,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2,707.3 - 1,244.5}{2,707.3} = 54.04\%

@@ -66,9 +66,9 @@ closed-book,financebench_id_01290,correct,True,dev,correct,True,True
 closed-book,financebench_id_00464,correct,True,dev,correct,True,True
 closed-book,financebench_id_00494,incorrect,True,dev,incorrect,False,False
 closed-book,financebench_id_00585,not_available,False,dev,not_available,False,False
-closed-book,financebench_id_03473,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_03473,correct,False,test,correct,True,True
 closed-book,financebench_id_09724,incorrect,False,test,incorrect,False,False
-closed-book,financebench_id_06272,incorrect,False,test,incorrect,False,False
+closed-book,financebench_id_06272,correct,False,test,correct,True,True
 closed-book,financebench_id_10130,not_available,False,test,not_available,False,False
 closed-book,financebench_id_02981,incorrect,False,test,incorrect,False,False
 closed-book,financebench_id_01346,not_available,False,test,not_available,False,False
@@ -216,9 +216,9 @@ oracle (gold evidence),financebench_id_01290,correct,True,dev,correct,True,True
 oracle (gold evidence),financebench_id_00464,correct,True,dev,correct,True,True
 oracle (gold evidence),financebench_id_00494,correct,True,dev,correct,True,True
 oracle (gold evidence),financebench_id_00585,correct,True,dev,correct,True,True
-oracle (gold evidence),financebench_id_03473,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_03473,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_09724,correct,False,test,correct,True,True
-oracle (gold evidence),financebench_id_06272,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_06272,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_10130,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_02981,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_01346,correct,True,test,correct,True,True
@@ -233,7 +233,7 @@ oracle (gold evidence),financebench_id_00822,correct,True,dev,correct,True,True
 oracle (gold evidence),financebench_id_04103,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_03471,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_04854,correct,False,test,correct,True,True
-oracle (gold evidence),financebench_id_10136,incorrect,False,test,incorrect,False,False
+oracle (gold evidence),financebench_id_10136,correct,False,test,correct,True,True
 oracle (gold evidence),financebench_id_00956,correct,True,dev,correct,True,True
 oracle (gold evidence),financebench_id_00669,correct,True,dev,correct,True,True
 oracle (gold evidence),financebench_id_00711,correct,True,dev,correct,True,True
@@ -368,7 +368,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_03473,not_available,False,test,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_09724,not_available,False,test,not_available,False,False
-"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06272,correct,False,test,correct,True,True
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_10130,not_available,False,test,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_02981,correct,False,test,correct,True,True
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_01346,not_available,False,test,not_available,False,False
@@ -383,7 +383,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_04103,not_available,False,test,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_03471,not_available,False,test,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_04854,correct,False,test,correct,True,True
-"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10136,correct,False,test,correct,True,True
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_00956,correct,True,dev,correct,True,True
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_00669,not_available,False,dev,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_00711,not_available,False,dev,not_available,False,False
@@ -533,7 +533,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_04103,not_available,False,test,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_03471,not_available,False,test,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_04854,correct,False,test,correct,True,True
-"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10136,correct,False,test,correct,True,True
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_00956,correct,True,dev,correct,True,True
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_00669,not_available,False,dev,not_available,False,False
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_00711,not_available,False,dev,not_available,False,False
@@ -668,7 +668,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "bge-base 512 tok, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
 "bge-base 512 tok, top 5",financebench_id_03473,incorrect,False,test,incorrect,False,False
 "bge-base 512 tok, top 5",financebench_id_09724,correct,False,test,correct,True,True
-"bge-base 512 tok, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"bge-base 512 tok, top 5",financebench_id_06272,correct,False,test,correct,True,True
 "bge-base 512 tok, top 5",financebench_id_10130,incorrect,False,test,incorrect,False,False
 "bge-base 512 tok, top 5",financebench_id_02981,not_available,False,test,not_available,False,False
 "bge-base 512 tok, top 5",financebench_id_01346,incorrect,True,test,correct,False,True
@@ -766,7 +766,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 tok, top 5",financebench_id_00591,not_available,False,test,not_available,False,False
 "Qwen3 512 tok, top 5",financebench_id_01319,correct,False,test,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_00540,not_available,False,test,not_available,False,False
-"Qwen3 512 tok, top 5",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_10420,correct,False,test,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_06655,not_available,False,dev,not_available,False,False
 "Qwen3 512 tok, top 5",financebench_id_08135,correct,False,dev,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_08286,correct,False,dev,correct,True,True
@@ -816,9 +816,9 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 tok, top 5",financebench_id_00464,correct,True,dev,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_00494,correct,True,dev,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
-"Qwen3 512 tok, top 5",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_03473,correct,False,test,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_09724,correct,False,test,correct,True,True
-"Qwen3 512 tok, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_06272,correct,False,test,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_10130,incorrect,False,test,incorrect,False,False
 "Qwen3 512 tok, top 5",financebench_id_02981,not_available,False,test,not_available,False,False
 "Qwen3 512 tok, top 5",financebench_id_01346,correct,True,test,correct,True,True
@@ -833,7 +833,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 tok, top 5",financebench_id_04103,not_available,False,test,not_available,False,False
 "Qwen3 512 tok, top 5",financebench_id_03471,not_available,False,test,not_available,False,False
 "Qwen3 512 tok, top 5",financebench_id_04854,not_available,False,test,not_available,False,False
-"Qwen3 512 tok, top 5",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok, top 5",financebench_id_10136,correct,False,test,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_00956,correct,True,dev,correct,True,True
 "Qwen3 512 tok, top 5",financebench_id_00669,not_available,False,dev,not_available,False,False
 "Qwen3 512 tok, top 5",financebench_id_00711,not_available,False,dev,not_available,False,False
@@ -916,7 +916,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 1024 tok, top 5",financebench_id_00591,incorrect,True,test,incorrect,False,False
 "Qwen3 1024 tok, top 5",financebench_id_01319,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_00540,not_available,False,test,not_available,False,False
-"Qwen3 1024 tok, top 5",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_10420,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_06655,correct,False,dev,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_08135,correct,False,dev,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_08286,correct,False,dev,correct,True,True
@@ -966,9 +966,9 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 1024 tok, top 5",financebench_id_00464,correct,True,dev,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_00494,correct,True,dev,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_00585,incorrect,True,dev,incorrect,False,False
-"Qwen3 1024 tok, top 5",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_03473,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_09724,not_available,False,test,not_available,False,False
-"Qwen3 1024 tok, top 5",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_06272,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_10130,not_available,False,test,not_available,False,False
 "Qwen3 1024 tok, top 5",financebench_id_02981,incorrect,False,test,incorrect,False,False
 "Qwen3 1024 tok, top 5",financebench_id_01346,incorrect,True,test,correct,False,True
@@ -983,7 +983,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 1024 tok, top 5",financebench_id_04103,incorrect,False,test,incorrect,False,False
 "Qwen3 1024 tok, top 5",financebench_id_03471,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_04854,not_available,False,test,not_available,False,False
-"Qwen3 1024 tok, top 5",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5",financebench_id_10136,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_00956,correct,True,dev,correct,True,True
 "Qwen3 1024 tok, top 5",financebench_id_00669,incorrect,True,dev,incorrect,False,False
 "Qwen3 1024 tok, top 5",financebench_id_00711,correct,True,dev,correct,True,True
@@ -1066,7 +1066,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00591,not_available,False,test,not_available,False,False
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_01319,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00540,not_available,False,test,not_available,False,False
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10420,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_06655,not_available,False,dev,not_available,False,False
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_08135,correct,False,dev,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_08286,correct,False,dev,correct,True,True
@@ -1116,9 +1116,9 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00464,correct,True,dev,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00494,not_available,False,dev,not_available,False,False
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00585,incorrect,True,dev,incorrect,False,False
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03473,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_09724,not_available,False,test,not_available,False,False
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_06272,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_10130,incorrect,False,test,incorrect,False,False
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_02981,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_01346,incorrect,True,test,incorrect,False,False
@@ -1133,7 +1133,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_04103,not_available,False,test,not_available,False,False
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_03471,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_04854,not_available,False,test,not_available,False,False
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10136,correct,False,test,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00956,correct,True,dev,correct,True,True
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00669,incorrect,True,dev,incorrect,False,False
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00711,correct,True,dev,correct,True,True
@@ -1216,7 +1216,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00591,correct,True,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01319,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00540,not_available,False,test,not_available,False,False
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10420,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06655,correct,False,dev,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_08135,correct,False,dev,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_08286,correct,False,dev,correct,True,True
@@ -1266,9 +1266,9 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00464,correct,True,dev,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00494,correct,True,dev,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00585,incorrect,True,dev,incorrect,False,False
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_09724,correct,False,test,correct,True,True
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10130,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_02981,incorrect,False,test,incorrect,False,False
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_01346,correct,True,test,correct,True,True
@@ -1283,7 +1283,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04103,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03471,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04854,correct,False,test,correct,True,True
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,correct,False,test,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00956,correct,True,dev,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00669,correct,True,dev,correct,True,True
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00711,correct,True,dev,correct,True,True
@@ -1416,9 +1416,9 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00464,correct,True,dev,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00494,correct,True,dev,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00585,incorrect,True,dev,incorrect,False,False
-"no chunking (whole filing, up to 200k tokens)",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03473,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_09724,correct,False,test,correct,True,True
-"no chunking (whole filing, up to 200k tokens)",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_06272,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_10130,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_02981,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_01346,correct,True,test,correct,True,True
@@ -1433,7 +1433,7 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "no chunking (whole filing, up to 200k tokens)",financebench_id_04103,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_03471,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_04854,correct,False,test,correct,True,True
-"no chunking (whole filing, up to 200k tokens)",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10136,correct,False,test,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00956,correct,True,dev,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00669,correct,True,dev,correct,True,True
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00711,correct,True,dev,correct,True,True
@@ -1533,8 +1533,8 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_01319,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00540,incorrect,True,test,incorrect,False,False
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00540,not_available,False,test,not_available,False,False
-"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10420,incorrect,False,test,incorrect,False,False
-"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10420,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10420,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10420,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06655,correct,False,dev,correct,True,True
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06655,correct,False,dev,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_08135,correct,False,dev,correct,True,True
@@ -1633,12 +1633,12 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00494,correct,True,dev,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00585,incorrect,True,dev,incorrect,False,False
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00585,incorrect,True,dev,incorrect,False,False
-"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03473,incorrect,False,test,incorrect,False,False
-"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03473,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_03473,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03473,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_09724,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_09724,correct,False,test,correct,True,True
-"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06272,incorrect,False,test,incorrect,False,False
-"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06272,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_06272,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_06272,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10130,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10130,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_02981,incorrect,False,test,incorrect,False,False
@@ -1667,8 +1667,8 @@ oracle (gold evidence),financebench_id_06741,correct,False,test,correct,True,Tru
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_03471,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_04854,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_04854,correct,False,test,correct,True,True
-"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10136,incorrect,False,test,incorrect,False,False
-"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10136,incorrect,False,test,incorrect,False,False
+"Qwen3 512 + re-ranker, top 10, re-query",financebench_id_10136,correct,False,test,correct,True,True
+"Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_10136,correct,False,test,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00956,correct,True,dev,correct,True,True
 "Qwen3 512 + re-ranker, top 10, more of the same",financebench_id_00956,correct,True,dev,correct,True,True
 "Qwen3 512 + re-ranker, top 10, re-query",financebench_id_00669,correct,True,dev,correct,True,True

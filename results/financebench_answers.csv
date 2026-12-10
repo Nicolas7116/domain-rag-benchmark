@@ -186,12 +186,12 @@ Answer: 737 to 38/month and 787 to 5/month, with 767 and 777 roughly unchanged",
 closed-book,financebench_id_00585,10k,novel-generated,False,,,,not_available,False,declined,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",Not available,"I don’t have the specific FY2022 and FY2021 effective tax rates available with enough confidence to compare them accurately.
 
 Answer: Not available",131,398,3.07
-closed-book,financebench_id_03473,10k,metrics-generated,True,,,,incorrect,False,numeric mismatch,0.01,1.40%,"Coca-Cola’s FY2017 net income was about $1.25 billion, and average total assets for FY2016–FY2017 were about $88.99 billion. Dividing net income by average assets gives an ROA of about 0.0140, or 1.40%.
+closed-book,financebench_id_03473,10k,metrics-generated,True,,,,correct,True,numeric match,0.01,1.40%,"Coca-Cola’s FY2017 net income was about $1.25 billion, and average total assets for FY2016–FY2017 were about $88.99 billion. Dividing net income by average assets gives an ROA of about 0.0140, or 1.40%.
 
 Answer: 1.40%",187,521,3.98
 closed-book,financebench_id_09724,10k,metrics-generated,True,,,,incorrect,False,numeric mismatch,39.7%,**41.1%**,"FY2021 Coca-Cola net operating revenues were about **$38.655B** and cost of goods sold was about **$15.880B**, so **COGS % margin = 15.880 / 38.655 × 100 ≈ 41.1%**.  
 Answer: **41.1%**",144,689,4.58
-closed-book,financebench_id_06272,10k,metrics-generated,True,,,,incorrect,False,numeric mismatch,0.8,79.84%,"Using FY2022 cash dividends paid of about $7.62 billion and net income attributable to shareholders of about $9.54 billion, the dividend payout ratio is:
+closed-book,financebench_id_06272,10k,metrics-generated,True,,,,correct,True,numeric match,0.8,79.84%,"Using FY2022 cash dividends paid of about $7.62 billion and net income attributable to shareholders of about $9.54 billion, the dividend payout ratio is:
 
 $7.62\text{B} \div $9.54\text{B} = 0.7984 \approx 79.84\%$
 
@@ -587,13 +587,13 @@ Answer: 787 to 5 per month, 777X to resume, and 737 to gradually increase from 3
 oracle (gold evidence),financebench_id_00585,10k,novel-generated,False,True,1.0,,correct,True,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",About 0.6% expense in FY2022 versus about 14.8% benefit in FY2021,"Boeing’s effective tax rate in FY2022 was about 0.6% expense on a pretax loss, versus about 14.8% benefit in FY2021. In other words, FY2022 was much less favorable tax-wise than FY2021.
 
 Answer: About 0.6% expense in FY2022 versus about 14.8% benefit in FY2021",524,211,1.85
-oracle (gold evidence),financebench_id_03473,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
+oracle (gold evidence),financebench_id_03473,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
 
 Answer: 1.46%",1569,136,1.81
 oracle (gold evidence),financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.7%,"COGS margin = Cost of goods sold ÷ Net operating revenues = 15,357 ÷ 38,655 = 39.7% (approximately).
 
 Answer: 39.7%",609,78,1.75
-oracle (gold evidence),financebench_id_06272,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.8,79.82%,"Using the cash flow statement’s total cash dividends paid of $7,616 million and the income statement’s net income attributable to shareowners of $9,542 million, the payout ratio is 7,616 / 9,542 = 0.7982.
+oracle (gold evidence),financebench_id_06272,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.8,79.82%,"Using the cash flow statement’s total cash dividends paid of $7,616 million and the income statement’s net income attributable to shareowners of $9,542 million, the payout ratio is 7,616 / 9,542 = 0.7982.
 
 Answer: 79.82%",1372,111,1.63
 oracle (gold evidence),financebench_id_10130,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,63.86,63.86 days,"Using the provided figures: average accounts payable = (1,587 + 1,174) / 2 = 1,380.5 million, and the denominator = 7,772 + (2,438 - 2,320) = 7,890 million.  
@@ -640,7 +640,7 @@ Answer: 0.68",806,76,1.33
 oracle (gold evidence),financebench_id_04854,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,$3215.00,"$3,215.4 million","FY2020 free cash flow = net cash provided by operating activities of $3,676.2 million minus purchases of land, buildings, and equipment of $460.8 million.
 
 Answer: $3,215.4 million",1270,74,2.36
-oracle (gold evidence),financebench_id_10136,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.54,54.04%,"Using FY2022 net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
+oracle (gold evidence),financebench_id_10136,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.54,54.04%,"Using FY2022 net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
 
 \( 1 - \frac{1,244.5}{2,707.3} = 0.5404 \)
 
@@ -1006,7 +1006,7 @@ Answer: Not available",958,106,1.74
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_09724,10k,metrics-generated,True,False,0.0,,not_available,False,declined,39.7%,Not available,"The provided excerpts do not include Coca-Cola’s FY2021 cost of goods sold or total net operating revenues from the income statement, so the COGS margin cannot be calculated from this text alone.
 
 Answer: Not available",846,121,1.8
-"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.231,,incorrect,False,numeric mismatch,0.8,79.81%,"Using the provided figures, FY2022 cash dividends were $7,617 million and net income attributable to shareowners was $9,542 million. The payout ratio is 7,617 / 9,542 = 0.7981, or 79.81% rounded to two decimals.
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.231,,correct,True,numeric match,0.8,79.81%,"Using the provided figures, FY2022 cash dividends were $7,617 million and net income attributable to shareowners was $9,542 million. The payout ratio is 7,617 / 9,542 = 0.7981, or 79.81% rounded to two decimals.
 
 Answer: 79.81%",914,274,1.91
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_10130,10k,metrics-generated,True,False,0.0,,not_available,False,declined,63.86,Not available,"The provided excerpts do not include the FY2019 and FY2020 accounts payable, inventory, or COGS figures needed to calculate DPO.  
@@ -1041,7 +1041,7 @@ Answer: Not available",1036,157,1.88
 Answer: Not available",917,93,1.77
 "bge-base 128 tok, overlap 0.25, top 5",financebench_id_04854,10k,metrics-generated,True,True,0.15,,correct,True,numeric match,$3215.00,"$3,215.4 million","The excerpt directly lists General Mills’ fiscal 2020 free cash flow as 3,215.4, which matches cash from operations minus capex.  
 Answer: $3,215.4 million",890,115,1.62
-"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10136,10k,metrics-generated,True,True,0.152,,incorrect,False,numeric mismatch,0.54,54.04%,"Using FY2022 net income attributable to General Mills of $2,707.3 million and cash dividends of $1,244.5 million, the retention ratio is:
+"bge-base 128 tok, overlap 0.25, top 5",financebench_id_10136,10k,metrics-generated,True,True,0.152,,correct,True,numeric match,0.54,54.04%,"Using FY2022 net income attributable to General Mills of $2,707.3 million and cash dividends of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2,707.3 - 1,244.5}{2,707.3} = 0.5404
@@ -1426,7 +1426,7 @@ Answer: Not available",2968,99,2.34
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_04854,10k,metrics-generated,True,True,0.199,,correct,True,numeric match,$3215.00,"$3,215.4 million","The statement of cash flows shows net cash provided by operating activities of $3,676.2 million and purchases of land, buildings, and equipment of $460.8 million. Subtracting capex gives free cash flow of $3,215.4 million.
 
 Answer: $3,215.4 million",2957,98,1.52
-"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10136,10k,metrics-generated,True,True,0.357,,incorrect,False,numeric mismatch,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and total cash dividends of $1,244.5 million, the retention ratio is \((2,707.3 - 1,244.5) / 2,707.3 = 54.04\%\).
+"bge-base 128 tok, overlap 0.25, top 20",financebench_id_10136,10k,metrics-generated,True,True,0.357,,correct,True,numeric match,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and total cash dividends of $1,244.5 million, the retention ratio is \((2,707.3 - 1,244.5) / 2,707.3 = 54.04\%\).
 
 Answer: 54.04%",2950,219,2.14
 "bge-base 128 tok, overlap 0.25, top 20",financebench_id_00956,10k,domain-relevant,False,False,0.0,,correct,True,llm judge,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.","No, J&J’s FY2022 financials do not indicate a high-growth company.","Johnson & Johnson’s FY2022 sales increased only modestly year over year, from $93,775 million in 2021 to $94,943 million in 2022, which is about 1.2% growth. That is not typically considered high growth.
@@ -1758,7 +1758,7 @@ Answer: 5.19%",2924,237,2.11
 "bge-base 512 tok, top 5",financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.7%,"COGS % margin = Cost of goods sold ÷ Net operating revenues = 15,357 ÷ 38,655 = 39.7%.
 
 Answer: 39.7%",2946,78,1.37
-"bge-base 512 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.524,,incorrect,False,numeric mismatch,0.8,79.81%,"Using the provided figures, the dividend payout ratio is calculated as cash dividends paid divided by net income attributable to shareowners: 7,617 / 9,542 = 0.7981. Rounded to two decimals, that is 79.81%.
+"bge-base 512 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.524,,correct,True,numeric match,0.8,79.81%,"Using the provided figures, the dividend payout ratio is calculated as cash dividends paid divided by net income attributable to shareowners: 7,617 / 9,542 = 0.7981. Rounded to two decimals, that is 79.81%.
 
 Answer: 79.81%",2888,198,2.04
 "bge-base 512 tok, top 5",financebench_id_10130,10k,metrics-generated,True,False,0.0,,incorrect,False,numeric mismatch,63.86,44.00 days,"The excerpt already provides FY2020 days payable outstanding as 44, and using the requested rounding gives 44.00 days.
@@ -2001,7 +2001,7 @@ Answer: Not available",2771,78,1.63
 
 Answer: 0 million",2929,59,2.34
 "Qwen3 512 tok, top 5",financebench_id_00540,10k,domain-relevant,False,False,0.0,,not_available,False,declined,AES has converted inventory 9.5 times in FY 2022.,Not available,"The provided excerpts do not include AES’s FY2022 inventory balance or the cost of goods sold needed to compute inventory turnover. Without those figures, the inventory turnover ratio cannot be calculated from the provided text. Answer: Not available",2844,142,2.53
-"Qwen3 512 tok, top 5",financebench_id_10420,10k,metrics-generated,True,False,0.086,,incorrect,False,numeric mismatch,-0.02,-1.53%,"Using FY2022 net income of **$(546) million** and average total assets of **$35,663 million** \[(38,363 + 32,963) / 2\], AES’s FY2022 ROA is **-1.53%**.
+"Qwen3 512 tok, top 5",financebench_id_10420,10k,metrics-generated,True,False,0.086,,correct,True,numeric match,-0.02,-1.53%,"Using FY2022 net income of **$(546) million** and average total assets of **$35,663 million** \[(38,363 + 32,963) / 2\], AES’s FY2022 ROA is **-1.53%**.
 
 Answer: -1.53%",2894,203,2.91
 "Qwen3 512 tok, top 5",financebench_id_06655,10k,metrics-generated,True,True,0.379,,not_available,False,declined,93.86,Not available,"The provided excerpts include balance sheet data but do not show FY2017 cost of goods sold, which is required to calculate DPO. Therefore, the requested ratio cannot be computed from the available text.
@@ -2122,13 +2122,13 @@ Answer: Yes, Boeing’s business is subject to cyclicality.",2674,64,1.47
 Answer: Gradually increase 787 production to 5 per month, resume 777X production, and gradually increase 737 production above 31 per month in 2023.",2774,163,1.5
 "Qwen3 512 tok, top 5",financebench_id_00585,10k,novel-generated,False,False,0.107,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",Down 15.4 percentage points to -0.6% in FY2022 from 14.8% in FY2021,"Boeing’s effective income tax rate decreased from 14.8% in FY2021 to -0.6% in FY2022, a decline of 15.4 percentage points.  
 Answer: Down 15.4 percentage points to -0.6% in FY2022 from 14.8% in FY2021",2736,118,1.46
-"Qwen3 512 tok, top 5",financebench_id_03473,10k,metrics-generated,True,False,0.057,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). Dividing gives an ROA of 1.46% rounded to two decimals.
+"Qwen3 512 tok, top 5",financebench_id_03473,10k,metrics-generated,True,False,0.057,,correct,True,numeric match,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). Dividing gives an ROA of 1.46% rounded to two decimals.
 
 Answer: 1.46%",2996,215,2.73
 "Qwen3 512 tok, top 5",financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.7%,"COGS % margin = Cost of goods sold ÷ Net operating revenues = 15,357 ÷ 38,655 = 39.7%.
 
 Answer: 39.7%",2913,77,2.13
-"Qwen3 512 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.524,,incorrect,False,numeric mismatch,0.8,79.83%,"Using the figures shown, cash dividends paid were $7,617 million and net income attributable to shareowners was $9,542 million. The payout ratio is $7,617 ÷ $9,542 = 79.83%.
+"Qwen3 512 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.524,,correct,True,numeric match,0.8,79.83%,"Using the figures shown, cash dividends paid were $7,617 million and net income attributable to shareowners was $9,542 million. The payout ratio is $7,617 ÷ $9,542 = 79.83%.
 
 Answer: 79.83%",2951,254,3.05
 "Qwen3 512 tok, top 5",financebench_id_10130,10k,metrics-generated,True,True,0.54,,incorrect,False,numeric mismatch,63.86,44.00 days,"The provided excerpt already lists Corning’s FY2020 days payable outstanding as 44.00, so that is the value to report.
@@ -2164,7 +2164,7 @@ Answer: Not available",2935,96,2.55
 "Qwen3 512 tok, top 5",financebench_id_04854,10k,metrics-generated,True,False,0.021,,not_available,False,declined,$3215.00,Not available,"The provided excerpts do not include FY2020 cash from operations or capital expenditures, so FY2020 free cash flow cannot be calculated from the text given.
 
 Answer: Not available",2935,86,1.74
-"Qwen3 512 tok, top 5",financebench_id_10136,10k,metrics-generated,True,False,0.241,,incorrect,False,numeric mismatch,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends of $1,244.5 million, the retention ratio is:
+"Qwen3 512 tok, top 5",financebench_id_10136,10k,metrics-generated,True,False,0.241,,correct,True,numeric match,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2,707.3 - 1,244.5}{2,707.3} = 0.5404
@@ -2378,7 +2378,7 @@ Answer: 0",5649,69,1.83
 "Qwen3 1024 tok, top 5",financebench_id_00540,10k,domain-relevant,False,False,0.0,,not_available,False,declined,AES has converted inventory 9.5 times in FY 2022.,Not available,"AES is a power generation and utilities company, so a conventional inventory turnover ratio is generally not very meaningful for its business model; and in the provided text, the inventory balance and cost of sales needed to calculate it are not available.  
 
 Answer: Not available",5660,110,1.87
-"Qwen3 1024 tok, top 5",financebench_id_10420,10k,metrics-generated,True,False,0.0,,incorrect,False,numeric mismatch,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $35,663 million (($38,363 million + $32,963 million) / 2). ROA = -546 / 35,663 = -1.53%.
+"Qwen3 1024 tok, top 5",financebench_id_10420,10k,metrics-generated,True,False,0.0,,correct,True,numeric match,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $35,663 million (($38,363 million + $32,963 million) / 2). ROA = -546 / 35,663 = -1.53%.
 
 Answer: -1.53%",5565,173,1.95
 "Qwen3 1024 tok, top 5",financebench_id_06655,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,93.86,93.88 days,"Using FY2016 and FY2017 accounts payable, the average accounts payable is $29,962.5 million. The denominator is FY2017 COGS plus the change in inventory: $111,934 million + ($16,047 million - $11,461 million) = $116,520 million.  
@@ -2501,12 +2501,12 @@ Answer: 787 to 5 per month; 777X expected to resume; 737 to gradually increase f
 "Qwen3 1024 tok, top 5",financebench_id_00585,10k,novel-generated,False,True,1.0,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","-0.6% in FY2022 versus 14.8% in FY2021, down 15.4 percentage points","Boeing’s effective tax rate fell from 14.8% in FY2021 to -0.6% in FY2022, a decrease of 15.4 percentage points.
 
 Answer: -0.6% in FY2022 versus 14.8% in FY2021, down 15.4 percentage points",5427,110,2.01
-"Qwen3 1024 tok, top 5",financebench_id_03473,10k,metrics-generated,True,True,0.752,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). ROA = 1,283 / 87,583 = 0.01465, or 1.46% rounded to two decimals.
+"Qwen3 1024 tok, top 5",financebench_id_03473,10k,metrics-generated,True,True,0.752,,correct,True,numeric match,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). ROA = 1,283 / 87,583 = 0.01465, or 1.46% rounded to two decimals.
 
 Answer: 1.46%",5911,146,1.91
 "Qwen3 1024 tok, top 5",financebench_id_09724,10k,metrics-generated,True,False,0.0,,not_available,False,declined,39.7%,Not available,"The provided excerpts do not include Coca-Cola’s FY2021 consolidated cost of goods sold and net operating revenues from the income statement, so the COGS % margin cannot be calculated from this text alone.  
 Answer: Not available",5501,97,1.69
-"Qwen3 1024 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.747,,incorrect,False,numeric mismatch,0.8,79.80%,"Using the cash flow statement, total cash dividends paid in 2022 were $7,616 million. Using the income statement, net income attributable to shareowners was $9,542 million. The payout ratio is 7,616 / 9,542 = 79.80%.
+"Qwen3 1024 tok, top 5",financebench_id_06272,10k,metrics-generated,True,True,0.747,,correct,True,numeric match,0.8,79.80%,"Using the cash flow statement, total cash dividends paid in 2022 were $7,616 million. Using the income statement, net income attributable to shareowners was $9,542 million. The payout ratio is 7,616 / 9,542 = 79.80%.
 
 Answer: 79.80%",5637,134,1.92
 "Qwen3 1024 tok, top 5",financebench_id_10130,10k,metrics-generated,True,False,0.0,,not_available,False,declined,63.86,Not available,"The provided excerpts do not include the necessary accounts payable and cost of goods sold figures from the balance sheet and income statement to calculate DPO from the given formula. The table does show a 2020 days payable outstanding of 44, but the requested calculation cannot be independently verified from the excerpts alone.
@@ -2547,7 +2547,7 @@ Answer: -3.64 days",5623,533,3.86
 Answer: 0.68",5662,108,1.81
 "Qwen3 1024 tok, top 5",financebench_id_04854,10k,metrics-generated,True,False,0.465,,not_available,False,declined,$3215.00,Not available,"The provided excerpts do not include the full FY2020 cash flow statement lines for cash from operations and capital expenditures, so FY2020 free cash flow cannot be calculated from the text given.  
 Answer: Not available",5656,167,2.07
-"Qwen3 1024 tok, top 5",financebench_id_10136,10k,metrics-generated,True,True,0.477,,incorrect,False,numeric mismatch,0.54,54.04%,"FY2022 net earnings attributable to General Mills were $2,707.3 million and cash dividends paid were $1,244.5 million. Retention ratio = (2,707.3 - 1,244.5) / 2,707.3 = 0.5404, or 54.04%.
+"Qwen3 1024 tok, top 5",financebench_id_10136,10k,metrics-generated,True,True,0.477,,correct,True,numeric match,0.54,54.04%,"FY2022 net earnings attributable to General Mills were $2,707.3 million and cash dividends paid were $1,244.5 million. Retention ratio = (2,707.3 - 1,244.5) / 2,707.3 = 0.5404, or 54.04%.
 
 Answer: 54.04%",5544,243,2.46
 "Qwen3 1024 tok, top 5",financebench_id_00956,10k,domain-relevant,False,True,1.0,,correct,True,llm judge,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.","No, FY2022 does not appear to reflect high growth.","JnJ’s FY2022 financials do not suggest a high-growth company: worldwide sales increased only 1.3%, and net earnings declined from 2021. Answer: No, FY2022 does not appear to reflect high growth.",5671,89,1.87
@@ -2757,7 +2757,7 @@ Answer: 0",5696,48,2.58
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00540,10k,domain-relevant,False,False,0.0,1.0,not_available,False,declined,AES has converted inventory 9.5 times in FY 2022.,Not meaningful; inventory turnover ratio is not available in the provided text.,"AES Corporation is a power generation and utility company, so a conventional inventory turnover ratio is generally not meaningful for its business model; its operations are driven more by generation, utilities, PPAs, and fuel/energy infrastructure than by inventory management. The provided excerpts do not include inventory balances or cost of goods sold needed to calculate a FY2022 turnover ratio.  
 
 Answer: Not meaningful; inventory turnover ratio is not available in the provided text.",5707,146,2.0
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_10420,10k,metrics-generated,True,False,0.0,1.0,incorrect,False,numeric mismatch,-0.02,-1.53%,"Using FY2022 net income of **$(546) million** and average total assets of **$35,663 million** \(\frac{38,363 + 32,963}{2}\), AES’s FY2022 ROA is **-1.53%**.
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10420,10k,metrics-generated,True,False,0.0,1.0,correct,True,numeric match,-0.02,-1.53%,"Using FY2022 net income of **$(546) million** and average total assets of **$35,663 million** \(\frac{38,363 + 32,963}{2}\), AES’s FY2022 ROA is **-1.53%**.
 
 Answer: -1.53%",5612,198,2.23
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_06655,10k,metrics-generated,True,True,0.5,0.6,not_available,False,declined,93.86,Not available,"The provided excerpts include Amazon’s FY2017 income statement and cash flow statement, but they do not include the FY2016 and FY2017 balance sheet line items for accounts payable and inventory needed to calculate DPO. Therefore, the requested DPO cannot be computed from the provided text.
@@ -2880,13 +2880,13 @@ Answer: Yes, Boeing’s business is subject to cyclicality.",5173,70,2.47
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00494,10k,novel-generated,False,False,0.0,0.8,not_available,False,declined,"Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",Not available,The provided excerpts do not include Boeing’s FY2023 production rate forecast changes. Answer: Not available,5517,73,1.82
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00585,10k,novel-generated,False,True,1.0,1.0,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","-0.6% in FY2022 vs 14.8% in FY2021, down 15.4 percentage points","Boeing’s effective tax rate was much lower in FY2022 than in FY2021, falling from 14.8% to -0.6%, a decrease of 15.4 percentage points.  
 Answer: -0.6% in FY2022 vs 14.8% in FY2021, down 15.4 percentage points",5482,104,1.76
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_03473,10k,metrics-generated,True,True,0.752,0.6,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). Dividing gives ROA = 1.46% after rounding to two decimals.
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_03473,10k,metrics-generated,True,True,0.752,0.6,correct,True,numeric match,0.01,1.46%,"FY2017 consolidated net income was $1,283 million, and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). Dividing gives ROA = 1.46% after rounding to two decimals.
 
 Answer: 1.46%",5931,188,1.9
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_09724,10k,metrics-generated,True,False,0.0,0.4,not_available,False,declined,39.7%,Not available,"The provided excerpts do not include Coca-Cola’s FY2021 revenue and cost of goods sold line items needed to calculate COGS % margin, so I can’t compute it from the text shown.
 
 Answer: Not available",5600,148,2.86
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_06272,10k,metrics-generated,True,True,0.747,0.4,incorrect,False,numeric mismatch,0.8,79.82%,"Coca-Cola’s FY2022 dividend payout ratio is calculated as total cash dividends paid divided by net income attributable to shareowners: $7,616 million / $9,542 million = 79.82%.
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_06272,10k,metrics-generated,True,True,0.747,0.4,correct,True,numeric match,0.8,79.82%,"Coca-Cola’s FY2022 dividend payout ratio is calculated as total cash dividends paid divided by net income attributable to shareowners: $7,616 million / $9,542 million = 79.82%.
 
 Answer: 79.82%",5524,132,2.5
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_10130,10k,metrics-generated,True,False,0.0,0.6,incorrect,False,numeric mismatch,63.86,44.00 days,"The provided text already lists Corning’s FY2020 days payable outstanding as 44. The detailed balance-sheet inputs needed to independently recompute it are not fully provided, so the directly stated figure is the best available value.  
@@ -2928,7 +2928,7 @@ Answer: 0.68",5589,92,2.69
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_04854,10k,metrics-generated,True,False,0.465,0.6,not_available,False,declined,$3215.00,Not available,"The provided excerpts do not include FY2020 cash from operations or capital expenditures in the statement of cash flows, so FCF cannot be calculated from the text given.
 
 Answer: Not available",5585,126,2.67
-"Qwen3 1024 tok, top 5, open corpus",financebench_id_10136,10k,metrics-generated,True,True,0.477,0.6,incorrect,False,numeric mismatch,0.54,54.03%,"FY2022 retention ratio = (Net income attributable to General Mills − Cash dividends paid) / Net income attributable to General Mills = (2,707.3 − 1,244.5) / 2,707.3 = 54.03%.
+"Qwen3 1024 tok, top 5, open corpus",financebench_id_10136,10k,metrics-generated,True,True,0.477,0.6,correct,True,numeric match,0.54,54.03%,"FY2022 retention ratio = (Net income attributable to General Mills − Cash dividends paid) / Net income attributable to General Mills = (2,707.3 − 1,244.5) / 2,707.3 = 54.03%.
 
 Answer: 54.03%",5589,175,1.96
 "Qwen3 1024 tok, top 5, open corpus",financebench_id_00956,10k,domain-relevant,False,False,0.0,0.4,correct,True,llm judge,"No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.","No, JnJ’s FY2022 financials do not indicate a high-growth company.","JNJ’s FY2022 results do not look like those of a high-growth company: reported sales grew only 1.3% year over year, and full-year EPS declined 13.8%. While operational sales growth was stronger at 6.1%, that is still moderate rather than high growth.  
@@ -3140,7 +3140,7 @@ Answer: 0",5086,60,1.44
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00540,10k,domain-relevant,False,False,0.0,,not_available,False,declined,AES has converted inventory 9.5 times in FY 2022.,Not available,"The provided excerpts do not include inventory balances or cost of sales/COGS for FY2022, so an inventory turnover ratio cannot be calculated from the text. For AES, conventional inventory management is also generally not very meaningful because it is primarily a power generation and utility company rather than a product manufacturer or retailer.  
 
 Answer: Not available",5210,186,2.91
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10420,10k,metrics-generated,True,False,0.0,,incorrect,False,numeric mismatch,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10420,10k,metrics-generated,True,False,0.0,,correct,True,numeric match,-0.02,-1.53%,"FY2022 net income was $(546) million and average total assets were $(38,363 + 32,963) / 2 = 35,663 million. ROA = -546 / 35,663 = -1.53% (rounded to two decimals).
 
 Answer: -1.53%",5220,195,2.86
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06655,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,93.86,93.87 days,"Using FY2016 AP of 25,309 and FY2017 AP of 34,616, average accounts payable is 29,962.5. FY2017 COGS is 111,934 and inventory increased by 4,586, so the denominator is 116,520; DPO = 365 × 29,962.5 / 116,520 = 93.87 days.
@@ -3262,12 +3262,12 @@ Answer: Yes, especially through the commercial aircraft market and airline indus
 Answer: 787 to 5 per month; 777X to resume in 2023; 737 to increase gradually from 31 per month",5391,156,2.15
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_00585,10k,novel-generated,False,True,1.0,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","-0.6% in FY2022 vs. 14.8% in FY2021, down 15.4 percentage points","Boeing’s effective tax rate fell from 14.8% in FY2021 to -0.6% in FY2022, a decrease of 15.4 percentage points.  
 Answer: -0.6% in FY2022 vs. 14.8% in FY2021, down 15.4 percentage points",5413,120,2.58
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,10k,metrics-generated,True,True,0.379,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_03473,10k,metrics-generated,True,True,0.379,,correct,True,numeric match,0.01,1.46%,"FY2017 net income was $1,283 million, and average total assets were $(87,896 + 87,270) / 2 = $87,583 million. ROA = 1,283 / 87,583 = 1.46% (rounded to two decimals).
 
 Answer: 1.46%",5750,193,2.11
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.7%,"COGS margin is calculated as cost of goods sold divided by net operating revenues: 15,357 / 38,655 = 39.7%.  
 Answer: 39.7%",5609,85,2.37
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,10k,metrics-generated,True,True,0.908,,incorrect,False,numeric mismatch,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_06272,10k,metrics-generated,True,True,0.908,,correct,True,numeric match,0.8,79.80%,"Using the 2022 cash dividends paid of $7,616 million and net income attributable to shareowners of $9,542 million, the dividend payout ratio is 7,616 ÷ 9,542 = 0.7980, or 79.80% rounded to two decimals.
 
 Answer: 79.80%",5608,140,2.63
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10130,10k,metrics-generated,True,True,0.95,,correct,True,numeric match,63.86,63.87 days,"Using the provided figures: FY2020 COGS = $11,303 million − $3,531 million = $7,772 million; inventory change = $2,438 million − $2,320 million = $118 million; average accounts payable = ($1,174 million + $1,587 million) / 2 = $1,380.5 million.  
@@ -3305,7 +3305,7 @@ Answer: -3.67 days",5636,345,3.81
 Answer: 0.68",5690,127,2.78
 "Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_04854,10k,metrics-generated,True,True,0.452,,correct,True,numeric match,$3215.00,"$3,215.4 million","Cash from operations was $3,676.2 million and capex was $460.8 million, so free cash flow equals $3,215.4 million.  
 Answer: $3,215.4 million",5654,75,1.64
-"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,10k,metrics-generated,True,True,0.404,,incorrect,False,numeric mismatch,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
+"Qwen3 512 tok + Qwen3-Reranker, top 10",financebench_id_10136,10k,metrics-generated,True,True,0.404,,correct,True,numeric match,0.54,54.04%,"Using net income attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2,707.3 - 1,244.5}{2,707.3} = 54.04\%
@@ -3632,13 +3632,13 @@ Answer: Yes, Boeing’s business is subject to cyclicality.",105417,68,2.55
 Answer: Gradual 737 rate increases, 787 increasing to 5 per month, and 777X resuming production in 2023",105420,149,2.81
 "no chunking (whole filing, up to 200k tokens)",financebench_id_00585,10k,novel-generated,False,True,1.0,,incorrect,False,llm judge,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","-0.6% in FY2022 versus 14.8% in FY2021, down 15.4 percentage points","Boeing’s effective tax rate fell from 14.8% in FY2021 to -0.6% in FY2022, a decrease of 15.4 percentage points.  
 Answer: -0.6% in FY2022 versus 14.8% in FY2021, down 15.4 percentage points",105425,115,2.74
-"no chunking (whole filing, up to 200k tokens)",financebench_id_03473,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.01,1.46%,"FY2017 net income was $1,283 million and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). Dividing gives an ROA of 1.46%.
+"no chunking (whole filing, up to 200k tokens)",financebench_id_03473,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.01,1.46%,"FY2017 net income was $1,283 million and average total assets were $87,583 million (($87,896 million + $87,270 million) / 2). Dividing gives an ROA of 1.46%.
 
 Answer: 1.46%",148575,169,4.76
 "no chunking (whole filing, up to 200k tokens)",financebench_id_09724,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,39.7%,39.7%,"Coca-Cola’s FY2021 COGS margin is calculated as Cost of goods sold of $15,357 million divided by Net operating revenues of $38,655 million, which equals about 39.7%.
 
 Answer: 39.7%",139946,90,20.01
-"no chunking (whole filing, up to 200k tokens)",financebench_id_06272,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.8,79.77%,"Using the cash flow statement, total cash dividends paid in FY2022 were $7,616 million, and using the income statement, net income attributable to shareowners was $9,542 million. The dividend payout ratio is 7,616 / 9,542 = 79.77%.
+"no chunking (whole filing, up to 200k tokens)",financebench_id_06272,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.8,79.77%,"Using the cash flow statement, total cash dividends paid in FY2022 were $7,616 million, and using the income statement, net income attributable to shareowners was $9,542 million. The dividend payout ratio is 7,616 / 9,542 = 79.77%.
 
 Answer: 79.77%",134078,126,14.06
 "no chunking (whole filing, up to 200k tokens)",financebench_id_10130,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,63.86,63.88 days,"Using FY2019 AP of $1,587 million and FY2020 AP of $1,174 million, average AP = $1,380.5 million.  
@@ -3675,7 +3675,7 @@ Answer: 0.68",93495,120,5.1
 "no chunking (whole filing, up to 200k tokens)",financebench_id_04854,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,$3215.00,"$3,215.4 million","Free cash flow is calculated as net cash provided by operating activities less capital expenditures: $3,676.2 million - $460.8 million = $3,215.4 million.
 
 Answer: $3,215.4 million",93495,83,10.28
-"no chunking (whole filing, up to 200k tokens)",financebench_id_10136,10k,metrics-generated,True,True,1.0,,incorrect,False,numeric mismatch,0.54,54.03%,"Using net earnings attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
+"no chunking (whole filing, up to 200k tokens)",financebench_id_10136,10k,metrics-generated,True,True,1.0,,correct,True,numeric match,0.54,54.03%,"Using net earnings attributable to General Mills of $2,707.3 million and cash dividends paid of $1,244.5 million, the retention ratio is:
 
 \[
 \frac{2{,}707.3 - 1{,}244.5}{2{,}707.3} = 54.03\%

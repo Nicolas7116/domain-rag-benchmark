@@ -5,7 +5,7 @@ Scoring:
       final "Answer:" line, within NUM_REL_TOL relative tolerance or equal after rounding to the
       gold answer's decimals. Dollar golds are in millions (FinanceBench metric questions say so),
       so "$1.58 billion" is also compared as 1580. A percentage gold also accepts the fraction
-      (0.019 for 1.9%).
+      (0.019 for 1.9%), and a fraction gold accepts the percentage (54.04% for 0.54).
   other gold answers (sentences, yes/no with reasons): an LLM judge compares the model answer with
       the gold answer and FinanceBench's justification.
   "not available" answers are counted separately from wrong answers: declining to answer and
@@ -144,6 +144,8 @@ def numeric_match(answer_text: str, gold: str, rel_tol: float = NUM_REL_TOL) -> 
             cands |= {v / 1000}
         if g_pct and not pct:
             cands |= {v * 100}           # 0.019 for 1.9%
+        elif pct and not g_pct:
+            cands |= {v / 100}           # 54.04% for 0.54 (fixed 10 Dec 2026; was one-way only)
         for c in cands:
             if abs(c - g) <= rel_tol * abs(g) or round(c, dec) == round(g, dec):
                 return True
