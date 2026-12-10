@@ -83,52 +83,53 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 
 | Setting | Context tokens | Correct | Not available | Wrong | Correct (test) |
 |---|---|---|---|---|---|
-| Closed-book | 150 | 0.387 | 0.240 | 0.373 | 0.364 |
-| bge-base 128 tokens, overlap 0.25, top 5 | 880 | 0.340 | 0.573 | 0.087 | 0.263 |
-| bge-base 128 tokens, overlap 0.25, top 20 | 2,900 | 0.467 | 0.433 | 0.100 | 0.384 |
-| bge-base 512 tokens, top 5 | 2,800 | 0.440 | 0.440 | 0.120 | 0.354 |
-| Qwen3 512 tokens, top 5 | 2,800 | 0.527 | 0.360 | 0.113 | 0.414 |
-| Qwen3 1024 tokens, top 5 | 5,300 | 0.567 | 0.287 | 0.147 | 0.495 |
-| Qwen3 1024 tokens, top 5, open corpus | 5,500 | 0.487 | 0.340 | 0.173 | 0.424 |
-| Qwen3 512 + Qwen3-Reranker, top 10 | 5,300 | 0.667 | 0.167 | 0.167 | 0.586 |
-| + more of the same (control) | 5,700 | 0.727 | 0.093 | 0.180 | 0.667 |
-| **+ re-query loop** | 5,700 | **0.773** | 0.040 | 0.187 | **0.737** |
-| Whole filing (up to 200k tokens) | 89,600 | 0.800 | 0.053 | 0.147 | 0.778 |
-| Oracle (gold evidence) | 710 | 0.807 | 0.067 | 0.127 | 0.788 |
+| Closed-book | 150 | 0.400 | 0.240 | 0.360 | 0.384 |
+| bge-base 128 tokens, overlap 0.25, top 5 | 880 | 0.353 | 0.573 | 0.073 | 0.283 |
+| bge-base 128 tokens, overlap 0.25, top 20 | 2,900 | 0.473 | 0.433 | 0.093 | 0.394 |
+| bge-base 512 tokens, top 5 | 2,800 | 0.447 | 0.440 | 0.113 | 0.364 |
+| Qwen3 512 tokens, top 5 | 2,800 | 0.553 | 0.360 | 0.087 | 0.455 |
+| Qwen3 1024 tokens, top 5 | 5,300 | 0.593 | 0.287 | 0.120 | 0.535 |
+| Qwen3 1024 tokens, top 5, open corpus | 5,500 | 0.513 | 0.340 | 0.147 | 0.465 |
+| Qwen3 512 + Qwen3-Reranker, top 10 | 5,300 | 0.693 | 0.167 | 0.140 | 0.626 |
+| + more of the same (control) | 5,700 | 0.753 | 0.093 | 0.153 | 0.707 |
+| **+ re-query loop** | 5,700 | **0.800** | 0.040 | 0.160 | **0.778** |
+| Whole filing (up to 200k tokens) | 89,600 | 0.820 | 0.053 | 0.127 | 0.808 |
+| Oracle (gold evidence) | 710 | 0.827 | 0.067 | 0.107 | 0.818 |
 
 - **Retrieval is the bottleneck:** the order of the settings by full coverage is their order by accuracy; with at least 90% of the evidence in the context, accuracy approaches the oracle.
-- Qwen3 1024 × 5 is significantly better than bge 512 × 5 (+0.127, McNemar p 0.005, Bonferroni 0.043). Re-ranking adds +0.10 (all) / +0.09 (test), consistent but not significant on test alone (p 0.19), mainly by turning "not available" into correct answers.
-- **Re-query loop** (extension): triggered only by the model's own "not available" (17% of questions); the model writes up to 3 queries in the filing's wording, each is retrieved and re-ranked inside the filing, up to 5,120 tokens are added, and the model answers again. Nothing tuned. Test: +15 / −0 over the single round (p 0.0001), +7 / −0 over the control with the same extra budget from the original ranking (p 0.016), not significantly below the whole filing (0.737 vs 0.778, p 0.34) at about 1/16 of the input tokens. Wrong answers rise slightly (0.192 → 0.222 on test).
-- RAG lowers wrong answers from 37% (closed-book) to 9–19% by saying "not available"; correct / not available / wrong are reported separately.
+- Qwen3 1024 × 5 is significantly better than bge 512 × 5 (+0.147, McNemar p 0.002). Re-ranking adds +0.10 (all, p 0.040) / +0.09 (test, p 0.19, not significant on test alone), mainly by turning "not available" into correct answers.
+- **Re-query loop** (extension): triggered only by the model's own "not available" (17% of questions); the model writes up to 3 queries in the filing's wording, each is retrieved and re-ranked inside the filing, up to 5,120 tokens are added, and the model answers again. Nothing tuned. Test: +15 / −0 over the single round (p < 0.0001), +7 / −0 over the control with the same extra budget from the original ranking (p 0.016), not significantly below the whole filing (0.778 vs 0.808, p 0.55) at about 1/15 of the input tokens. Wrong answers rise slightly (0.152 → 0.182 on test).
+- RAG lowers wrong answers from 36% (closed-book) to 7–16% by saying "not available"; correct / not available / wrong are reported separately.
 - **Open corpus:** losing the document filter costs 8 points (p 0.012), mostly turned into "not available"; the wrong-answer rate does not rise significantly (p 0.45).
 
 **Generator comparison** (extension; GPT-6.2 Sol as generator, same contexts, judge gpt-5.4-mini plus Sol as second judge):
 
 | Setting | gpt-5.4-mini | GPT-6.2 Sol | McNemar p |
 |---|---|---|---|
-| Closed-book | 0.387 | 0.573 | < 0.0001 |
-| Oracle | 0.807 | 0.800 | 1.0 |
-| Qwen3 1024 × 5 | 0.567 | 0.593 | 0.42 |
-| Qwen3 512 + re-ranker, top 10 | 0.667 | 0.707 | 0.26 |
-| + re-query loop | 0.773 | 0.787 | 0.81 |
+| Closed-book | 0.400 | 0.587 | < 0.0001 |
+| Oracle | 0.827 | 0.820 | 1.0 |
+| Qwen3 1024 × 5 | 0.593 | 0.613 | 0.61 |
+| Qwen3 512 + re-ranker, top 10 | 0.693 | 0.727 | 0.38 |
+| + re-query loop | 0.800 | 0.807 | 1.0 |
 
 - With context the two generators are statistically the same, so the system's quality is set by retrieval, not by the generator; a cheap model with good retrieval matches a frontier one.
-- Sol's closed-book gain is very likely contamination: it gets 27 of 52 numeric answers right without documents (mini 8), including FinanceBench-computed figures to the decimal.
+- Sol's closed-book gain is very likely contamination: it gets 29 of 52 numeric answers right without documents (mini 10), including FinanceBench-computed figures to the decimal.
 - The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005).
 - Whole filing not run with Sol: the deployment's rate limit (125k tokens per minute) is below the largest prompts.
 
 **Robustness of the answer results** (extension):
 - **Hand validation:** 30 blind answers, agreement 0.80, Cohen's κ 0.69 (0.87 on correct vs not); the judge was never more lenient than the human.
 - **Stronger judge:** GPT-6.2 Sol re-grades all 884 judge-scored answers: agreement 0.95, κ 0.86, accuracies change by −0.007 to −0.033, the ordering of settings and every key test are unchanged. Neither judge is closer to the human grades.
-- **Bootstrap 95% intervals** (10,000 resamples) agree with the McNemar tests; e.g. re-query − whole filing on test −0.040 (−0.101 to +0.020).
+- **Bootstrap 95% intervals** (10,000 resamples) agree with the McNemar tests; e.g. re-query − whole filing on test −0.030 (−0.101 to +0.030).
+- **Scorer fix (10 Dec 2026):** the numeric scorer converted fractions to percentages but not the reverse, so four correct ratio answers (fraction golds such as 0.54, answered as 54.04%) were marked wrong in every setting. Fixed and re-scored from cache: 60 verdicts changed, all to correct. All numbers in this plan are after the fix.
 - **Numeric tolerance** 0 to 5%: the ranking of settings is unchanged; rounding-only scoring is harsh for the strongest settings because the model rounds computed ratios differently from the gold.
 
 **FiQA, RAGAS** (100 test queries; BM25, BM25 + L12, MiniLM, bge-base): faithfulness 0.93–0.95 and answer relevancy 0.69–0.75 while nDCG@10 goes from 0.23 to 0.42; no paired difference is significant, and per query nDCG correlates only weakly with faithfulness (Spearman 0.18). **Reference-free metrics barely respond to retrieval quality**; gold-answer evaluation (FinanceBench) is needed to see the effect of retrieval.
 
 ### 4.4 Remaining analysis
 
-- Failure analysis: wrong and not-available answers of the best system (re-query loop) classified as retrieval miss, partial coverage, wrong calculation, wrong period, or judge error.
-- Figures (see section 7).
+- Failure analysis (done, `results/failure_analysis*.csv`): the 22 test failures of the best system, read by hand. Retrieval 7 (evidence missing 4, partial 3), generator reasoning 3, question or gold answer 9 (metric definitions 3, questionable gold 3, fiscal-year naming 2, subjective 1), scoring 3 (correct "none found" given as not available 2, strict judge 1). 15 also fail with the whole filing, 10 with the oracle: after the best pipeline, retrieval explains only about a third of the errors.
+- Figures (done, `scripts/make_figures.py`, see section 7).
 - UMAP 2D plots of query and passage embeddings: keep or drop.
 
 ## 5. Metrics

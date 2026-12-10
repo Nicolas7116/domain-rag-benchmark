@@ -41,27 +41,30 @@ Files: `results/financebench_chunking_*.csv`, `results/financebench_rerank*.csv`
 
 | Setting (generator gpt-5.4-mini) | Context tokens | Correct | Not available | Wrong | Correct (test) |
 |---|---|---|---|---|---|
-| Closed-book | 150 | 0.387 | 0.240 | 0.373 | 0.364 |
-| bge-base 512 tokens, top 5 | 2,800 | 0.440 | 0.440 | 0.120 | 0.354 |
-| Qwen3 1024 tokens, top 5 | 5,300 | 0.567 | 0.287 | 0.147 | 0.495 |
-| Qwen3 1024 tokens, top 5, all 84 filings | 5,500 | 0.487 | 0.340 | 0.173 | 0.424 |
-| Qwen3 512 + re-ranker, top 10 | 5,300 | 0.667 | 0.167 | 0.167 | 0.586 |
-| **+ re-query loop** | 5,700 | **0.773** | 0.040 | 0.187 | **0.737** |
-| Whole filing | 89,600 | 0.800 | 0.053 | 0.147 | 0.778 |
-| Oracle (gold evidence) | 710 | 0.807 | 0.067 | 0.127 | 0.788 |
+| Closed-book | 150 | 0.400 | 0.240 | 0.360 | 0.384 |
+| bge-base 512 tokens, top 5 | 2,800 | 0.447 | 0.440 | 0.113 | 0.364 |
+| Qwen3 1024 tokens, top 5 | 5,300 | 0.593 | 0.287 | 0.120 | 0.535 |
+| Qwen3 1024 tokens, top 5, all 84 filings | 5,500 | 0.513 | 0.340 | 0.147 | 0.465 |
+| Qwen3 512 + re-ranker, top 10 | 5,300 | 0.693 | 0.167 | 0.140 | 0.626 |
+| **+ re-query loop** | 5,700 | **0.800** | 0.040 | 0.160 | **0.778** |
+| Whole filing | 89,600 | 0.820 | 0.053 | 0.127 | 0.808 |
+| Oracle (gold evidence) | 710 | 0.827 | 0.067 | 0.107 | 0.818 |
 
 - **Retrieval is the bottleneck:** accuracy follows how much of the gold evidence reaches the model.
-- **Re-query loop:** when the model says "not available", it writes up to 3 queries in the filing's wording, the new chunks are retrieved and re-ranked, and it answers again. +15 / −0 questions on test (p 0.0001), +7 / −0 over a control that adds the same amount of text from the original ranking (p 0.016). The result is **not significantly below the whole filing (p 0.34) at about 1/16 of the input tokens.**
-- RAG cuts wrong answers from 37% (closed-book) to 9–19% by saying "not available"; correct / not available / wrong are reported separately.
+- **Re-query loop:** when the model says "not available", it writes up to 3 queries in the filing's wording, the new chunks are retrieved and re-ranked, and it answers again. +15 / −0 questions on test (p < 0.0001), +7 / −0 over a control that adds the same amount of text from the original ranking (p 0.016). The result is **not significantly below the whole filing (0.778 vs 0.808 on test, p 0.55) at about 1/15 of the input tokens.**
+- RAG cuts wrong answers from 36% (closed-book) to 7–16% by saying "not available"; correct / not available / wrong are reported separately.
 - Without the document filter (all 84 filings searched), accuracy drops by 8 points (p 0.012), mostly into "not available".
 
-**Generator comparison** (GPT-6.2 Sol instead of gpt-5.4-mini, same contexts and judge): with context the two are statistically the same (oracle 0.800 vs 0.807; re-ranked 0.707 vs 0.667, p 0.26; re-query 0.787 vs 0.773, p 0.81). Sol's only large gain is closed-book (0.573 vs 0.387), where it recalls FinanceBench-computed figures to the decimal without any document, which points to benchmark contamination. The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005). Whole filing was not run with Sol (deployment rate limit below the largest prompts).
+**Generator comparison** (GPT-6.2 Sol instead of gpt-5.4-mini, same contexts and judge): with context the two are statistically the same (oracle 0.820 vs 0.827; re-ranked 0.727 vs 0.693, p 0.38; re-query 0.807 vs 0.800, p 1.0). Sol's only large gain is closed-book (0.587 vs 0.400), where it recalls FinanceBench-computed figures to the decimal without any document, which points to benchmark contamination. The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005). Whole filing was not run with Sol (deployment rate limit below the largest prompts).
 
 **Robustness:**
 - The LLM judge agrees with a human on 80% of 30 blind answers (Cohen's κ 0.69) and was never more lenient.
 - A stronger, independent judge (GPT-6.2 Sol) agrees with the main judge on 95% of 884 judged answers (κ 0.86), changes accuracies by at most 3.3 points and leaves every comparison unchanged.
+- A unit-conversion bug in the numeric scorer (fraction gold vs percentage answer) was found during the failure analysis and fixed on 10 Dec 2026; every answer was re-scored from cache (60 verdicts changed, all to correct; 4 test questions per setting at most). All numbers here are after the fix.
 - Bootstrap 95% intervals agree with the McNemar tests (test intervals are about ±0.08 wide).
 - The ranking of settings is the same at every numeric tolerance from 0 to 5%.
+
+**Failure analysis** (best system, test): 22 failures read by hand. Retrieval 7 (evidence missing 4, partial 3), generator reasoning 3, question or gold answer 9 (metric definitions, questionable golds, fiscal-year naming, a subjective question), scoring 3. 15 of the 22 also fail with the whole filing. File: `results/failure_analysis*.csv`.
 
 **RAGAS on FiQA** (100 test queries): faithfulness 0.93–0.95 and answer relevancy 0.69–0.75 for retrievers from nDCG@10 0.23 to 0.42, with no significant differences. Reference-free metrics barely respond to retrieval quality.
 
@@ -148,7 +151,6 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 | Dev/test split by company (fixed) | `make_financebench_split.py` |
 | Filing router (rule; LLM router optional, `--no-llm` to skip it) | `run_financebench_routing.py configs\financebench_routing.yaml` |
 | Long-context re-ranking | `run_financebench_rerank.py configs\financebench_rerank.yaml` |
-| Figure | `plot_chunking.py` |
 
 **FinanceBench answers** (needs `.env`; pilot with `--limit 5`, free coverage check with `--contexts-only`):
 
@@ -158,6 +160,8 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 | Re-query loop (free check with `--plan-only`) | `run_financebench_requery.py configs\financebench_requery.yaml` |
 | GPT-6.2 Sol as generator | `run_financebench_generation.py configs\financebench_generation_sol.yaml`; `run_financebench_requery.py configs\financebench_requery_sol.yaml` |
 | Generator comparison table (free) | `compare_generators.py` |
+
+**Figures** (free, CPU, a few seconds; reads only `results/*.csv`): `make_figures.py` writes all 12 figures to `results/figures/` as PNG and PDF (`make_figures.py <name>` for one).
 
 **Evaluation checks:**
 
