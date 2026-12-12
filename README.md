@@ -4,6 +4,8 @@ Web & Data Science 2026/27 (Politecnico di Milano), project #22, team 26. Author
 
 How well does general-purpose retrieval work on financial text, and which choices help? This repository compares lexical (BM25), dense and hybrid (RRF) retrieval, several embedding models, domain fine-tuning and re-ranking on **FiQA-2018**; studies chunk size, long-context re-ranking and an agentic re-query loop on the long filings behind **FinanceBench**; and measures whether retrieval quality carries over to LLM answers, with two generators. The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
+![pipeline](results/figures/pipeline.png)
+
 ## Results
 
 ### FiQA retrieval (test split, 648 queries, each configuration run once; nDCG@10)
@@ -28,7 +30,7 @@ Files: `results/fiqa_test_final.csv`, `results/fiqa_test_significance.csv`, `res
 
 ### Chunking and retrieval on FinanceBench (search inside each question's own filing)
 
-![chunking](results/figures/chunking_bge_hit.png)
+![equal-budget coverage](results/figures/coverage_budget.png)
 
 - The best chunk size depends on the model's input limit: bge-base (512-token limit) gets worse beyond 128 tokens on 10-Ks, while Qwen3-Embedding (32k) keeps improving up to 2048.
 - At an equal token budget, small chunks have the highest hit rate but the lowest share of questions whose whole evidence is in the context ("full coverage"). Qwen3 at 512–1024 tokens is best among first-stage retrievers (0.473 vs 0.353 for bge-base at 5,120 tokens).
@@ -161,7 +163,7 @@ Run from the repo root, one GPU job at a time. Every script reads one config fro
 | GPT-6.2 Sol as generator | `run_financebench_generation.py configs\financebench_generation_sol.yaml`; `run_financebench_requery.py configs\financebench_requery_sol.yaml` |
 | Generator comparison table (free) | `compare_generators.py` |
 
-**Figures** (free, CPU, a few seconds; reads only `results/*.csv`): `make_figures.py` writes all 12 figures to `results/figures/` as PNG and PDF (`make_figures.py <name>` for one).
+**Figures** (free, CPU, a few seconds; reads only `results/*.csv`): `make_figures.py` writes all 13 figures to `results/figures/` as PNG and PDF (`make_figures.py <name>` for one).
 
 **Evaluation checks:**
 

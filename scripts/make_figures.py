@@ -1,6 +1,7 @@
 """All report figures, from the result CSVs only (no models, no API calls, CPU, a few seconds).
 
 Figures (results/figures/<name>.png at 200 dpi, plus .pdf for the report):
+  pipeline                 method diagram: stages, what is varied, re-query loop, evaluation points
   fiqa_test_systems        FiQA test nDCG@10 of every system, with/without re-ranking, significance
   fiqa_quality_latency     FiQA test nDCG@10 vs per-query latency (dev timings, batch size 1)
   fiqa_splits              nDCG@10 on train / dev / test for three pretrained models (contamination check)
@@ -105,6 +106,72 @@ def side_labels(ax, pts, gap, dx=8, side="right", color=INK, fontsize=8.5):
 
 
 # ------------------------------------------------------------------------------------------------
+def pipeline():
+    """Method diagram: the retrieval-augmented pipeline, what is varied at each stage, the re-query
+    loop and where each benchmark is evaluated. Drawn, not data-driven."""
+    from matplotlib.patches import FancyBboxPatch, Polygon
+    fig, ax = plt.subplots(figsize=(10, 3.9))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-3, 37)
+    ax.axis("off")
+    yc, h = 21, 13
+
+    def box(xc, w, title, sub, edge=BLUE):
+        ax.add_patch(FancyBboxPatch((xc - w / 2, yc - h / 2), w, h, boxstyle="round,pad=0,rounding_size=1.2",
+                                    fc="white", ec=edge, lw=1.6, zorder=2))
+        ax.text(xc, yc + h / 2 - 2.2, title, ha="center", va="center", fontsize=9.5, weight="bold", color=INK)
+        ax.text(xc, yc - 1.6, sub, ha="center", va="center", fontsize=7.2, color=INK2, linespacing=1.4)
+
+    def arrow(p, q, color=INK2, **kw):
+        ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3,
+                                                        shrinkA=0, shrinkB=0, **kw), zorder=1)
+
+    stages = [(9, 17, "Corpus", "FiQA: 57,638 forum posts\nFinanceBench: 84 filings\nin 128-2,048-token chunks"),
+              (29.5, 19, "Retrieval", "BM25 · MiniLM · bge-base\n(+ fine-tuned) · Qwen3-Emb.\nhybrid: weighted RRF"),
+              (50.5, 19.5, "Re-ranking", "top 50 → top k\nL12 cross-encoder (FiQA)\nQwen3-Reranker (FinanceBench)"),
+              (71.5, 19, "Generation", "gpt-5.4-mini / GPT-6.2 Sol\nanswers from the excerpts\n"
+                                       "only, else \"not available\"")]
+    for xc, w, t, sub in stages:
+        box(xc, w, t, sub)
+    for (x1, w1, *_), (x2, w2, *_) in zip(stages, stages[1:]):
+        arrow((x1 + w1 / 2, yc), (x2 - w2 / 2, yc))
+
+    # decision diamond and answer
+    dx, dw, dh = 88.5, 9.5, 12
+    ax.add_patch(Polygon([(dx - dw / 2, yc), (dx, yc + dh / 2), (dx + dw / 2, yc), (dx, yc - dh / 2)],
+                         closed=True, fc="white", ec=ORANGE, lw=1.6, zorder=2))
+    ax.text(dx, yc, "not\navailable?", ha="center", va="center", fontsize=7.6, color=INK, linespacing=1.1)
+    arrow((81, yc), (dx - dw / 2, yc))
+    arrow((dx + dw / 2, yc), (100, yc))
+    ax.text(dx + dw / 2 + 0.8, yc + 1.0, "no", fontsize=8, color=INK2, va="bottom")
+    ax.text(100, yc - 1.4, "answer", fontsize=8.5, color=INK, ha="right", va="top")
+
+    # re-query loop: diamond bottom -> down -> left -> up into retrieval
+    ly = 7.5
+    ax.plot([dx, dx, 29.5], [yc - dh / 2, ly, ly], color=ORANGE, lw=1.5, zorder=1)
+    arrow((29.5, ly), (29.5, yc - h / 2), color=ORANGE)
+    ax.text(dx + 0.8, yc - dh / 2 - 0.6, "yes", fontsize=8, color=INK2, ha="left", va="top")
+    ax.text(59, ly + 0.8, "re-query loop (FinanceBench, one round): the generator writes up to 3 queries\n"
+            "in the filing's wording; their re-ranked chunks are added and it answers again",
+            ha="center", va="bottom", fontsize=7.4, color=INK, linespacing=1.3)
+
+    # inputs from above
+    ax.text(29.5, 36.5, "question", ha="center", va="top", fontsize=8.5, color=INK)
+    arrow((29.5, 33.8), (29.5, yc + h / 2))
+    ax.text(71.5, 36.5, "reference settings: closed-book · oracle evidence · whole filing",
+            ha="center", va="top", fontsize=7.6, color=INK2)
+    arrow((71.5, 33.8), (71.5, yc + h / 2), color=AXIS, ls="--")
+
+    # evaluation brackets
+    def bracket(x1, x2, text):
+        y = 2.8
+        ax.plot([x1, x1, x2, x2], [y + 1.2, y, y, y + 1.2], color=AXIS, lw=1)
+        ax.text((x1 + x2) / 2, y - 0.8, text, ha="center", va="top", fontsize=7.4, color=INK2, linespacing=1.3)
+    bracket(20, 60, "retrieval: nDCG@10 (FiQA),\nevidence coverage at equal token budget (FinanceBench)")
+    bracket(62, 100, "answers vs gold: correct / not available / wrong\n(numeric match or LLM judge)")
+    save(fig, "pipeline")
+
+
 def fiqa_test_systems():
     t = read("fiqa_test_final.csv").set_index("system")["ndcg@10"]
     sig = read("fiqa_test_significance.csv")
@@ -149,8 +216,8 @@ def fiqa_test_systems():
     ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MK, label="no re-ranking"),
                        Line2D([], [], color=ORANGE, ls="", **MK, label="+ cross-encoder L12 (top 50)")],
               loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, fontsize=9)
-    fig.text(0.0, -0.02, "* Qwen3: held-out train/dev scores tie or trail bge-base; we suspect (cannot prove) that its "
-             "test score is inflated by training-data overlap (see fiqa_splits).", fontsize=8, color=INK2)
+    fig.text(0.0, -0.02, "* Ties or trails bge-base on train and dev; suspected (not provable) test-set overlap.",
+             fontsize=8, color=INK2)
     ax.set_title("FiQA test: retrieval systems", pad=26)
     save(fig, "fiqa_test_systems")
 
@@ -192,6 +259,7 @@ def fiqa_quality_latency():
                 fontsize=8.5, color=INK, va="center")
     ax.set_xscale("log")
     ax.set_xlim(0.3, 3000)
+    ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1,000"])
     ax.set_ylim(0.2, 0.45)
     ax.set_xlabel("mean latency per query, ms (log scale; batch size 1, RTX 3050 Ti, dev queries)")
     ax.set_ylabel("nDCG@10, FiQA test")
@@ -199,9 +267,8 @@ def fiqa_quality_latency():
     ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MK, label="first stage only"),
                        Line2D([], [], color=ORANGE, ls="", **MK, label="+ L12 re-ranker (top 50)")],
               loc="lower right", fontsize=9)
-    ax.set_title("FiQA: quality vs latency. Re-ranking costs ~600 ms and only pays off for BM25")
-    fig.text(0.0, -0.03, "Hybrids: tuned RRF scores; latency measured with RRF k=60 (RRF cost is negligible). "
-             "Hybrid bge + L12 plotted at the bge + L12 time (one-off stall in its timing run).",
+    ax.set_title("Re-ranking costs ~600 ms per query and only pays off for BM25")
+    fig.text(0.0, -0.03, "Hybrid bge + L12 shown at the bge + L12 time (one-off stall in its timing run).",
              fontsize=8, color=INK2)
     save(fig, "fiqa_quality_latency")
 
@@ -339,7 +406,7 @@ def coverage_budget():
             s = b[(b.retriever == ret) & (b.chunk_tokens == size)].set_index("budget")[col].reindex(budgets).dropna()
             ax.plot(s.index, s.values, color=c, marker=m, ms=7, mec="white", mew=1.5, zorder=3, label=lab)
             ends.append((s.index[-1], s.values[-1], lab))
-        side_labels(ax, ends, gap=0.045)
+        side_labels(ax, ends, gap=0.055)
         ax.set_xscale("log", base=2)
         ax.set_xticks(budgets, ["640", "1,280", "2,560", "5,120", "10,240"])
         ax.minorticks_off()
@@ -349,7 +416,6 @@ def coverage_budget():
         grid(ax)
     axes[0].set_ylim(0, 1)
     axes[0].set_ylabel("share of questions (all 150)")
-    axes[0].legend(loc="upper left", fontsize=9)
     fig.suptitle("Equal context budget: small chunks win on hit but lose on full evidence coverage",
                  color=INK, fontsize=12, x=0.01, ha="left")
     fig.tight_layout()
@@ -571,7 +637,7 @@ def ragas_vs_ndcg():
     save(fig, "ragas_vs_ndcg")
 
 
-FIGS = {f.__name__: f for f in [fiqa_test_systems, fiqa_quality_latency, fiqa_splits, fiqa_finetune,
+FIGS = {f.__name__: f for f in [pipeline, fiqa_test_systems, fiqa_quality_latency, fiqa_splits, fiqa_finetune,
                                 chunking_bge_hit, chunking_models, coverage_budget, reranking,
                                 generation_outcomes, accuracy_context, generator_comparison, ragas_vs_ndcg]}
 
