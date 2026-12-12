@@ -9,7 +9,7 @@
 - **Question:** How much does domain-specific financial text hurt general-purpose retrieval, and which design choices (lexical vs dense vs hybrid, embedding model, domain fine-tuning, re-ranking, chunk size, agentic re-querying) reduce that gap? Do retrieval gains carry over to answers, and does a stronger generator change that?
 - **Retrieval benchmark:** FiQA-2018, 57,638 passages. Train split (5,500 queries) for fine-tuning, dev (500) for all tuning, test (648) for final numbers only, one run per configuration.
 - **Long-document and answer benchmark:** FinanceBench, 150 questions answered from 84 source filings (64 10-Ks, 8 10-Qs, 6 8-Ks, 6 earnings releases), about 189 MB. Split by company into dev (51 questions) and test (99) for the later pipeline choices.
-- **Status (6 Dec 2026):** all experiments are done: FiQA tuning, fine-tuning and test runs; chunking study with equal-context and open-corpus checks; long-context re-ranking; generation (10 settings) and the re-query loop; generator comparison; judge validation, stronger re-judge, bootstrap and tolerance checks; RAGAS. Remaining: figures, failure analysis, report. Optional: LLM filing router, synthetic-query adaptation.
+- **Status (12 Dec 2026):** all experiments, figures and the failure analysis are done; all FinanceBench numbers are after the 10 Dec scorer fix. Remaining: technical report, AI-use document and slides (submission 16 Dec, 16:00; presentation 18 Dec). Not done (future work): synthetic-query adaptation on the filings, open-corpus full pipeline, UMAP plots.
 - **Limits:** pretrained models may have seen FiQA-like text (Qwen3-Embedding likely the FiQA test set, GPT-6.2 Sol likely FinanceBench); the first FinanceBench settings were chosen on all 150 questions, before the dev/test split existed; test intervals are wide (99 questions).
 
 ## 1. Motivation
@@ -54,7 +54,7 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 - Tuned hybrid helps MiniLM (+0.020, significant) but not bge-base (+0.001); untuned hybrid is significantly worse than tuned. BM25 only helps the weaker dense model, and only with tuned weights.
 - Re-ranking helps only BM25 (+0.092, significant), never significantly for dense or hybrid, and costs about 600 ms per query (dense retrieval: 8–14 ms).
 - **Domain fine-tuning** (bge-base, FiQA train, multiple-negatives ranking loss with one mined hard negative per pair, checkpoint chosen on dev): 0.429, +0.023 over the base model (p < 0.0001) and +0.022 over the tuned hybrid, now the best FiQA model on clean evidence. It worked only with BGE's own recipe (lr 5e-6, temperature 0.02, one epoch); a first run with standard settings (lr 2e-5, temperature 0.05, three epochs) overfitted and gained nothing. The gain is FiQA-specific: on FinanceBench filings the fine-tuned model is no better than the base model (no significant difference in 19 budget × size cells).
-- **Qwen3-Embedding:** 0.468 on test (+0.062 over bge-base, significant), but on held-out queries it does not beat bge-base (dev 0.425 vs 0.421; train 0.416 vs 0.435). The test gain most likely comes from training-data overlap with the public test set, so it is reported as a contamination finding, not as a better model.
+- **Qwen3-Embedding:** 0.468 on test (+0.062 over bge-base, significant), but on held-out queries it does not beat bge-base (dev 0.425 vs 0.421; train 0.416 vs 0.435). We suspect the test gain comes from training-data overlap with the public test set; this cannot be proven (the training data is not public), so it is reported as suspected contamination, not as a better model.
 
 ### 4.2 Retrieval on long filings: chunking, re-ranking, routing (RQ3)
 
@@ -71,7 +71,7 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 - Overlap does not raise coverage. Hybrid adds no significant coverage to Qwen3 and a non-significant gain to bge (as on FiQA).
 - **Long-context re-ranking** (Qwen3-Embedding top 10/20/50 re-scored by Qwen3-Reranker-0.6B with a generic or a finance instruction, or by bge-reranker-v2-m3; chosen on dev): Qwen3-Reranker, finance instruction, 512-token chunks, depth 50. Test full coverage 0.404 / 0.515 / 0.646 at 2,560 / 5,120 / 10,240 tokens vs 0.293 / 0.384 / 0.515 without re-ranking (p 0.003 / 0.007 / 0.002); above the best first stage (Qwen3 1024) at 2,560 and 10,240 tokens. The gain is on 10-Ks; the instruction matters little on test; bge-reranker-v2-m3 is weak. About 5 s per question on the laptop GPU.
 - **Open corpus:** full coverage drops for every retriever (Qwen3 1024: 0.473 → 0.347, p < 0.0001). Finding the right filing is the main failure: Qwen3 puts it on top for 67% of questions, bge 48%, BM25 26%.
-- **Filing router** (rule-based: company aliases plus year/quarter in the question): right filing first for 85% of questions (test 89%), but coverage barely improves (0.347 → 0.353) because all misrouted questions are short filings (8-Ks, earnings releases, 10-Qs) sent to the 10-K. An LLM router (catalog + question) is written but not run (optional).
+- **Filing router** (rule-based: company aliases plus year/quarter in the question): right filing first for 85% of questions (test 89%), but coverage barely improves (0.347 → 0.353) because all misrouted questions are short filings (8-Ks, earnings releases, 10-Qs) sent to the 10-K. An LLM router (gpt-5.4-mini, catalog + question) fixes document type but picks the wrong fiscal year on some 10-Ks: test route@1 0.889 for both routers, so the open-corpus full pipeline was not built.
 
 ### 4.3 Generation (RQ4, and the LLM part of RQ3)
 
@@ -113,7 +113,7 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 | + re-query loop | 0.800 | 0.807 | 1.0 |
 
 - With context the two generators are statistically the same, so the system's quality is set by retrieval, not by the generator; a cheap model with good retrieval matches a frontier one.
-- Sol's closed-book gain is very likely contamination: it gets 29 of 52 numeric answers right without documents (mini 10), including FinanceBench-computed figures to the decimal.
+- Sol's closed-book gain suggests contamination (suspected, not provable): it gets 29 of 52 numeric answers right without documents (mini 10), including FinanceBench-computed figures to the decimal.
 - The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005).
 - Whole filing not run with Sol: the deployment's rate limit (125k tokens per minute) is below the largest prompts.
 
@@ -130,7 +130,6 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 
 - Failure analysis (done, `results/failure_analysis*.csv`): the 22 test failures of the best system, read by hand. Retrieval 7 (evidence missing 4, partial 3), generator reasoning 3, question or gold answer 9 (metric definitions 3, questionable gold 3, fiscal-year naming 2, subjective 1), scoring 3 (correct "none found" given as not available 2, strict judge 1). 15 also fail with the whole filing, 10 with the oracle: after the best pipeline, retrieval explains only about a third of the errors.
 - Figures (done, `scripts/make_figures.py`, see section 7).
-- UMAP 2D plots of query and passage embeddings: keep or drop.
 
 ## 5. Metrics
 
@@ -150,15 +149,15 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 
 | Dates | Work |
 |---|---|
-| Nov 18 – Dec 3 | Done: data, FiQA tuning and test runs, chunking study, equal-context and open-corpus checks, generation, judge validation, RAGAS. |
-| Dec 4–6 | Done: open-corpus generation, FinanceBench split, fine-tuning, long-context re-ranking, re-query loop, generator comparison, robustness checks. |
-| Dec 7–9 | Figures (FiQA test with significance, quality vs latency, chunking curves, equal-budget coverage, re-ranking, generation stacked bars, accuracy vs context tokens, generator comparison, RAGAS vs nDCG); failure analysis. |
-| Dec 10–15 | Technical report. |
-| Dec 16 | Buffer. |
-| **Dec 17** | Deadline. |
+| Nov 18 – Dec 3 | Data, FiQA tuning and test runs, chunking study, equal-context and open-corpus checks, generation, judge validation, RAGAS. |
+| Dec 4–6 | Open-corpus generation, FinanceBench split, fine-tuning, long-context re-ranking, re-query loop, generator comparison, robustness checks, LLM router. |
+| Dec 6–10 | Figures; failure analysis (found and fixed the numeric-scorer bug; all answers re-scored from cache). |
+| Dec 10–15 | Technical report, AI-use and error-analysis document, slides. |
+| **Dec 16, 16:00** | Submission (three PDFs). |
+| **Dec 18, 15:30** | Presentation (6 min + 3 min Q&A, remote). |
 
-## 8. Open points
+## 8. Not done (future work)
 
-- Optional: LLM filing router (about $0.30) and, if it fixes document-type routing, the full pipeline in the open corpus.
-- Optional: synthetic-query domain adaptation on the filings (the FiQA fine-tuning gain did not transfer).
-- Keep or drop the UMAP plots.
+- Synthetic-query domain adaptation on the filings (the FiQA fine-tuning gain did not transfer, so adaptation should target the deployment corpus).
+- The full pipeline in the open corpus (needs a router that gets both document type and fiscal year right; the rule and LLM routers fail on complementary questions).
+- UMAP plots of the embedding spaces (dropped: not needed for any research question).

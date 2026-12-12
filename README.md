@@ -1,6 +1,6 @@
 # Benchmarking Domain-Specific RAG on Financial Text
 
-Web & Data Science (Politecnico di Milano), individual project #22.
+Web & Data Science 2026/27 (Politecnico di Milano), project #22, team 26. Author: Nicolas Loaiza Atehortua.
 
 How well does general-purpose retrieval work on financial text, and which choices help? This repository compares lexical (BM25), dense and hybrid (RRF) retrieval, several embedding models, domain fine-tuning and re-ranking on **FiQA-2018**; studies chunk size, long-context re-ranking and an agentic re-query loop on the long filings behind **FinanceBench**; and measures whether retrieval quality carries over to LLM answers, with two generators. The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
@@ -22,7 +22,7 @@ How well does general-purpose retrieval work on financial text, and which choice
 - Tuned hybrid helps MiniLM (+0.020) but not bge-base. Untuned RRF (k = 60, equal weights) is significantly worse.
 - Re-ranking helps only BM25 and adds about 600 ms per query.
 - **Fine-tuning** bge-base on the 5.5k FiQA training queries (contrastive loss, mined hard negatives) gives +0.023 over the base model (p < 0.0001), but only with BGE's own recipe (lr 5e-6, temperature 0.02); standard settings overfitted and gained nothing. The gain does not transfer to FinanceBench filings.
-- Qwen3-Embedding-0.6B scores 0.468 on test but does not beat bge-base on dev or train, which points to training-data overlap with the public test set.
+- Qwen3-Embedding-0.6B scores 0.468 on test but does not beat bge-base on dev or train. We suspect training-data overlap with the public test set (benchmark contamination); this cannot be proven because the training data is not public, so we do not claim Qwen3 is better.
 
 Files: `results/fiqa_test_final.csv`, `results/fiqa_test_significance.csv`, `results/fiqa_test_bge_ft.csv`, `results/fiqa_finetune_dev*.csv`, `results/fiqa_train_check.csv`.
 
@@ -55,7 +55,7 @@ Files: `results/financebench_chunking_*.csv`, `results/financebench_rerank*.csv`
 - RAG cuts wrong answers from 36% (closed-book) to 7–16% by saying "not available"; correct / not available / wrong are reported separately.
 - Without the document filter (all 84 filings searched), accuracy drops by 8 points (p 0.012), mostly into "not available".
 
-**Generator comparison** (GPT-6.2 Sol instead of gpt-5.4-mini, same contexts and judge): with context the two are statistically the same (oracle 0.820 vs 0.827; re-ranked 0.727 vs 0.693, p 0.38; re-query 0.807 vs 0.800, p 1.0). Sol's only large gain is closed-book (0.587 vs 0.400), where it recalls FinanceBench-computed figures to the decimal without any document, which points to benchmark contamination. The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005). Whole filing was not run with Sol (deployment rate limit below the largest prompts).
+**Generator comparison** (GPT-6.2 Sol instead of gpt-5.4-mini, same contexts and judge): with context the two are statistically the same (oracle 0.820 vs 0.827; re-ranked 0.727 vs 0.693, p 0.38; re-query 0.807 vs 0.800, p 1.0). Sol's only large gain is closed-book (0.587 vs 0.400), where it recalls FinanceBench-computed figures to the decimal without any document. We suspect it has seen the public benchmark (contamination), but cannot prove it. The re-query loop's gain replicates with Sol (+12 / −0, p 0.0005). Whole filing was not run with Sol (deployment rate limit below the largest prompts).
 
 **Robustness:**
 - The LLM judge agrees with a human on 80% of 30 blind answers (Cohen's κ 0.69) and was never more lenient.
@@ -199,5 +199,5 @@ docs/         plan
 - **FiQA splits:** test only for final runs (`results/fiqa_test_log.txt`); train for fine-tuning and the Qwen3 overlap diagnostic; dev for every choice.
 - **FinanceBench split:** 51 dev questions (11 companies) for new pipeline choices, 99 test questions (21 companies) for clean numbers. Choices made before the split (chunk sizes, the first generation settings) used all 150 questions; the re-query loop has no tuned parameters.
 - **Licences:** FinanceBench is CC-BY-NC-4.0 and is used for coursework only.
-- **Possible pre-training overlap:** the embedding models may have seen FiQA-like text, Qwen3-Embedding likely the FiQA test set, and GPT-6.2 Sol likely FinanceBench (closed-book recall of benchmark-computed figures). Closed-book settings and held-out splits are used to detect this.
+- **Possible pre-training overlap:** the embedding models may have seen FiQA-like text. For two models we suspect overlap with the benchmark itself, but cannot prove it (their training data is not public): Qwen3-Embedding with the FiQA test set (it gains only on test) and GPT-6.2 Sol with FinanceBench (closed-book recall of benchmark-computed figures). Held-out splits and closed-book settings are what reveal the pattern.
 - **Cost:** about €20 of Azure calls in total (estimate; gpt-5.4-mini and GPT-6.2 Sol; Azure for Students credit).

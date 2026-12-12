@@ -149,8 +149,8 @@ def fiqa_test_systems():
     ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MK, label="no re-ranking"),
                        Line2D([], [], color=ORANGE, ls="", **MK, label="+ cross-encoder L12 (top 50)")],
               loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, fontsize=9)
-    fig.text(0.0, -0.02, "* Qwen3: held-out train/dev scores tie or trail bge-base; its test score is likely "
-             "inflated by training-data overlap (see fiqa_splits).", fontsize=8, color=INK2)
+    fig.text(0.0, -0.02, "* Qwen3: held-out train/dev scores tie or trail bge-base; we suspect (cannot prove) that its "
+             "test score is inflated by training-data overlap (see fiqa_splits).", fontsize=8, color=INK2)
     ax.set_title("FiQA test: retrieval systems", pad=26)
     save(fig, "fiqa_test_systems")
 
@@ -547,7 +547,7 @@ def generator_comparison():
               loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=9)
     ax.set_title("Generator comparison: a stronger model gains only without context", pad=24)
     fig.text(0.0, -0.04, "Sol's closed-book gain includes FinanceBench-computed numbers recalled to the decimal "
-             "(likely contamination). Whole filing not run with Sol (125k tokens/min limit).",
+             "(suspected contamination). Whole filing not run with Sol (125k tokens/min limit).",
              fontsize=8, color=INK2)
     save(fig, "generator_comparison")
 
