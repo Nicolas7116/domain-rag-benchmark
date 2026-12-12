@@ -59,17 +59,39 @@ def grid(ax, axis="y"):
     ax.set_axisbelow(True)
 
 
+# Report figures are drawn at the size they are printed (A4, 2 cm margins: text width 6.7 in), so
+# their text is 6.5-8 pt on paper; PRINT_W is the width each one gets in docs/report/main.tex.
+PRINT_W = {"pipeline": 6.7, "fiqa_test_systems": 6.7, "fiqa_splits": 3.28, "fiqa_quality_latency": 3.28,
+           "coverage_budget": 6.7, "generation_outcomes": 6.7}
+REPORT_RC = {"font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5, "xtick.labelsize": 7,
+             "ytick.labelsize": 7, "legend.fontsize": 7, "lines.linewidth": 1.5}
+MKS = dict(marker="o", ms=5, mec="white", mew=1.0)   # report-size markers
+
+
+def report_fig(f):
+    """Run a figure function with the report text sizes."""
+    def wrapped():
+        with plt.rc_context(REPORT_RC):
+            f()
+    wrapped.__name__ = f.__name__
+    return wrapped
+
+
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"{name}.{ext}", dpi=200, facecolor="white", bbox_inches="tight")
     plt.close(fig)
-    print(f"written: results/figures/{name}.png / .pdf")
+    msg = f"written: results/figures/{name}.png / .pdf"
+    if name in PRINT_W:   # how much LaTeX will shrink it: text size on paper = font size x scale
+        w_in = plt.imread(OUT / f"{name}.png").shape[1] / 200
+        msg += f"  ({w_in:.2f} in wide, printed at {PRINT_W[name]} in: scale {PRINT_W[name] / w_in:.2f})"
+    print(msg)
 
 
-def end_label(ax, x, y, text, color=INK, dx=6, dy=0, **kw):
+def end_label(ax, x, y, text, color=INK, dx=6, dy=0, fontsize=9, **kw):
     ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", va="center",
-                fontsize=9, color=color, **kw)
+                fontsize=fontsize, color=color, **kw)
 
 
 def spread(ys, gap):
@@ -106,72 +128,71 @@ def side_labels(ax, pts, gap, dx=8, side="right", color=INK, fontsize=8.5):
 
 
 # ------------------------------------------------------------------------------------------------
+@report_fig
 def pipeline():
     """Method diagram: the retrieval-augmented pipeline, what is varied at each stage, the re-query
     loop and where each benchmark is evaluated. Drawn, not data-driven."""
     from matplotlib.patches import FancyBboxPatch, Polygon
-    fig, ax = plt.subplots(figsize=(10, 3.9))
+    fig, ax = plt.subplots(figsize=(6.7, 3.0))
+    fig.subplots_adjust(0, 0, 1, 1)
     ax.set_xlim(0, 100)
     ax.set_ylim(-3, 37)
     ax.axis("off")
-    yc, h = 21, 13
+    yc, h = 21, 14
+    SUB = 6.4
 
-    def box(xc, w, title, sub, edge=BLUE):
+    def box(xc, w, title, sub):
         ax.add_patch(FancyBboxPatch((xc - w / 2, yc - h / 2), w, h, boxstyle="round,pad=0,rounding_size=1.2",
-                                    fc="white", ec=edge, lw=1.6, zorder=2))
-        ax.text(xc, yc + h / 2 - 2.2, title, ha="center", va="center", fontsize=9.5, weight="bold", color=INK)
-        ax.text(xc, yc - 1.6, sub, ha="center", va="center", fontsize=7.2, color=INK2, linespacing=1.4)
+                                    fc="white", ec=BLUE, lw=1.3, zorder=2))
+        ax.text(xc, yc + h / 2 - 2.3, title, ha="center", va="center", fontsize=7.8, weight="bold", color=INK)
+        ax.text(xc, yc - 1.6, sub, ha="center", va="center", fontsize=SUB, color=INK2, linespacing=1.35)
 
     def arrow(p, q, color=INK2, **kw):
-        ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3,
-                                                        shrinkA=0, shrinkB=0, **kw), zorder=1)
+        ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="-|>", color=color, lw=1.1,
+                                                        shrinkA=0, shrinkB=0, mutation_scale=9, **kw), zorder=1)
 
-    stages = [(9, 17, "Corpus", "FiQA: 57,638 forum posts\nFinanceBench: 84 filings\nin 128-2,048-token chunks"),
-              (29.5, 19, "Retrieval", "BM25 · MiniLM · bge-base\n(+ fine-tuned) · Qwen3-Emb.\nhybrid: weighted RRF"),
-              (50.5, 19.5, "Re-ranking", "top 50 → top k\nL12 cross-encoder (FiQA)\nQwen3-Reranker (FinanceBench)"),
-              (71.5, 19, "Generation", "gpt-5.4-mini / GPT-6.2 Sol\nanswers from the excerpts\n"
-                                       "only, else \"not available\"")]
+    stages = [(9, 18, "Corpus", "FiQA: 57,638 posts\nFinanceBench:\n84 filings, chunks of\n128-2,048 tokens"),
+              (30, 19, "Retrieval", "BM25 · MiniLM\nbge-base (+ fine-tuned)\nQwen3-Embedding\nhybrid: weighted RRF"),
+              (51, 19, "Re-ranking", "top 50 → top k\nFiQA: L12 cross-enc.\nFinanceBench:\nQwen3-Reranker"),
+              (72, 19, "Generation", "gpt-5.4-mini\n(or GPT-6.2 Sol);\nexcerpts only, else\n\"not available\"")]
     for xc, w, t, sub in stages:
         box(xc, w, t, sub)
     for (x1, w1, *_), (x2, w2, *_) in zip(stages, stages[1:]):
         arrow((x1 + w1 / 2, yc), (x2 - w2 / 2, yc))
 
-    # decision diamond and answer
-    dx, dw, dh = 88.5, 9.5, 12
+    dx, dw, dh = 89, 10, 13
     ax.add_patch(Polygon([(dx - dw / 2, yc), (dx, yc + dh / 2), (dx + dw / 2, yc), (dx, yc - dh / 2)],
-                         closed=True, fc="white", ec=ORANGE, lw=1.6, zorder=2))
-    ax.text(dx, yc, "not\navailable?", ha="center", va="center", fontsize=7.6, color=INK, linespacing=1.1)
-    arrow((81, yc), (dx - dw / 2, yc))
+                         closed=True, fc="white", ec=ORANGE, lw=1.3, zorder=2))
+    ax.text(dx, yc, "not\navailable?", ha="center", va="center", fontsize=SUB, color=INK, linespacing=1.1)
+    arrow((81.5, yc), (dx - dw / 2, yc))
     arrow((dx + dw / 2, yc), (100, yc))
-    ax.text(dx + dw / 2 + 0.8, yc + 1.0, "no", fontsize=8, color=INK2, va="bottom")
-    ax.text(100, yc - 1.4, "answer", fontsize=8.5, color=INK, ha="right", va="top")
+    ax.text(dx + dw / 2 + 0.5, yc + 0.8, "no", fontsize=SUB, color=INK2, va="bottom")
+    ax.text(100, yc - 1.2, "answer", fontsize=7, color=INK, ha="right", va="top")
 
-    # re-query loop: diamond bottom -> down -> left -> up into retrieval
-    ly = 7.5
-    ax.plot([dx, dx, 29.5], [yc - dh / 2, ly, ly], color=ORANGE, lw=1.5, zorder=1)
-    arrow((29.5, ly), (29.5, yc - h / 2), color=ORANGE)
-    ax.text(dx + 0.8, yc - dh / 2 - 0.6, "yes", fontsize=8, color=INK2, ha="left", va="top")
-    ax.text(59, ly + 0.8, "re-query loop (FinanceBench, one round): the generator writes up to 3 queries\n"
+    ly = 7.0
+    ax.plot([dx, dx, 30], [yc - dh / 2, ly, ly], color=ORANGE, lw=1.3, zorder=1)
+    arrow((30, ly), (30, yc - h / 2), color=ORANGE)
+    ax.text(dx + 0.8, yc - dh / 2 - 0.5, "yes", fontsize=SUB, color=INK2, ha="left", va="top")
+    ax.text(59.5, ly + 0.8, "re-query loop (FinanceBench, one round): the generator writes up to 3 queries\n"
             "in the filing's wording; their re-ranked chunks are added and it answers again",
-            ha="center", va="bottom", fontsize=7.4, color=INK, linespacing=1.3)
+            ha="center", va="bottom", fontsize=SUB, color=INK, linespacing=1.3)
 
-    # inputs from above
-    ax.text(29.5, 36.5, "question", ha="center", va="top", fontsize=8.5, color=INK)
-    arrow((29.5, 33.8), (29.5, yc + h / 2))
-    ax.text(71.5, 36.5, "reference settings: closed-book · oracle evidence · whole filing",
-            ha="center", va="top", fontsize=7.6, color=INK2)
-    arrow((71.5, 33.8), (71.5, yc + h / 2), color=AXIS, ls="--")
+    ax.text(30, 36.8, "question", ha="center", va="top", fontsize=7, color=INK)
+    arrow((30, 33.6), (30, yc + h / 2))
+    ax.text(72, 36.8, "reference settings: closed-book · oracle evidence · whole filing",
+            ha="center", va="top", fontsize=SUB, color=INK2)
+    arrow((72, 33.6), (72, yc + h / 2), color=AXIS, ls="--")
 
-    # evaluation brackets
     def bracket(x1, x2, text):
-        y = 2.8
-        ax.plot([x1, x1, x2, x2], [y + 1.2, y, y, y + 1.2], color=AXIS, lw=1)
-        ax.text((x1 + x2) / 2, y - 0.8, text, ha="center", va="top", fontsize=7.4, color=INK2, linespacing=1.3)
-    bracket(20, 60, "retrieval: nDCG@10 (FiQA),\nevidence coverage at equal token budget (FinanceBench)")
-    bracket(62, 100, "answers vs gold: correct / not available / wrong\n(numeric match or LLM judge)")
+        y = 2.4
+        ax.plot([x1, x1, x2, x2], [y + 1.2, y, y, y + 1.2], color=AXIS, lw=0.9)
+        ax.text((x1 + x2) / 2, y - 0.8, text, ha="center", va="top", fontsize=SUB, color=INK2, linespacing=1.3)
+    bracket(20.5, 60.5, "retrieval: nDCG@10 (FiQA), evidence\ncoverage at equal token budget (FinanceBench)")
+    bracket(62.5, 100, "answers vs gold: correct / not available /\nwrong (numeric match or LLM judge)")
     save(fig, "pipeline")
 
 
+@report_fig
 def fiqa_test_systems():
     t = read("fiqa_test_final.csv").set_index("system")["ndcg@10"]
     sig = read("fiqa_test_significance.csv")
@@ -187,41 +208,43 @@ def fiqa_test_systems():
                ("Hybrid bge-base (untuned RRF)", t["Hybrid bge-base (untuned)"], "filled"),
                ("bge-base fine-tuned on FiQA train", ft, "filled"),
                ("Qwen3-Embedding-0.6B *", qw, "hollow")]
-    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    fig, ax = plt.subplots(figsize=(6.7, 2.9))
+    fig.subplots_adjust(left=0.27, right=0.76, top=0.88, bottom=0.17)
     rows = len(pairs) + len(singles)
     ys = list(range(rows))[::-1]
+    col = ax.get_yaxis_transform()     # x in axes units, y in data units
     labels = []
     for y, s in zip(ys, pairs):
         a, b = t[s], t[f"{s} + L12"]
-        nud = 0.12 if abs(a - b) < 0.004 else 0.0   # near-identical values: show both dots
-        ax.plot([a, b], [y + nud, y - nud], color=AXIS, lw=2, zorder=1)
-        ax.plot(a, y + nud, color=BLUE, ls="", zorder=3, **MK)
-        ax.plot(b, y - nud, color=ORANGE, ls="", zorder=3, **MK)
-        ax.text(0.515, y, f"{a:.3f} → {b:.3f}  ({rerank_test(s)})", va="center", fontsize=9, color=INK)
+        nud = 0.14 if abs(a - b) < 0.004 else 0.0   # near-identical values: show both dots
+        ax.plot([a, b], [y + nud, y - nud], color=AXIS, lw=1.5, zorder=1)
+        ax.plot(a, y + nud, color=BLUE, ls="", zorder=3, **MKS)
+        ax.plot(b, y - nud, color=ORANGE, ls="", zorder=3, **MKS)
+        ax.text(1.03, y, f"{a:.3f} → {b:.3f}  ({rerank_test(s)})", transform=col, va="center", fontsize=7, color=INK)
         labels.append(s)
     for y, (s, v, kind) in zip(ys[len(pairs):], singles):
-        ax.plot(v, y, color=BLUE, ls="", zorder=3, **(MK if kind == "filled" else
-                                                       dict(marker="o", ms=7, mfc="white", mec=BLUE, mew=2)))
-        ax.text(0.515, y, f"{v:.3f}", va="center", fontsize=9, color=INK)
+        ax.plot(v, y, color=BLUE, ls="", zorder=3, **(MKS if kind == "filled" else
+                                                       dict(marker="o", ms=5, mfc="white", mec=BLUE, mew=1.5)))
+        ax.text(1.03, y, f"{v:.3f}", transform=col, va="center", fontsize=7, color=INK)
         labels.append(s)
-    ax.axhline(ys[len(pairs)] + 0.5, color=GRID, lw=1)
+    ax.axhline(ys[len(pairs)] + 0.5, color=GRID, lw=0.8)
     ax.set_yticks(ys, labels)
     ax.set_xlim(0.2, 0.5)
     ax.set_ylim(-0.6, rows - 0.4)
     ax.set_xlabel("nDCG@10, FiQA test (648 queries)")
     grid(ax, "x")
     ax.tick_params(axis="y", length=0)
-    ax.text(0.515, rows - 0.35, "no re-rank → + L12  (paired t-test, Bonferroni)", fontsize=8.5,
-            color=INK2, va="bottom")
-    ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MK, label="no re-ranking"),
-                       Line2D([], [], color=ORANGE, ls="", **MK, label="+ cross-encoder L12 (top 50)")],
-              loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, fontsize=9)
-    fig.text(0.0, -0.02, "* Ties or trails bge-base on train and dev; suspected (not provable) test-set overlap.",
-             fontsize=8, color=INK2)
-    ax.set_title("FiQA test: retrieval systems", pad=26)
+    ax.text(1.03, rows - 0.4, "re-ranking: before → after\n(paired t-test, Bonferroni)", transform=col,
+            fontsize=6.5, color=INK2, va="bottom", linespacing=1.2)
+    ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MKS, label="no re-ranking"),
+                       Line2D([], [], color=ORANGE, ls="", **MKS, label="+ cross-encoder L12 (top 50)")],
+              loc="lower left", bbox_to_anchor=(-0.02, 0.99), ncol=2, handletextpad=0.2, columnspacing=1.2)
+    fig.text(0.01, 0.015, "* Ties or trails bge-base on train and dev; suspected (not provable) test-set overlap.",
+             fontsize=6.5, color=INK2)
     save(fig, "fiqa_test_systems")
 
 
+@report_fig
 def fiqa_quality_latency():
     t = read("fiqa_test_final.csv").set_index("system")["ndcg@10"]
     lat = read("fiqa_dev_latency.csv")
@@ -230,49 +253,51 @@ def fiqa_quality_latency():
             "Hybrid RRF (MiniLM)": "Hybrid MiniLM (tuned)", "Hybrid RRF (bge-base)": "Hybrid bge-base (tuned)"}
     short = {"BM25": "BM25", "MiniLM": "MiniLM", "bge-base": "bge-base",
              "Hybrid MiniLM (tuned)": "hybrid MiniLM", "Hybrid bge-base (tuned)": "hybrid bge"}
-    # label offsets (points) chosen by eye so labels do not collide
-    off = {("BM25", 0): (8, 0), ("MiniLM", 0): (-8, -2), ("bge-base", 0): (-8, 6),
-           ("Hybrid MiniLM (tuned)", 0): (-8, 4), ("Hybrid bge-base (tuned)", 0): (8, 4),
-           ("BM25", 1): (8, 0), ("MiniLM", 1): (8, 8), ("bge-base", 1): (8, 0),
-           ("Hybrid MiniLM (tuned)", 1): (8, -1), ("Hybrid bge-base (tuned)", 1): (8, -9)}
-    fig, ax = plt.subplots(figsize=(7.6, 4.4))
+    off = {"BM25": (6, 0), "MiniLM": (-6, -2), "bge-base": (-6, 5), "Hybrid MiniLM (tuned)": (-6, 3),
+           "Hybrid bge-base (tuned)": (6, -1)}   # label offsets (points), chosen by eye
+    fig, ax = plt.subplots(figsize=(3.3, 2.55))
     l12 = []
     for _, r in lat.iterrows():
         sysn = name[r.pipeline]
-        rr = int(r.reranker != "none")
+        rr = r.reranker != "none"
         y = t[sysn + (" + L12" if rr else "")]
         ms = r.mean_ms
-        if rr and r.pipeline == "Hybrid RRF (bge-base)":
+        if rr and r.pipeline == "Hybrid RRF (bge-base)":   # one-off stall in its timing run
             ms = lat[(lat.reranker != "none") & (lat.pipeline == "bge-base")].mean_ms.iloc[0] + 0.8
-        ax.plot(ms, y, color=ORANGE if rr else BLUE, ls="", zorder=3, **MK)
+        ax.plot(ms, y, color=ORANGE if rr else BLUE, ls="", zorder=3, **MKS)
         if rr:
             l12.append((ms, y, short[sysn]))
             continue
-        dx, dy = off[(sysn, rr)]
-        ax.annotate(short[sysn], (ms, y), xytext=(dx, dy), textcoords="offset points", fontsize=8.5,
+        dx, dy = off[sysn]
+        ax.annotate(short[sysn], (ms, y), xytext=(dx, dy), textcoords="offset points", fontsize=6.5,
                     color=INK, va="center", ha="left" if dx > 0 else "right")
-    side_labels(ax, l12, gap=0.009, dx=12)
+    # the four dense / hybrid + L12 points overlap at ~600 ms: one group label; BM25 + L12 on its own
+    grp = [p for p in l12 if p[2] != "BM25"]
+    ax.annotate("dense and hybrid\n+ L12 (0.386-0.394)", (min(p[0] for p in grp), min(p[1] for p in grp)),
+                xytext=(4, -6), textcoords="offset points", ha="center", va="top", fontsize=6.5, color=INK,
+                linespacing=1.15)
+    bm = [p for p in l12 if p[2] == "BM25"][0]
+    ax.annotate("BM25 + L12", (bm[0], bm[1]), xytext=(-6, 0), textcoords="offset points", ha="right",
+                va="center", fontsize=6.5, color=INK)
     bge_ms = lat[(lat.pipeline == "bge-base") & (lat.reranker == "none")].mean_ms.iloc[0]
     ft = read("fiqa_test_bge_ft.csv")["ndcg@10"].iloc[0]
-    ax.plot(bge_ms, ft, ls="", marker="o", ms=7, mfc="white", mec=BLUE, mew=2, zorder=3)
-    ax.annotate("bge-base fine-tuned\n(same model size)", (bge_ms, ft), xytext=(8, 2), textcoords="offset points",
-                fontsize=8.5, color=INK, va="center")
+    ax.plot(bge_ms, ft, ls="", marker="o", ms=5, mfc="white", mec=BLUE, mew=1.5, zorder=3)
+    ax.annotate("fine-tuned bge-base", (bge_ms, ft), xytext=(6, 0), textcoords="offset points",
+                fontsize=6.5, color=INK, va="center")
     ax.set_xscale("log")
     ax.set_xlim(0.3, 3000)
     ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1,000"])
     ax.set_ylim(0.2, 0.45)
-    ax.set_xlabel("mean latency per query, ms (log scale; batch size 1, RTX 3050 Ti, dev queries)")
+    ax.set_xlabel("mean latency per query, ms (log scale)")
     ax.set_ylabel("nDCG@10, FiQA test")
     grid(ax, "both")
-    ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MK, label="first stage only"),
-                       Line2D([], [], color=ORANGE, ls="", **MK, label="+ L12 re-ranker (top 50)")],
-              loc="lower right", fontsize=9)
-    ax.set_title("Re-ranking costs ~600 ms per query and only pays off for BM25")
-    fig.text(0.0, -0.03, "Hybrid bge + L12 shown at the bge + L12 time (one-off stall in its timing run).",
-             fontsize=8, color=INK2)
+    ax.legend(handles=[Line2D([], [], color=BLUE, ls="", **MKS, label="first stage only"),
+                       Line2D([], [], color=ORANGE, ls="", **MKS, label="+ L12 re-ranker")],
+              loc="lower right", handletextpad=0.2)
     save(fig, "fiqa_quality_latency")
 
 
+@report_fig
 def fiqa_splits():
     tr = read("fiqa_train_check.csv").set_index("system")["ndcg@10"]
     dv = read("fiqa_dev_baselines.csv").set_index("system")["ndcg@10"]
@@ -282,20 +307,18 @@ def fiqa_splits():
     series = [("MiniLM", BLUE, [tr["sentence-transformers/all-MiniLM-L6-v2"],
                                 dv["sentence-transformers/all-MiniLM-L6-v2"], te["MiniLM"]]),
               ("bge-base", ORANGE, [tr["BAAI/bge-base-en-v1.5"], dv["BAAI/bge-base-en-v1.5"], te["bge-base"]]),
-              ("Qwen3-Embedding-0.6B", AQUA, [tr["Qwen/Qwen3-Embedding-0.6B"],
-                                              dq["Qwen/Qwen3-Embedding-0.6B"], tq])]
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+              ("Qwen3", AQUA, [tr["Qwen/Qwen3-Embedding-0.6B"], dq["Qwen/Qwen3-Embedding-0.6B"], tq])]
+    fig, ax = plt.subplots(figsize=(3.3, 2.55))
     x = [0, 1, 2]
     for lab, c, v in series:
-        ax.plot(x, v, color=c, **MK, zorder=3)
-        end_label(ax, 2, v[2], f"{lab}  {v[2]:.3f}")
-        end_label(ax, 0, v[0], f"{v[0]:.3f}", dx=-8, ha="right")
-    ax.set_xticks(x, ["train\n(5,500 q)", "dev\n(500 q)", "test\n(648 q, public\nbenchmark split)"])
-    ax.set_xlim(-0.45, 3.1)
-    ax.set_ylim(0.33, 0.49)
-    ax.set_ylabel("nDCG@10 (pretrained models, no fine-tuning)")
+        ax.plot(x, v, color=c, **MKS, zorder=3)
+        end_label(ax, 2, v[2], f"{lab} {v[2]:.3f}", fontsize=6.5)
+        end_label(ax, 0, v[0], f"{v[0]:.3f}", dx=-6, ha="right", fontsize=6.5)
+    ax.set_xticks(x, ["train\n5,500 q", "dev\n500 q", "test (public)\n648 q"])
+    ax.set_xlim(-0.55, 2.95)
+    ax.set_ylim(0.34, 0.48)
+    ax.set_ylabel("nDCG@10 (no fine-tuning)")
     grid(ax)
-    ax.set_title("FiQA by split: only Qwen3 rises on the public test split")
     save(fig, "fiqa_splits")
 
 
@@ -390,35 +413,34 @@ def chunking_models():
     save(fig, "chunking_models")
 
 
+@report_fig
 def coverage_budget():
     b = read("financebench_chunking_budget.csv")
     b = b[(b.group == "all") & (b.overlap == 0.0)]
     budgets = [640, 1280, 2560, 5120, 10240]
     series = [("bge-base", 128, BLUE, "^", "bge-base 128"), ("bge-base", 512, BLUE, "o", "bge-base 512"),
               ("Qwen3-0.6B", 512, ORANGE, "o", "Qwen3 512"), ("Qwen3-0.6B", 1024, ORANGE, "s", "Qwen3 1024")]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.7, 2.6), sharey=True)
     for ax, col, title in [(axes[0], "hit", "hit: a relevant chunk anywhere in the context"),
                            (axes[1], "full_coverage", "full coverage: ≥ 90% of the gold evidence in the context")]:
         r = b[(b.retriever == "random") & (b.chunk_tokens == 512)].set_index("budget")[col].reindex(budgets)
-        ax.plot(budgets, r.values, "--", color=REF, lw=1.2, zorder=2)
+        ax.plot(budgets, r.values, "--", color=REF, lw=1, zorder=2)
         ends = [(budgets[-1], r.values[-1], "random (512)")]
         for ret, size, c, m, lab in series:
             s = b[(b.retriever == ret) & (b.chunk_tokens == size)].set_index("budget")[col].reindex(budgets).dropna()
-            ax.plot(s.index, s.values, color=c, marker=m, ms=7, mec="white", mew=1.5, zorder=3, label=lab)
+            ax.plot(s.index, s.values, color=c, marker=m, ms=4.5, mec="white", mew=0.9, zorder=3)
             ends.append((s.index[-1], s.values[-1], lab))
-        side_labels(ax, ends, gap=0.055)
+        side_labels(ax, ends, gap=0.062, dx=5, fontsize=6.5)
         ax.set_xscale("log", base=2)
         ax.set_xticks(budgets, ["640", "1,280", "2,560", "5,120", "10,240"])
         ax.minorticks_off()
-        ax.set_xlim(500, 30000)
+        ax.set_xlim(500, 36000)
         ax.set_xlabel("context budget (bge tokens)")
-        ax.set_title(title, fontsize=10)
+        ax.set_title(title, fontsize=7.5)
         grid(ax)
     axes[0].set_ylim(0, 1)
     axes[0].set_ylabel("share of questions (all 150)")
-    fig.suptitle("Equal context budget: small chunks win on hit but lose on full evidence coverage",
-                 color=INK, fontsize=12, x=0.01, ha="left")
-    fig.tight_layout()
+    fig.tight_layout(w_pad=1.2)
     save(fig, "coverage_budget")
 
 
@@ -496,33 +518,35 @@ def gen_table(group="test"):
     return pd.DataFrame(rows)
 
 
+@report_fig
 def generation_outcomes():
     d = gen_table("test")
-    fig, ax = plt.subplots(figsize=(9.2, 5.2))
+    fig, ax = plt.subplots(figsize=(6.7, 3.4))
+    fig.subplots_adjust(left=0.25, right=0.9, top=0.9, bottom=0.12)
     ys = np.arange(len(d))[::-1]
     gap = 0.004   # surface gap between segments (axis units)
     for y, (_, r) in zip(ys, d.iterrows()):
         left = 0
         for v, c, txt in [(r.correct, BLUE, "white"), (r.na, NA, INK), (r.wrong, ORANGE, "white")]:
             if v > 0:
-                ax.barh(y, v - gap, left=left + gap / 2, height=0.66, color=c, zorder=3)
+                ax.barh(y, v - gap, left=left + gap / 2, height=0.68, color=c, zorder=3)
                 if v >= 0.07:
-                    ax.text(left + v / 2, y, f"{v * 100:.0f}", ha="center", va="center", fontsize=8.5, color=txt)
+                    ax.text(left + v / 2, y, f"{v * 100:.0f}", ha="center", va="center", fontsize=6.5, color=txt)
             left += v
-        ax.text(1.02, y, f"{r.tokens:,.0f}", va="center", fontsize=8.5, color=INK)
-    ax.text(1.02, ys[0] + 0.62, "input tokens", fontsize=8.5, color=INK2, va="bottom")
+        ax.text(1.02, y, f"{r.tokens:,.0f}", va="center", fontsize=6.5, color=INK)
+    ax.text(1.02, ys[0] + 0.6, "input tokens", fontsize=6.5, color=INK2, va="bottom")
     for y in (ys[0] - 0.5, ys[-2] + 0.5):
-        ax.axhline(y, color=AXIS, lw=0.8)
+        ax.axhline(y, color=AXIS, lw=0.7)
     ax.set_yticks(ys, d.label)
     ax.tick_params(axis="y", length=0)
     ax.set_xlim(0, 1)
+    ax.set_ylim(ys[-1] - 0.55, ys[0] + 0.55)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0%", "25%", "50%", "75%", "100%"])
     ax.set_xlabel("share of test questions (99)")
     ax.spines["left"].set_visible(False)
     ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, NA, ORANGE)],
-              labels=["correct", "not available", "wrong"], loc="lower left", bbox_to_anchor=(0, 1.0),
-              ncol=3, fontsize=9)
-    ax.set_title("FinanceBench test: answer outcomes by setting (generator gpt-5.4-mini)", pad=24)
+              labels=["correct", "not available", "wrong"], loc="lower left", bbox_to_anchor=(-0.01, 0.99),
+              ncol=3, handlelength=1.2, handletextpad=0.4, columnspacing=1.2)
     save(fig, "generation_outcomes")
 
 
