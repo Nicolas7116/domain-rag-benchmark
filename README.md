@@ -202,4 +202,4 @@ docs/         plan
 - **FinanceBench split:** 51 dev questions (11 companies) for new pipeline choices, 99 test questions (21 companies) for clean numbers. Choices made before the split (chunk sizes, the first generation settings) used all 150 questions; the re-query loop has no tuned parameters.
 - **Licences:** FinanceBench is CC-BY-NC-4.0 and is used for coursework only.
 - **Possible pre-training overlap:** the embedding models may have seen FiQA-like text. For two models we suspect overlap with the benchmark itself, but cannot prove it (their training data is not public): Qwen3-Embedding with the FiQA test set (it gains only on test) and GPT-6.2 Sol with FinanceBench (closed-book recall of benchmark-computed figures). Held-out splits and closed-book settings are what reveal the pattern.
-- **Cost:** about €20 of Azure calls in total (estimate; gpt-5.4-mini and GPT-6.2 Sol; Azure for Students credit).
+- **Cost:** €20.13 of Azure calls in total (from the Azure portal: gpt-5.4-mini €13.52, GPT-6.2 Sol €6.61), paid from an Azure for Students credit.

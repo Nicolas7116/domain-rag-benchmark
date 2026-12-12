@@ -143,7 +143,7 @@ Latency is measured per query (batch size 1, mean and P95). Final test runs: eac
 - **Code:** package `src/ragbench/` driven by YAML configs in `configs/`, one script per experiment in `scripts/`. Notebooks are not used (confirmed with the professor).
 - **Reproducibility:** seed 42; embeddings, runs, re-ranker scores and LLM replies cached on disk; test runs refuse to run twice and are logged in `results/fiqa_test_log.txt`; paid runs have free checks first (`--contexts-only`, `--plan-only`, `--dry-run`, cache-only mode).
 - **Hardware:** NVIDIA RTX 3050 Ti (4 GB); embedding and re-ranking models up to 0.6B parameters in fp16/bf16; fine-tuning with gradient checkpointing and fp16 autocast.
-- **Cost:** about €20 of Azure calls in total (estimate; gpt-5.4-mini and GPT-6.2 Sol; Azure for Students credit).
+- **Cost:** €20.13 of Azure calls in total (from the Azure portal: gpt-5.4-mini €13.52, GPT-6.2 Sol €6.61), paid from an Azure for Students credit.
 
 ## 7. Timeline
 
